@@ -117,20 +117,17 @@ def test_brand_assets_and_operational_files_exist():
     assert "Sitemap: https://clicivo.com/sitemap.xml" in (PUBLIC / "robots.txt").read_text()
 
 
-def test_forbidden_personal_name_removed_everywhere():
-    terms = ["".join(map(chr, [117, 110, 97, 105])), "".join(map(chr, [98, 117, 114, 103, 117, 101, 116, 101]))]
-    forbidden = re.compile("|".join(terms), re.I)
-    hits = []
-    for path in ROOT.rglob("*"):
-        # .git contiene metadatos locales del repositorio (URL remota, FETCH_HEAD, etc.)
-        # y no forma parte de los archivos publicados en Clicivo.
-        if ".git" in path.parts:
-            continue
-        if path.is_file() and path.suffix.lower() not in {".png", ".jpg", ".jpeg", ".zip", ".pyc"}:
-            text = path.read_text(encoding="utf-8", errors="ignore")
-            if forbidden.search(text):
-                hits.append(str(path.relative_to(ROOT)))
-    assert not hits, hits
+def test_personal_identity_is_only_published_on_legal_and_privacy_pages():
+    settings = json.loads((ROOT / "config/site.json").read_text(encoding="utf-8"))
+    identity = re.compile(re.escape(settings["operator_name"]), re.I)
+    text_types = {".html", ".js", ".css", ".json", ".svg", ".txt", ".webmanifest", ".xml"}
+    hits = {
+        path.relative_to(PUBLIC).as_posix()
+        for path in PUBLIC.rglob("*")
+        if path.is_file() and path.suffix in text_types
+        and identity.search(path.read_text(encoding="utf-8"))
+    }
+    assert hits == {"aviso-legal/index.html", "privacidad/index.html"}
 
 
 def test_new_priority_routes_exist():
@@ -539,10 +536,44 @@ def test_legal_data_and_local_font_are_published():
     settings = json.loads((ROOT / "config/site.json").read_text(encoding="utf-8"))
     notice = BeautifulSoup((PUBLIC / "aviso-legal/index.html").read_text(encoding="utf-8"), "html.parser")
     values = [field.get_text(strip=True) for field in notice.select(".operator-details dd")]
-    assert values == [settings[key] for key in ("operator_name", "operator_tax_id", "operator_address", "contact_email")]
-    assert settings["operator_tax_id"] not in (PUBLIC / "index.html").read_text(encoding="utf-8")
+    assert values == [settings[key] for key in ("operator_name", "operator_trade_name", "operator_tax_id", "operator_address", "contact_email")]
+    home = (PUBLIC / "index.html").read_text(encoding="utf-8")
+    assert settings["operator_tax_id"] not in home
+    assert settings["operator_name"] not in home
+    privacy = BeautifulSoup((PUBLIC / "privacidad/index.html").read_text(encoding="utf-8"), "html.parser")
+    assert settings["operator_name"] in privacy.get_text(" ", strip=True)
+    assert settings["operator_trade_name"] in privacy.get_text(" ", strip=True)
+    assert privacy.select_one('a[href="https://policies.google.com/technologies/partner-sites?hl=es"]')
     assert (PUBLIC / "assets/manrope-latin.woff2").read_bytes().startswith(b"wOF2")
     assert (PUBLIC / "assets/manrope-OFL.txt").is_file()
+
+
+def test_curated_collections_offer_distinct_examples_and_link_to_their_tools():
+    collections = json.loads((ROOT / "content/collections.json").read_text(encoding="utf-8"))
+    tools_by_id = {tool["id"]: tool for tool in TOOLS}
+    guides_by_id = {guide["id"]: guide for guide in GUIDES}
+    sitemap = (PUBLIC / "sitemap.xml").read_text(encoding="utf-8")
+    examples = set()
+    assert len(collections) == 9
+    for route, editorial in collections.items():
+        page = BeautifulSoup((PUBLIC / route.strip("/") / "index.html").read_text(encoding="utf-8"), "html.parser")
+        overview = page.select_one(".collection-guide")
+        assert page.select_one('link[rel="canonical"]')["href"] == "https://clicivo.com" + route
+        assert page.select_one('meta[name="robots"]')["content"].startswith("index,follow")
+        assert f"<loc>https://clicivo.com{route}</loc><lastmod>2026-12-05</lastmod>" in sitemap
+        assert overview.select_one("h2").get_text(strip=True) == editorial["heading"]
+        links = overview.select(".collection-choice a[data-related-tool]")
+        assert len(links) == len(editorial["choices"])
+        for choice, link in zip(editorial["choices"], links, strict=True):
+            tool = tools_by_id[choice["tool"]]
+            assert link["href"] == tool["path"]
+            assert tool["path"].startswith(route)
+        if "guide" in editorial:
+            assert overview.select_one("a[data-guide-click]")["href"] == guides_by_id[editorial["guide"]]["path"]
+        example = overview.select_one(".collection-example p").get_text(strip=True)
+        assert example == editorial["example"]
+        assert example not in examples
+        examples.add(example)
 
 
 def test_every_tool_has_a_distinct_practical_check():

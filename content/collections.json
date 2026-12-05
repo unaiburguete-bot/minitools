@@ -1,0 +1,126 @@
+{
+  "/es/finanzas/ahorro-inversion/": {
+    "title": "Calculadoras de ahorro e inversión",
+    "description": "Calcula cuánto apartar cada mes, simula el interés compuesto y compara cómo afectan las comisiones a una inversión a largo plazo.",
+    "heading": "Elige según tu objetivo",
+    "choices": [
+      {"tool": "monthly-savings", "goal": "Llegar a una cifra en una fecha", "detail": "Empieza con el dinero que ya tienes, el importe objetivo y los meses que puedes dedicar a ahorrar."},
+      {"tool": "compound-interest", "goal": "Comparar dos ritmos de ahorro", "detail": "Mantén el dinero inicial y el plazo. Prueba qué cambia al aumentar la aportación mensual o empezar antes."},
+      {"tool": "index-funds", "goal": "Medir el peso de las comisiones", "detail": "Usa la misma aportación y rentabilidad hipotética en dos simulaciones. Cambia las comisiones para aislar su efecto."}
+    ],
+    "case_title": "Una meta de 1.200 € en nueve meses",
+    "example": "Si ya tienes 300 €, quedan 900 € por ahorrar. Con una rentabilidad del 0 %, la aportación es de 100 € al mes. Si puedes apartar 75 €, prueba con un plazo de doce meses para la misma meta.",
+    "check": "Si necesitas el dinero en una fecha próxima, comprueba primero si el objetivo es viable con tus aportaciones. Para comparar inversiones a largo plazo, usa varios supuestos de rentabilidad y ten presente que el valor puede bajar.",
+    "guide": "calculadoras-financieras"
+  },
+  "/es/instagram/": {
+    "title": "Herramientas para Instagram: métricas y textos",
+    "description": "Prepara textos para Instagram y mide el crecimiento o la respuesta a tus publicaciones con los datos de tu cuenta.",
+    "heading": "Qué quieres resolver en Instagram",
+    "choices": [
+      {"tool": "instagram-counter", "goal": "Preparar una biografía o un texto", "detail": "Pega el borrador completo, incluidos emojis y saltos de línea, para revisar el espacio que ocupa antes de publicarlo."},
+      {"tool": "instagram-growth", "goal": "Revisar la evolución de tu comunidad", "detail": "Usa el número de seguidores al principio y al final del periodo. Si comparas campañas, anota también su duración."},
+      {"tool": "instagram-engagement-reach", "goal": "Ver cómo responde la audiencia", "detail": "Toma el alcance y las interacciones de la misma publicación para saber cuántas acciones generó entre las personas alcanzadas."}
+    ],
+    "case_title": "Compara dos campañas con objetivos diferentes",
+    "example": "Una campaña puede sumar 120 seguidores y otra 60. Si la primera duró 30 días y la segunda solo 10, sus ritmos fueron 4 y 6 seguidores netos por día. La comparación cambia cuando tienes en cuenta la duración.",
+    "check": "Si lo que quieres evaluar es un formato, compara publicaciones del mismo tipo y separa el alcance pagado del orgánico cuando dispongas de ese dato. Guarda los resultados por periodo para poder volver a compararlos.",
+    "guide": "crecimiento-instagram"
+  },
+  "/es/instagram/analitica/": {
+    "title": "Analítica de Instagram: crecimiento y engagement",
+    "description": "Calcula el crecimiento de seguidores y compara el engagement por seguidores o por alcance según lo que quieras medir.",
+    "heading": "Elige la métrica que responde a tu pregunta",
+    "choices": [
+      {"tool": "instagram-growth", "goal": "¿Cuánto ha crecido la cuenta?", "detail": "Compara los seguidores del primer y último día. El resultado mide el saldo neto del periodo."},
+      {"tool": "instagram-engagement-followers", "goal": "¿Qué respuesta obtengo en relación con mi comunidad?", "detail": "Relaciona las interacciones de una publicación con el tamaño de la cuenta. Usa la misma base al comparar varias piezas."},
+      {"tool": "instagram-engagement-reach", "goal": "¿Qué respuesta obtengo entre las personas alcanzadas?", "detail": "Relaciona las interacciones con el alcance de la pieza. Usa las dos métricas de la misma publicación."}
+    ],
+    "case_title": "120 interacciones pueden dar dos tasas válidas",
+    "example": "Si una publicación consigue 120 interacciones, alcanza a 3.000 cuentas y el perfil tiene 5.000 seguidores, su tasa por alcance es del 4 % y su tasa por seguidores del 2,4 %. Ambas cifras describen la misma pieza con una base distinta.",
+    "check": "Pon el denominador junto a cada porcentaje en tu informe. Para comparar contenidos, usa siempre la misma definición de interacciones y la misma forma de calcular la tasa.",
+    "guide": "crecimiento-instagram"
+  },
+  "/es/instagram/texto/": {
+    "title": "Texto para Instagram: letras, espacios y caracteres",
+    "description": "Revisa la longitud de tu texto, separa párrafos y usa estilos de letras con moderación al preparar publicaciones de Instagram.",
+    "heading": "Prepara el texto en tres pasos",
+    "choices": [
+      {"tool": "instagram-counter", "goal": "Comprobar el espacio disponible", "detail": "Pega el texto completo con los enlaces, emojis y etiquetas que vayas a publicar."},
+      {"tool": "instagram-spaces", "goal": "Separar párrafos y llamadas a la acción", "detail": "Ordena el borrador en bloques y comprueba la separación en la vista previa de la aplicación."},
+      {"tool": "instagram-fonts", "goal": "Dar énfasis a una frase corta", "detail": "Aplica un estilo Unicode a una palabra o un encabezado. Mantén en texto normal las instrucciones, etiquetas y datos de contacto."}
+    ],
+    "case_title": "Un pie de foto que se pueda leer de un vistazo",
+    "example": "Para anunciar un taller, reserva la primera línea al titular. Pon la fecha y el lugar en el bloque siguiente y deja la inscripción en el último. Revisa la longitud cuando hayas añadido todos los datos.",
+    "check": "Pega el resultado en el editor de Instagram antes de publicarlo. Algunos caracteres con estilo pueden leerse de otra forma con un lector de pantalla o en otro dispositivo.",
+    "guide": "texto-instagram"
+  },
+  "/es/productividad/calculos-rapidos/": {
+    "title": "Calculadoras rápidas de porcentajes, fechas y unidades",
+    "description": "Resuelve porcentajes, calcula la diferencia entre fechas y convierte unidades con ejemplos para comprobar los resultados.",
+    "heading": "Distingue qué operación necesitas",
+    "choices": [
+      {"tool": "percentage-calculator", "goal": "Aplicar un descuento o comparar dos cifras", "detail": "Elige entre calcular una parte, aplicar una variación o averiguar qué porcentaje supone el cambio respecto a la cifra inicial."},
+      {"tool": "date-difference", "goal": "Medir lo que dura un plazo", "detail": "Introduce las fechas de inicio y fin. Decide si el cálculo debe incluir ambos días y comprueba si necesitas días naturales o laborables."},
+      {"tool": "unit-converter", "goal": "Usar una unidad distinta", "detail": "Elige una magnitud, como distancia, peso o temperatura, e indica las unidades de origen y destino."}
+    ],
+    "case_title": "Tres comprobaciones rápidas",
+    "example": "Un descuento del 15 % sobre 80 € deja el precio en 68 €. Entre un lunes y el miércoles de esa semana hay dos días de diferencia y tres si cuentas ambas fechas. Una distancia de 2,5 km son 2.500 metros.",
+    "check": "Anota la cifra de partida, la regla de recuento o la unidad junto al resultado. Así podrás detectar un error al compararlo con una factura, un calendario o una ficha técnica."
+  },
+  "/es/productividad/texto/": {
+    "title": "Herramientas de texto: contar, cambiar y comparar",
+    "description": "Revisa la longitud de un texto, cambia las mayúsculas y encuentra diferencias entre dos borradores antes de publicar.",
+    "heading": "Qué revisar antes de entregar un texto",
+    "choices": [
+      {"tool": "word-counter", "goal": "Ajustar un texto a un límite", "detail": "Comprueba si te han pedido palabras o caracteres y pega la versión final que vas a entregar."},
+      {"tool": "case-converter", "goal": "Unificar un encabezado o una lista", "detail": "Aplica el mismo formato a todo el fragmento y revisa después las siglas y los nombres propios."},
+      {"tool": "text-diff", "goal": "Encontrar cambios entre dos versiones", "detail": "Pega el original y la revisión para identificar líneas añadidas, eliminadas o conservadas."}
+    ],
+    "case_title": "Revisa un cambio pequeño que importa",
+    "example": "Si un borrador dice «Plazo: 10 de mayo» y otro «Plazo: 12 de mayo», compara ambas versiones para localizar esa línea. Confirma la fecha definitiva y vuelve a comprobar la longitud si el texto va en un formulario.",
+    "check": "Haz los cambios de estilo sobre una copia. En textos con nombres propios o siglas como PDF e IVA, una conversión automática puede requerir correcciones manuales."
+  },
+  "/es/tiktok/": {
+    "title": "Calculadoras de TikTok: engagement, RPM e ingresos",
+    "description": "Mide el engagement de un vídeo y estima ingresos de Creator Rewards con el RPM y las visualizaciones cualificadas de tu cuenta.",
+    "heading": "Mide rendimiento o estima ingresos",
+    "choices": [
+      {"tool": "tiktok-engagement", "goal": "Comparar cómo funcionan tus vídeos", "detail": "Usa interacciones y visualizaciones del mismo vídeo, o el mismo denominador en todas las piezas que compares."},
+      {"tool": "tiktok-rpm", "goal": "Calcular tu RPM real", "detail": "Introduce lo cobrado por recompensas y las visualizaciones cualificadas que corresponden a ese importe."},
+      {"tool": "tiktok-income", "goal": "Estimar cuánto podrías ingresar", "detail": "Parte de tus visualizaciones cualificadas y prueba un escenario bajo, uno central y uno alto de RPM."}
+    ],
+    "case_title": "De 200.000 reproducciones a una estimación de ingresos",
+    "example": "Imagina un vídeo con 200.000 visualizaciones y 6.000 interacciones. Su tasa por vistas es del 3 %. Si Creator Rewards contabiliza 80.000 vistas cualificadas, con un RPM hipotético de 0,40 € la estimación sería de 32 €.",
+    "check": "Consulta las vistas cualificadas en Creator Rewards y usa el mismo periodo para ingresos y visualizaciones. El dato de la pantalla pública te sirve para medir alcance.",
+    "guide": "metricas-tiktok"
+  },
+  "/es/youtube/": {
+    "title": "Herramientas para YouTube: horas, RPM e ingresos",
+    "description": "Calcula el tiempo de visualización, revisa el RPM real de tu canal y simula ingresos de vídeos largos o Shorts.",
+    "heading": "Por dónde empezar según tu objetivo",
+    "choices": [
+      {"tool": "youtube-watch-hours", "goal": "Planificar horas de visualización", "detail": "Añade las horas que ya tienes y simula qué pasa si cambian las vistas, la duración de los vídeos o la retención."},
+      {"tool": "youtube-rpm-revenue", "goal": "Entender lo que ya ha generado el canal", "detail": "Usa ingresos y visualizaciones del mismo periodo y formato. Así puedes comparar el ingreso por cada mil visualizaciones."},
+      {"tool": "youtube-views-goal", "goal": "Convertir una meta en un objetivo de vistas", "detail": "Introduce cuánto quieres obtener y prueba distintos RPM para ver cuántas vistas necesitarías."}
+    ],
+    "case_title": "Qué cambia al pasar de tres a cuatro minutos vistos",
+    "example": "Con 12.000 vistas y tres minutos de reproducción media, obtienes unas 600 horas. Con las mismas vistas y cuatro minutos de media, obtendrías 800 horas. Esa diferencia te ayuda a comparar dos escenarios de retención.",
+    "check": "Si estás comprobando el acceso al programa de socios, usa el dato de horas válidas de YouTube Studio. Para estimar ingresos, separa vídeos largos y Shorts y usa los datos de su formato.",
+    "guide": "rpm-cpm-youtube"
+  },
+  "/es/youtube/monetizacion/": {
+    "title": "Calculadoras de monetización de YouTube y Shorts",
+    "description": "Distingue el RPM que recibe el creador del CPM publicitario y calcula ingresos de YouTube con escenarios separados por formato.",
+    "heading": "Elige el cálculo según los datos que tengas",
+    "choices": [
+      {"tool": "youtube-rpm-revenue", "goal": "Ya sabes cuánto ingresaste", "detail": "Calcula cuánto generaron mil visualizaciones con las vistas y los ingresos del mismo informe de YouTube Studio."},
+      {"tool": "youtube-income", "goal": "Quieres estimar ingresos de vídeos largos", "detail": "Usa las visualizaciones previstas y varios valores posibles del RPM de ese formato."},
+      {"tool": "youtube-shorts-income", "goal": "Quieres estimar ingresos de Shorts", "detail": "Introduce las vistas interesadas y el RPM de Shorts para ese periodo."}
+    ],
+    "case_title": "Un mismo volumen de vistas, dos escenarios distintos",
+    "example": "Con 50.000 vistas de vídeo largo y un RPM supuesto de 2 €, la estimación es de 100 €. Con 50.000 vistas interesadas de Shorts y un RPM supuesto de 0,08 €, la estimación es de 4 €. Son ejemplos de cálculo con cifras elegidas para ilustrar la diferencia.",
+    "check": "Usa el RPM para estimar ingresos de creador. El CPM describe el coste publicitario y se calcula con impresiones de anuncios, por lo que responde a otra pregunta.",
+    "guide": "rpm-cpm-youtube"
+  }
+}

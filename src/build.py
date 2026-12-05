@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public"
 TOOLS = json.loads((ROOT / "content" / "tools.json").read_text(encoding="utf-8"))
 GUIDES = json.loads((ROOT / "content" / "guides.json").read_text(encoding="utf-8"))
+COLLECTIONS = json.loads((ROOT / "content" / "collections.json").read_text(encoding="utf-8"))
 SITE = json.loads((ROOT / "config" / "site.json").read_text(encoding="utf-8"))
 ORIGIN = SITE["site_origin"].rstrip("/")
 UPDATED = SITE["updated"]
@@ -415,6 +416,7 @@ def head(title: str, description: str, route: str, ld=None, image: str = "/asset
     full_title = title if title.endswith("Clicivo") else f"{title} | Clicivo"
     url = canonical(route)
     robots_value = "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" if indexable else "noindex,follow"
+    style_version = f"{ASSET_VERSION}-categorias" if route in COLLECTIONS else ASSET_VERSION
     blocks = [
         "<!doctype html><html lang=\"es\"><head>",
         '<meta charset="utf-8">',
@@ -427,7 +429,7 @@ def head(title: str, description: str, route: str, ld=None, image: str = "/asset
         f'<meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:site_name" content="Clicivo"><meta property="og:title" content="{esc(full_title)}"><meta property="og:description" content="{esc(description[:200])}"><meta property="og:url" content="{esc(url)}"><meta property="og:image" content="{esc(canonical(image))}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">',
         f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(full_title)}"><meta name="twitter:description" content="{esc(description[:200])}"><meta name="twitter:image" content="{esc(canonical(image))}">',
         '<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/favicon-48.png" sizes="48x48"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">',
-        f'<link rel="stylesheet" href="/assets/styles.css?v={esc(ASSET_VERSION)}">',
+        f'<link rel="stylesheet" href="/assets/styles.css?v={esc(style_version)}">',
         '<link rel="preload" href="/assets/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>',
         '<meta name="theme-color" content="#f6f7fb">',
     ]
@@ -811,19 +813,52 @@ def page_schema(title,desc,route):
     return {"@context":"https://schema.org","@type":"CollectionPage","name":title,"description":desc,"url":canonical(route),"inLanguage":"es","isPartOf":{"@type":"WebSite","name":"Clicivo","url":ORIGIN}}
 
 
+def collection_guide(editorial, tools):
+    tools_by_id = {tool["id"]: tool for tool in tools}
+    choices = []
+    for choice in editorial["choices"]:
+        tool = tools_by_id[choice["tool"]]
+        choices.append(f'''<li class="collection-choice">
+<h3>{esc(choice["goal"])}</h3>
+<p>{esc(choice["detail"])}</p>
+<a href="{esc(tool["path"])}" data-related-tool="{esc(tool["id"])}">{esc(tool["short_title"])} <span aria-hidden="true">→</span></a>
+</li>''')
+    guide_link = ""
+    if "guide" in editorial:
+        guide = next(g for g in GUIDES if g["id"] == editorial["guide"])
+        guide_link = f'<p class="collection-guide-link"><a href="{esc(guide["path"])}" data-guide-click="{esc(guide["id"])}">{esc(guide["title"])} <span aria-hidden="true">→</span></a></p>'
+    return f'''<section class="section section-tight collection-guide" aria-labelledby="collection-guide-title">
+<div class="container">
+  <h2 id="collection-guide-title">{esc(editorial["heading"])}</h2>
+  <ul class="collection-choice-grid">{"".join(choices)}</ul>
+  <article class="content-card collection-example">
+    <h3>{esc(editorial["case_title"])}</h3>
+    <p>{esc(editorial["example"])}</p>
+    <p>{esc(editorial["check"])}</p>
+{guide_link}
+  </article>
+</div></section>'''
+
+
 def collection_page(title,desc,route,tools,eyebrow="Colección de herramientas", indexable=True):
     crumbs,crumb_ld=breadcrumb([("Inicio","/"),(title,None)])
     cards=''.join(tool_card(t) for t in tools)
-    popular=sorted(tools,key=lambda t:(not bool(t.get('opportunity')),not bool(t.get('new')),t['short_title']))[:3]
-    popular_links=''.join(f'<a class="related-link" href="{esc(t["path"])}"><span>{esc(t["short_title"])}</span><b aria-hidden="true">→</b></a>' for t in popular)
-    clusters=sorted({t['cluster'] for t in tools})
-    cluster_text=', '.join(clusters)
+    if route in COLLECTIONS:
+        intro = collection_guide(COLLECTIONS[route], tools)
+        intro_kicker = ""
+        quality = ""
+    else:
+        popular = sorted(tools, key=lambda tool: (not bool(tool.get("opportunity")), not bool(tool.get("new")), tool["short_title"]))[:3]
+        popular_links = ''.join(f'<a class="related-link" href="{esc(tool["path"])}"><span>{esc(tool["short_title"])}</span><b aria-hidden="true">→</b></a>' for tool in popular)
+        intro = f'<section class="section section-tight"><div class="container"><div class="content-card collection-intro"><h2>Herramientas destacadas</h2><div class="related-grid">{popular_links}</div></div></div></section>'
+        intro_kicker = f'<span class="eyebrow">{esc(eyebrow)}</span>'
+        quality = '<section class="section section-tight"><div class="container"><div class="quality-card"><div><strong>Privacidad práctica</strong><p>Los archivos se procesan localmente cuando la herramienta lo indica. Los cálculos muestran método, ejemplo y fecha de revisión.</p></div><div><strong>Mejora continua</strong><p>Revisamos errores, experiencia móvil y utilidad real para que cada herramienta resuelva una tarea concreta.</p><a href="/metodologia/">Cómo comprobamos la calidad →</a></div></div></div></section>'
     return head(title,desc,route,[page_schema(title,desc,route),crumb_ld],indexable=indexable)+header()+f'''
 <main id="contenido"><div class="container">{crumbs}</div>
-<section class="tool-hero collection-hero"><div class="container"><span class="eyebrow">{esc(eyebrow)}</span><p class="curiosity-hook">Menos pasos, más claridad y resultados que puedes reutilizar.</p><h1>{esc(title)}</h1><p>{esc(desc)}</p><div class="collection-stats"><span><b>{len(tools)}</b> herramientas</span><span>Gratis y sin registro</span><span>Diseñadas para móvil</span></div></div></section>
-<section class="section section-tight"><div class="container"><div class="content-card collection-intro"><span class="section-badge">Resuelve la tarea de principio a fin</span><h2>Todo lo que necesitas para {esc(title.lower())}</h2><p>Esta colección reúne herramientas de {esc(cluster_text)}. Cada utilidad tiene una función diferente, una metodología visible y un resultado que puedes copiar, descargar o continuar en otra herramienta.</p><div class="related-grid">{popular_links}</div></div></div></section>
+<section class="tool-hero collection-hero"><div class="container">{intro_kicker}<h1>{esc(title)}</h1><p>{esc(desc)}</p><div class="collection-stats"><span><b>{len(tools)}</b> herramientas</span><span>Gratis y sin registro</span></div></div></section>
+{intro}
 <section class="section"><div class="container"><div class="search-wrap"><span aria-hidden="true">⌕</span><input type="search" class="catalog-search" placeholder="¿Qué necesitas resolver?" aria-label="Buscar herramientas"></div><div class="tool-grid" id="tool-grid">{cards}</div><p class="empty-state">No hemos encontrado una herramienta con ese término.</p></div></section>
-<section class="section section-tight"><div class="container"><div class="quality-card"><div><strong>Privacidad práctica</strong><p>Los archivos se procesan localmente cuando la herramienta lo indica. Los cálculos muestran método, ejemplo y fecha de revisión.</p></div><div><strong>Mejora continua</strong><p>Revisamos errores, experiencia móvil y utilidad real para que cada herramienta resuelva una tarea concreta.</p><a href="/metodologia/">Cómo comprobamos la calidad →</a></div></div></div></section></main>'''+footer()
+{quality}</main>'''+footer()
 
 def guide_card(guide):
     return f'''<a class="guide-card" data-guide-click="{esc(guide['id'])}" href="{esc(guide['path'])}"><span class="section-badge">{esc(guide.get('eyebrow','Guía práctica'))}</span><h3>{esc(guide['title'])}</h3><p>{esc(guide['description'])}</p><b>Leer guía →</b></a>'''
@@ -1016,9 +1051,10 @@ def build_collections():
             title=f"{label} de {platform}: calculadoras y herramientas"
         else:
             title=f"{label}: calculadoras y herramientas"
-        if route == '/es/instagram/texto/':
-            title='Texto para Instagram: herramientas'
         desc=f"Colección gratuita de {title.lower()} en Clicivo, con resultados inmediatos, metodología visible y navegación por herramientas relacionadas."
+        editorial = COLLECTIONS.get(route)
+        if editorial:
+            title, desc = editorial["title"], editorial["description"]
         if len(subset)==1:
             write_redirect(route, subset[0]['path'])
         elif len(subset)==2:
@@ -1055,6 +1091,7 @@ def main():
 <h2>Datos del titular</h2>
 <dl class="operator-details">
   <dt>Titular del sitio</dt><dd>{esc(SITE['operator_name'])}</dd>
+  <dt>Nombre comercial</dt><dd>{esc(SITE['operator_trade_name'])}</dd>
   <dt>NIF</dt><dd>{esc(SITE['operator_tax_id'])}</dd>
   <dt>Domicilio</dt><dd>{esc(SITE['operator_address'])}</dd>
   <dt>Contacto</dt><dd><a href="mailto:{esc(SITE['contact_email'])}">{esc(SITE['contact_email'])}</a></dd>
@@ -1063,13 +1100,15 @@ def main():
     privacy_body=f'''
 <p>Última revisión: {esc(SITE['site_review_date'])}.</p>
 <h2>Responsable y contacto</h2>
-<p>Clicivo está gestionado por {esc(SITE['operator_name'])}. Para consultas sobre privacidad y ejercicio de derechos, escribe a <a href="mailto:{esc(SITE['contact_email'])}">{esc(SITE['contact_email'])}</a>. Los datos del titular están en el <a href="/aviso-legal/">aviso legal</a>.</p>
+<p>El responsable del tratamiento es {esc(SITE['operator_name'])}, que opera con el nombre comercial {esc(SITE['operator_trade_name'])}. Para consultas sobre privacidad y ejercicio de derechos, escribe a <a href="mailto:{esc(SITE['contact_email'])}">{esc(SITE['contact_email'])}</a>. Los datos del titular están en el <a href="/aviso-legal/">aviso legal</a>.</p>
 <h2>Archivos y datos de las herramientas</h2>
 <p>Los cálculos y las transformaciones se realizan en tu navegador. Clicivo no recibe los archivos que seleccionas ni los valores que introduces. Los favoritos, el historial y los escenarios que guardas permanecen en el almacenamiento de ese navegador. Puedes borrarlos desde los ajustes del navegador.</p>
 <h2>Alojamiento y bibliotecas de las herramientas</h2>
 <p>El sitio se publica en GitHub Pages. GitHub registra la dirección IP con fines de seguridad. Algunas herramientas descargan bibliotecas desde servicios externos de distribución y la conexión comunica a esos proveedores datos técnicos como la dirección IP. Consulta la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">política de privacidad de GitHub</a>.</p>
 <h2>Google Analytics</h2>
 <p>Si aceptas la analítica, Clicivo utiliza Google Analytics para medir páginas, uso de herramientas y clics. La medición excluye los textos que escribes, los nombres de archivos, los documentos y los valores usados en los cálculos. Puedes retirar tu permiso desde <a href="/cookies/">Preferencias de cookies</a>. Consulta <a href="https://policies.google.com/technologies/partner-sites?hl=es">cómo trata Google esta información</a>.</p>
+<h2>Publicidad de Google</h2>
+<p>Actualmente Clicivo no muestra anuncios. Si se activa Google AdSense, Google y sus proveedores publicitarios pueden almacenar o leer cookies y utilizar direcciones IP, píxeles u otros identificadores para servir y medir anuncios. En las regiones donde corresponda, podrás elegir tus preferencias publicitarias en el aviso de consentimiento. Consulta <a href="https://policies.google.com/technologies/partner-sites?hl=es">cómo utiliza Google los datos de los sitios que usan sus servicios</a>.</p>
 <h2>Correo y enlaces externos</h2>
 <p>Los mensajes enviados al correo de contacto se usan para atender la consulta y se conservan el tiempo necesario para responderla y cumplir las obligaciones aplicables. Al abrir un enlace de afiliación se aplican las políticas del destino.</p>
 <h2>Derechos</h2>
@@ -1131,7 +1170,8 @@ def main():
     routes=sorted(set(routes))
     sitemap=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for route in routes:
-        lastmod=tool_dates.get(route,guide_dates.get(route,SITE['site_review_date'] if route in {'/', '/aviso-legal/', '/cookies/', '/privacidad/', '/publicidad-y-afiliacion/'} else UPDATED))
+        revised = route in COLLECTIONS or route in {'/', '/aviso-legal/', '/cookies/', '/privacidad/', '/publicidad-y-afiliacion/'}
+        lastmod=tool_dates.get(route,guide_dates.get(route,SITE['site_review_date'] if revised else UPDATED))
         sitemap.append(f'<url><loc>{esc(canonical(route))}</loc><lastmod>{esc(lastmod)}</lastmod></url>')
     sitemap.append('</urlset>')
     (PUBLIC/'sitemap.xml').write_text('\n'.join(sitemap),encoding='utf-8')
