@@ -645,6 +645,69 @@ main {
   background: var(--dark);
 }
 
+.collection-guide h2 {
+  margin: 0 0 19px;
+  letter-spacing: -.035em;
+  line-height: 1.18;
+}
+
+.collection-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 248px), 1fr));
+  gap: 14px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.collection-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+}
+
+.collection-choice h3,
+.collection-example h3 {
+  margin: 0;
+  font-size: 1.13rem;
+  line-height: 1.35;
+}
+
+.collection-choice p {
+  margin: 9px 0 12px;
+  color: var(--muted);
+}
+
+.collection-choice a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-top: auto;
+  font-size: .93rem;
+  font-weight: 800;
+}
+
+.collection-example {
+  padding: clamp(18px, 3vw, 26px);
+  border-color: #dfdcf0;
+  background: #f9f8ff;
+}
+
+.collection-example p {
+  max-width: 76ch;
+  margin: 9px 0 0;
+}
+
+.collection-guide-link a {
+  font-weight: 800;
+}
+
 @media (max-width: 960px) {
   .saas-home-hero .hero-grid {
     grid-template-columns: minmax(0, 1fr);
