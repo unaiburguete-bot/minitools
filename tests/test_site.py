@@ -211,13 +211,14 @@ def test_trust_and_monetization_pages_exist():
         assert len(text) > 700, (route, len(text))
 
 
-def test_adsense_cmp_and_consent_mode_are_prepared():
+def test_adsense_verification_and_analytics_preference_in_home():
     home = (PUBLIC / "index.html").read_text(encoding="utf-8")
     assert 'google-adsense-account" content="ca-pub-2391387240778857"' in home
-    assert "pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2391387240778857" in home
-    assert "gtag('consent','default'" in home
-    assert "ad_storage:'denied'" in home
-    assert "cookie-banner" not in home
+    assert "googletagmanager.com/gtag/js" not in home
+    soup = BeautifulSoup(home, "html.parser")
+    panel = soup.select_one("#cookie-preferences[hidden][data-analytics-id]")
+    assert panel and len(panel.select("[data-analytics-choice]")) == 2
+    assert soup.select_one('button[data-cookie-settings][aria-controls="cookie-preferences"]')
     assert (PUBLIC / "ads.txt").read_text(encoding="utf-8").strip() == "google.com, pub-2391387240778857, DIRECT, f08c47fec0942fa0"
 
 
@@ -439,9 +440,7 @@ def test_shorts_guide_and_editorial_transparency_present():
     assert guide.exists()
     for tool in TOOLS:
         soup=BeautifulSoup((PUBLIC/tool["path"].strip("/")/"index.html").read_text(encoding="utf-8"),"html.parser")
-        note=soup.select_one(".editorial-note")
-        assert note, tool["id"]
-        assert note.select_one('a[href="/metodologia/"]'), tool["id"]
+        assert soup.select_one('.source-list + p a[href="/metodologia/"]'), tool["id"]
 
 
 def test_mobile_390_430_css_and_horizontal_table_protection():
@@ -476,24 +475,19 @@ def test_recovery_thin_collections_are_not_search_inventory():
     assert "https://clicivo.com/es/imagenes/redimensionar/" not in locs
 
 
-def test_recovery_adsense_code_only_on_publisher_content():
-    routes_with_ads=[]
+def test_advertising_runtime_stays_off_during_site_review():
     for path in HTML_FILES:
         text=path.read_text(encoding="utf-8")
-        if "adsbygoogle.js" in text:
-            routes_with_ads.append(route_for_file(path))
-    assert "/" in routes_with_ads
-    assert any(route.startswith("/es/guias/") and route != "/es/guias/" for route in routes_with_ads)
-    assert not any(route.startswith("/es/empleo/") and "calculadora" in route for route in routes_with_ads)
-    assert not any(route.startswith("/es/suites/") for route in routes_with_ads)
-    assert not any(route in {"/privacidad/","/cookies/","/contacto/"} for route in routes_with_ads)
+        assert "adsbygoogle.js" not in text, path
+        assert "mensaje europeo de google" not in text.lower(), path
+        assert "cuando esté publicado" not in text.lower(), path
 
 
 def test_sitemap_uses_route_specific_lastmod():
     text=(PUBLIC/"sitemap.xml").read_text(encoding="utf-8")
     assert "<changefreq>" not in text and "<priority>" not in text
-    assert "2026-09-13" in text
-    assert "2026-08-02" in text
+    assert "<loc>https://clicivo.com/aviso-legal/</loc><lastmod>2026-09-13</lastmod>" in text
+    assert "<loc>https://clicivo.com/cookies/</loc><lastmod>2026-12-05</lastmod>" in text
 
 
 def test_recovery_removes_repeated_tool_boilerplate():
@@ -501,7 +495,7 @@ def test_recovery_removes_repeated_tool_boilerplate():
         text=(PUBLIC/tool["path"].strip("/")/"index.html").read_text(encoding="utf-8")
         assert "Responsabilidad editorial de esta herramienta" not in text
         assert "benefit-ribbon" not in text
-        assert "Metodología, fuentes y política de correcciones" in text
+        assert "política de correcciones de Clicivo" in text
 
 
 def test_november_home_catalog_visible_before_secondary_content():
@@ -527,7 +521,7 @@ def test_november_quality_changes_without_index_loss():
         assert soup.select_one('link[rel="canonical"]')['href'] == 'https://clicivo.com' + tool['path']
     sitemap=(PUBLIC/'sitemap.xml').read_text(encoding='utf-8')
     assert sitemap.count('<url>') == 92
-    assert '<lastmod>2026-11-06</lastmod>' in sitemap
+    assert '<lastmod>2026-12-05</lastmod>' in sitemap
     assert '<lastmod>2026-09-13</lastmod>' in sitemap
 
 
@@ -537,8 +531,19 @@ def test_november_catalog_search_and_cache_busting():
     assert 'input[name="q"]' in js
     assert "every(token => searchable.includes(token))" in js
     assert "card.hidden = !show" in js
-    assert 'href="/assets/styles.css?v=20261205"' in html
-    assert 'src="/assets/site.js?v=20261205"' in html
+    assert 'href="/assets/styles.css?v=2026.12.05-revision"' in html
+    assert 'src="/assets/site.js?v=2026.12.05-revision"' in html
+
+
+def test_every_tool_has_a_distinct_practical_check():
+    checks = set()
+    for tool in TOOLS:
+        page = BeautifulSoup((PUBLIC / tool["path"].strip("/") / "index.html").read_text(encoding="utf-8"), "html.parser")
+        rendered = page.select_one("[data-usage-tip]").get_text(strip=True)
+        assert rendered == tool["usage_tip"]
+        assert rendered not in checks
+        assert "Clicivo permite guardar el escenario en este navegador" not in page.get_text()
+        checks.add(rendered)
 
 
 def test_youtube_view_presets_and_existing_canonical_urls():

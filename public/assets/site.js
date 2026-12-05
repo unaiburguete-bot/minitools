@@ -102,11 +102,116 @@
     } else apply();
   }
 
-    const track = (event, details = {}) => {
-    if (typeof window !== 'undefined' && window.gtag) {
+  let analyticsAllowed = false;
+  const track = (event, details = {}) => {
+    if (analyticsAllowed && window.gtag) {
       window.gtag('event', event, { page_path: location.pathname, ...details });
     }
   };
+
+  function initPrivacy() {
+    const panel = document.querySelector('#cookie-preferences');
+    if (!panel?.dataset.analyticsId) return;
+    const key = 'clicivo:analytics-consent:v1';
+    const measurementId = panel.dataset.analyticsId;
+    let tagStarted = false;
+    const preference = () => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(key));
+        if (saved?.expires > Date.now() && ['allow', 'deny'].includes(saved.choice)) return saved.choice;
+      } catch {
+        // Storage can be blocked or cleared by the browser.
+      }
+      return null;
+    };
+    const startAnalytics = () => {
+      if (analyticsAllowed) return;
+      analyticsAllowed = true;
+      window[`ga-disable-${measurementId}`] = false;
+      if (tagStarted) {
+        window.gtag('consent', 'update', { analytics_storage: 'granted' });
+        return;
+      }
+      tagStarted = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('consent', 'default', {
+        analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
+      });
+      window.gtag('js', new Date());
+      const url = new URL(location.pathname, location.origin);
+      let referrer = '';
+      if (document.referrer) {
+        const source = new URL(document.referrer);
+        referrer = source.origin;
+      }
+      window.gtag('config', measurementId, {
+        page_location: url.href,
+        page_referrer: referrer,
+        cookie_expires: 180 * 86400,
+        cookie_update: false,
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false
+      });
+      const script = document.createElement('script');
+      script.async = true;
+      script.referrerPolicy = 'no-referrer';
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
+      document.head.appendChild(script);
+    };
+    const stopAnalytics = () => {
+      window[`ga-disable-${measurementId}`] = true;
+      if (analyticsAllowed) {
+        window.gtag('consent', 'update', { analytics_storage: 'denied' });
+        analyticsAllowed = false;
+      }
+      for (const cookie of document.cookie.split(';')) {
+        const name = cookie.trim().split('=')[0];
+        if (name === '_ga' || name.startsWith('_ga_')) {
+          document.cookie = `${name}=; Max-Age=0; Path=/`;
+          document.cookie = `${name}=; Max-Age=0; Path=/; Domain=${location.hostname}`;
+        }
+      }
+    };
+    let opener;
+    document.querySelectorAll('[data-cookie-settings]').forEach(button => {
+      button.hidden = false;
+      button.addEventListener('click', () => {
+        opener = button;
+        panel.hidden = false;
+        panel.querySelector('button').focus();
+      });
+    });
+    panel.querySelectorAll('[data-analytics-choice]').forEach(button => {
+      button.addEventListener('click', () => {
+        const choice = button.dataset.analyticsChoice;
+        try {
+          localStorage.setItem(key, JSON.stringify({ choice, expires: Date.now() + 180 * 86400000 }));
+        } catch {
+          // The choice can still apply to this page.
+        }
+        if (choice === 'allow') startAnalytics();
+        else stopAnalytics();
+        panel.hidden = true;
+        opener?.focus();
+        opener = null;
+      });
+    });
+    const initialChoice = preference();
+    if (initialChoice === 'allow') startAnalytics();
+    else stopAnalytics();
+    panel.hidden = initialChoice !== null;
+    window.addEventListener('storage', event => {
+      if (event.key === key || event.key === null) {
+        const choice = preference();
+        if (choice === 'allow') startAnalytics();
+        else stopAnalytics();
+        panel.hidden = choice !== null;
+      }
+    });
+  }
+
+  window.clicivoTrack = track;
 
   function initAnalyticsInteractions() {
     document.addEventListener('click', event => {
@@ -127,16 +232,13 @@
       clearTimeout(timer);
       timer = setTimeout(() => {
         const term = search.value.trim();
-        if (term.length >= 2) track('catalog_search', { search_term: term.slice(0, 80) });
+        if (term.length >= 2) track('catalog_search');
       }, 700);
     });
     document.querySelectorAll('.filter[data-filter]').forEach(button => {
       button.addEventListener('click', () => track('catalog_filter', { filter_name: button.dataset.filter }));
     });
-    document.querySelector('[data-home-search]')?.addEventListener('submit', event => {
-      const term = event.currentTarget.querySelector('input[name="q"]')?.value?.trim() || '';
-      track('home_search_submit', { search_term: term.slice(0,80) });
-    });
+    document.querySelector('[data-home-search]')?.addEventListener('submit', () => track('home_search_submit'));
     document.querySelectorAll('[data-home-quick]').forEach(link => link.addEventListener('click', () => {
       track('home_quick_click', { target_tool: link.dataset.homeQuick });
     }));
@@ -1003,7 +1105,7 @@
       } catch (err) {
         const message = err.message || 'No se ha podido calcular. Revisa los datos.';
         form.querySelector('.error-message').textContent = message;
-        if (userTriggered) track('tool_error', { tool_id:id, error_message:message.slice(0,100) });
+        if (userTriggered) track('tool_error', { tool_id:id, error_type:'calculation' });
       }
     };
     form.addEventListener('submit', e => { e.preventDefault(); markStarted(); run(true); });
@@ -1039,6 +1141,7 @@
     window.ClicivoDebug = { calculate, loanPayment, loanSchedule, simulateCompound, formatInstagramText, renderFonts, renderCounter, UNIT_GROUPS };
   }
 
+  initPrivacy();
   rememberRecentTool();
   renderRecentTools();
   initFavorites();

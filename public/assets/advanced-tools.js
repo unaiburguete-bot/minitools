@@ -34,18 +34,14 @@
   const setError = (message = '') => { errorBox.textContent = message; };
   const setOutput = (html) => { output.innerHTML = html; output.classList.remove('result-placeholder'); };
   const placeholder = (text = 'Completa los campos para ver el resultado.') => { output.className = 'result-placeholder'; output.textContent = text; };
+  const submitLabel = form.querySelector('button[type="submit"] span:first-child');
+  const defaultSubmitLabel = submitLabel?.textContent;
   const setBusy = (busy, label = 'Procesando…') => {
-    form.querySelectorAll('button').forEach(btn => {
-      if (!btn.dataset.originalText) btn.dataset.originalText = btn.textContent;
-      btn.disabled = busy;
-      if (busy && btn.type === 'submit') btn.textContent = label;
-      if (!busy) btn.textContent = btn.dataset.originalText;
-    });
+    form.querySelectorAll('button').forEach(button => { button.disabled = busy; });
+    if (submitLabel) submitLabel.textContent = busy ? label : defaultSubmitLabel;
     form.classList.toggle('is-busy', busy);
   };
-  const track = (event, details = {}) => {
-    if (window.gtag) window.gtag('event', event, { tool_id: id, page_path: location.pathname, ...details });
-  };
+  const track = event => window.clicivoTrack?.(event, { tool_id: id });
 
   function formValues() {
     const values = {};
@@ -63,7 +59,7 @@
     const link = document.createElement('a');
     link.href = url; link.download = filename; link.style.display = 'none';
     document.body.appendChild(link); link.click(); link.remove();
-    track('file_download', { file_name: filename.slice(0, 90), file_size: blob.size || 0 });
+    track('file_download');
     setTimeout(() => URL.revokeObjectURL(url), 1500);
   }
 
@@ -110,7 +106,7 @@
     const selected = input.multiple ? accepted : accepted.slice(0,1);
     fileState.set(input.name, selected);
     renderFileSelection(input);
-    if (selected.length) track('file_upload', { files: selected.length, total_size: selected.reduce((sum,file)=>sum+(file.size||0),0) });
+    if (selected.length) track('file_upload');
   }
 
   function initFileInputs() {
@@ -150,7 +146,7 @@
     console.error(error);
     const message = error?.message || 'No se ha podido completar la operación. Revisa los archivos y vuelve a intentarlo.';
     setError(message);
-    track('tool_error', { error_message: message.slice(0,100) });
+    track('tool_error');
     setBusy(false);
   }
 
@@ -171,6 +167,7 @@
       if (match) {
         const a=Number(match[1]), b=Number(match[2]);
         if (a > b) throw new Error(`El rango ${token} está invertido.`);
+        if (a < 1 || b > count) throw new Error(`El rango ${token} queda fuera de las ${count} páginas del PDF.`);
         pages=Array.from({length:b-a+1},(_,i)=>a+i);
       } else if (/^\d+$/.test(token)) pages=[Number(token)];
       else throw new Error(`No se entiende el rango «${token}». Usa ejemplos como 1-3, 5, 8-10.`);
@@ -197,13 +194,28 @@
     const data=await out.save(); const blob=new Blob([data],{type:'application/pdf'});
     downloadBlob(blob,'pdf-unido-clicivo.pdf');
     setOutput(result('PDF unido',`${n0.format(pages)} páginas`,[item('Archivos combinados',n0.format(files.length)),item('Tamaño final',bytes(blob.size)),item('Calidad','Contenido original'),item('Procesamiento','Local')],'El archivo se ha generado y descargado.'));
-    track('tool_complete',{files:files.length,pages});
+    track('tool_complete');
   }
 
   async function splitPdf() {
     const file=requireFiles('file')[0]; const v=formValues();
-    if (!window.PDFLib || !window.JSZip) throw new Error('No se han podido cargar los componentes PDF y ZIP. Recarga la página.');
+    if (!window.PDFLib) throw new Error('No se ha podido cargar el componente PDF. Recarga la página.');
     const source=await PDFLib.PDFDocument.load(await file.arrayBuffer()); const count=source.getPageCount();
+    if (v.mode === 'single') {
+      const selected = uniquePageSelection(v.ranges, count);
+      const output = await PDFLib.PDFDocument.create();
+      const pages = await output.copyPages(source, selected);
+      pages.forEach(page => output.addPage(page));
+      const blob = new Blob([await output.save()], {type:'application/pdf'});
+      downloadBlob(blob, `${cleanBase(file.name)}-seleccion.pdf`);
+      setOutput(result('Páginas extraídas', `${n0.format(pages.length)} páginas`, [
+        item('Páginas originales', n0.format(count)),
+        item('Descarga', 'PDF'),
+        item('Procesamiento', 'Local')
+      ], 'Las páginas siguen el orden de la selección.'));
+      track('tool_complete');
+      return;
+    }
     const groups=v.mode==='each' ? Array.from({length:count},(_,i)=>[i]) : parsePageGroups(v.ranges,count);
     if (groups.length > 250) throw new Error('Este PDF generaría más de 250 archivos. Divide la operación en varios lotes.');
     const generated=[];
@@ -214,14 +226,14 @@
     }
     await downloadFiles(generated,`${cleanBase(file.name)}-dividido.zip`,true);
     setOutput(result('PDF dividido',`${n0.format(generated.length)} archivos`,[item('Páginas originales',n0.format(count)),item('Modo',v.mode==='each'?'Una por archivo':'Rangos'),item('Descarga','ZIP'),item('Procesamiento','Local')],'La descarga incluye todos los PDF generados.'));
-    track('tool_complete',{files:generated.length,pages:count});
+    track('tool_complete');
   }
 
   async function getPdfJsDocument(file) {
     if (!window.pdfjsLib) throw new Error('No se ha podido cargar el visor PDF. Recarga la página.');
     pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     const bytes=new Uint8Array(await file.arrayBuffer());
-    return {bytes,doc:await pdfjsLib.getDocument({data:bytes.slice()}).promise};
+    return {bytes,doc:await pdfjsLib.getDocument({data:bytes.slice(),isEvalSupported:false}).promise};
   }
 
   async function loadOrganizerPreview() {
@@ -274,7 +286,7 @@
     }
     const data=await out.save(); const blob=new Blob([data],{type:'application/pdf'}); downloadBlob(blob,`${cleanBase(organizeState.file.name)}-organizado.pdf`);
     setOutput(result('PDF organizado',`${organizeState.pages.length} páginas`,[item('Archivo',escapeHtml(organizeState.file.name)),item('Tamaño final',bytes(blob.size)),item('Páginas eliminadas',n0.format((await source.getPageCount())-organizeState.pages.length)),item('Procesamiento','Local')],'El PDF organizado se ha descargado.'));
-    track('tool_complete',{pages:organizeState.pages.length});
+    track('tool_complete');
   }
 
   function decodeImage(file) {
@@ -325,7 +337,7 @@
     }
     const data=await pdf.save(); const blob=new Blob([data],{type:'application/pdf'}); downloadBlob(blob,'imagenes-clicivo.pdf');
     setOutput(result('PDF creado',`${files.length} páginas`,[item('Imágenes',n0.format(files.length)),item('Tamaño',bytes(blob.size)),item('Página',v.pageSize.toUpperCase()),item('Procesamiento','Local')],'Las imágenes se han convertido y descargado como PDF.'));
-    track('tool_complete',{files:files.length});
+    track('tool_complete');
   }
 
   async function pdfToJpg() {
@@ -341,7 +353,7 @@
     await downloadFiles(generated,`${cleanBase(file.name)}-jpg.zip`,generated.length>1);
     const total=generated.reduce((sum,f)=>sum+f.blob.size,0);
     setOutput(result('Conversión completada',`${generated.length} imágenes`,[item('Páginas del PDF',n0.format(doc.numPages)),item('Páginas convertidas',n0.format(generated.length)),item('Peso total',bytes(total)),item('Resolución',`${v.scale}×`)],'Las páginas convertidas se han descargado.'));
-    track('tool_complete',{pages:generated.length});
+    track('tool_complete');
   }
 
   async function processImageBatch(mode) {
@@ -370,7 +382,7 @@
     let comparison='';
     if(files[0]&&generated[0]){const originalUrl=URL.createObjectURL(files[0]),resultUrl=URL.createObjectURL(generated[0].blob);previewUrls.push(originalUrl,resultUrl);comparison=`<div class="image-compare" aria-label="Comparación visual de la primera imagen"><figure><img src="${originalUrl}" alt="Primera imagen antes de procesar"><figcaption><strong>Antes</strong><span>${bytes(files[0].size)}</span></figcaption></figure><figure><img src="${resultUrl}" alt="Primera imagen después de procesar"><figcaption><strong>Después</strong><span>${bytes(generated[0].blob.size)}</span></figcaption></figure></div><p class="result-note">Vista previa de la primera imagen del lote. Revisa detalle, bordes y texto antes de usar todos los archivos.</p>`;}
     setOutput(result('Imágenes procesadas',n0.format(generated.length),[item('Peso original',bytes(totalBefore)),item('Peso final',bytes(totalAfter)),item('Variación',`${nf.format(saving)} %`),item('Procesamiento','Local')],'Los archivos se han descargado.',comparison+table));
-    track('tool_complete',{files:files.length,mode});
+    track('tool_complete');
   }
 
   function cropGeometry(img,v) {
@@ -398,7 +410,7 @@
     const mime=`image/${v.format}`; const {canvas,ctx}=createCanvas(g.w*scale,g.h*scale,mime);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(cropState.image.source,g.sx,g.sy,g.w,g.h,0,0,canvas.width,canvas.height);
     const blob=await canvasBlob(canvas,mime,v.quality/100); const name=`${cleanBase(cropState.file.name)}-recortada.${extensionFor(mime)}`;downloadBlob(blob,name);
     setOutput(result('Imagen recortada',`${canvas.width} × ${canvas.height} px`,[item('Formato',extensionFor(mime).toUpperCase()),item('Tamaño',bytes(blob.size)),item('Proporción',v.aspect==='free'?'Original':v.aspect),item('Procesamiento','Local')],'La imagen recortada se ha descargado.'));
-    track('tool_complete',{width:canvas.width,height:canvas.height});
+    track('tool_complete');
   }
 
   function wordsIn(text) { return String(text||'').match(/[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu)||[]; }
@@ -436,7 +448,7 @@
     const v=formValues(); const diff=lineDiff(v.original||'',v.revised||''); const counts={add:0,remove:0,same:0}; diff.forEach(([type])=>counts[type]++);
     const lines=diff.map(([type,text])=>`<div class="diff-line diff-${type}"><span>${type==='add'?'+':type==='remove'?'−':' '}</span><code>${escapeHtml(text)||'&nbsp;'}</code></div>`).join('');
     setOutput(result('Diferencias',n0.format(counts.add+counts.remove),[item('Líneas añadidas',n0.format(counts.add)),item('Líneas eliminadas',n0.format(counts.remove)),item('Sin cambios',n0.format(counts.same)),item('Método','Comparación por líneas')],'Verde indica contenido añadido y rojo contenido eliminado.',`<div class="diff-view">${lines}</div>`));
-    track('tool_complete',{added:counts.add,removed:counts.remove});
+    track('tool_complete');
   }
 
   function qrLevel(level) { return window.QRCode?.CorrectLevel?.[level] ?? window.QRCode?.CorrectLevel?.M; }
@@ -451,7 +463,7 @@
       const canvas=output.querySelector('#qr-output canvas'),img=output.querySelector('#qr-output img');
       if(canvas)canvas.toBlob(blob=>downloadBlob(blob,'codigo-qr-clicivo.png'),'image/png'); else if(img){const a=document.createElement('a');a.href=img.src;a.download='codigo-qr-clicivo.png';a.click();}
     });
-    track('tool_complete',{type:id});
+    track('tool_complete');
   }
 
   function escapeWifi(value){return String(value||'').replace(/([\\;,:"])/g,'\\$1');}

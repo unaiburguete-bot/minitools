@@ -17,6 +17,7 @@ GUIDES = json.loads((ROOT / "content" / "guides.json").read_text(encoding="utf-8
 SITE = json.loads((ROOT / "config" / "site.json").read_text(encoding="utf-8"))
 ORIGIN = SITE["site_origin"].rstrip("/")
 UPDATED = SITE["updated"]
+ASSET_VERSION = SITE["quality_version"]
 
 CATEGORY_META = {
     "PDF y documentos": {"path": "/es/pdf/", "icon": "▤", "description": "Une, divide, organiza y convierte documentos PDF sin subirlos a Clicivo."},
@@ -249,8 +250,8 @@ FORM_SCHEMAS = {
 ],
 "pdf-split": [
     ("file", "file", "Selecciona un PDF", ".pdf,application/pdf", False, None, None, "El archivo se procesa en tu navegador."),
-    ("select", "mode", "Modo de división", "ranges", None, None, None, [("ranges", "Crear archivos por rangos"), ("each", "Una página por archivo")]),
-    ("text", "ranges", "Rangos", "1-3, 4-6, 9", None, None, None, "Separa cada archivo con comas."),
+    ("select", "mode", "Modo de división", "ranges", None, None, None, [("ranges", "Un archivo por rango (ZIP)"), ("single", "Todas las páginas elegidas en un PDF"), ("each", "Una página por archivo (ZIP)")]),
+    ("text", "ranges", "Rangos", "1-3, 4-6, 9", None, None, None, "Usa comas entre páginas o rangos. En modo de una página por archivo se separa todo el PDF."),
 ],
 "pdf-organize": [
     ("file", "file", "Selecciona un PDF", ".pdf,application/pdf", False, None, None, "Después podrás arrastrar, girar y eliminar páginas."),
@@ -410,23 +411,15 @@ def json_ld(data) -> str:
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "</script>"
 
 
-def head(title: str, description: str, route: str, ld=None, image: str = "/assets/og-clicivo.png", indexable: bool = True, adsense: bool = True) -> str:
+def head(title: str, description: str, route: str, ld=None, image: str = "/assets/og-clicivo.png", indexable: bool = True) -> str:
     full_title = title if title.endswith("Clicivo") else f"{title} | Clicivo"
     url = canonical(route)
     robots_value = "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" if indexable else "noindex,follow"
-    consent_bootstrap = f"""<script>
-window.dataLayer=window.dataLayer||[];
-function gtag(){{dataLayer.push(arguments);}}
-gtag('consent','default',{{ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500}});
-gtag('set','ads_data_redaction',true);
-gtag('js',new Date());
-gtag('config','{esc(SITE["analytics_measurement_id"])}',{{anonymize_ip:true}});
-</script>"""
     blocks = [
         "<!doctype html><html lang=\"es\"><head>",
         '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">',
-        *([f'<meta name="google-adsense-account" content="{esc(SITE["adsense_account_id"])}">'] if adsense else []),
+        *([f'<meta name="google-adsense-account" content="{esc(SITE["adsense_account_id"])}">'] if route == "/" else []),
         f"<title>{esc(full_title)}</title>",
         f'<meta name="description" content="{esc(description[:158])}">',
         f'<link rel="canonical" href="{esc(url)}">',
@@ -434,13 +427,8 @@ gtag('config','{esc(SITE["analytics_measurement_id"])}',{{anonymize_ip:true}});
         f'<meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:site_name" content="Clicivo"><meta property="og:title" content="{esc(full_title)}"><meta property="og:description" content="{esc(description[:200])}"><meta property="og:url" content="{esc(url)}"><meta property="og:image" content="{esc(canonical(image))}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">',
         f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(full_title)}"><meta name="twitter:description" content="{esc(description[:200])}"><meta name="twitter:image" content="{esc(canonical(image))}">',
         '<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/favicon-48.png" sizes="48x48"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">',
-        '<link rel="preconnect" href="https://www.googletagmanager.com">',
-        '<link rel="stylesheet" href="/assets/styles.css?v=20261205">',
+        f'<link rel="stylesheet" href="/assets/styles.css?v={esc(ASSET_VERSION)}">',
         '<meta name="theme-color" content="#2657d8">',
-        *(['<link rel="preconnect" href="https://pagead2.googlesyndication.com">'] if adsense else []),
-        consent_bootstrap,
-        f'<script async src="https://www.googletagmanager.com/gtag/js?id={esc(SITE["analytics_measurement_id"])}"></script>',
-        *([f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={esc(SITE["adsense_account_id"])}" crossorigin="anonymous"></script>'] if adsense else []),
     ]
     if ld:
         for block in (ld if isinstance(ld, list) else [ld]):
@@ -461,16 +449,25 @@ def header() -> str:
 
 
 def footer(extra_scripts: str = "") -> str:
+    contact_link = '<a href="/contacto/">Contacto</a>' if SITE.get('contact_email') else ''
     return f'''\
 <footer class="site-footer"><div class="container">
 <div class="footer-grid">
 <div><a class="brand" href="/"><img src="/assets/logo-mark.svg" width="34" height="34" alt=""><span>Clicivo</span></a><p>{esc(SITE['site_tagline'])}</p></div>
 <div><h3>Herramientas</h3><a href="/es/pdf/">PDF y documentos</a><a href="/es/imagenes/">Imágenes</a><a href="/es/productividad/">Texto y productividad</a><a href="/es/finanzas/">Finanzas</a><a href="/es/redes-sociales/">Creadores</a><a href="/es/empleo/">Empleo</a><a href="/es/suites/">Suites integradas</a></div>
-<div><h3>Confianza</h3><a href="/es/guias/">Guías prácticas</a><a href="/sobre-clicivo/">Quiénes somos</a><a href="/metodologia/">Metodología y correcciones</a><a href="/condiciones-de-uso/">Condiciones de uso</a><a href="/publicidad-y-afiliacion/">Publicidad y afiliación</a><a href="/contacto/">Contacto</a></div>
-<div><h3>Legal y privacidad</h3><a href="/aviso-legal/">Aviso legal</a><a href="/privacidad/">Política de privacidad</a><a href="/cookies/">Política de cookies</a><p>El mensaje europeo de Google permite revisar o retirar el consentimiento cuando está publicado.</p></div>
-</div><div class="footer-bottom">© 2026 Clicivo · Revisión general: {esc(UPDATED)} · Versión {esc(SITE.get('quality_version','2026.08'))}.</div>
+<div><h3>Sobre Clicivo</h3><a href="/es/guias/">Guías prácticas</a><a href="/sobre-clicivo/">Quiénes somos</a><a href="/metodologia/">Metodología</a><a href="/condiciones-de-uso/">Condiciones de uso</a><a href="/publicidad-y-afiliacion/">Financiación</a>{contact_link}</div>
+<div><h3>Legal y privacidad</h3><a href="/aviso-legal/">Aviso legal</a><a href="/privacidad/">Política de privacidad</a><a href="/cookies/">Política de cookies</a><button type="button" class="privacy-settings" data-cookie-settings aria-controls="cookie-preferences" hidden>Preferencias de cookies</button></div>
+</div><div class="footer-bottom">© Clicivo</div>
 </div></footer>
-<script src="/assets/site.js?v=20261205" defer></script>{extra_scripts}</body></html>'''
+<section class="cookie-preferences" id="cookie-preferences" aria-labelledby="cookie-preferences-title" data-analytics-id="{esc(SITE['analytics_measurement_id'])}" hidden>
+  <h2 id="cookie-preferences-title">Cookies de analítica</h2>
+  <p>Con tu permiso, usamos Google Analytics para saber qué herramientas se utilizan y mejorar Clicivo. Puedes cambiar de opinión en cualquier momento. <a href="/cookies/">Política de cookies</a></p>
+  <div class="cookie-preferences-actions">
+    <button class="btn btn-secondary" type="button" data-analytics-choice="deny">Rechazar analítica</button>
+    <button class="btn btn-secondary" type="button" data-analytics-choice="allow">Aceptar analítica</button>
+  </div>
+</section>
+<script src="/assets/site.js?v={esc(ASSET_VERSION)}" defer></script>{extra_scripts}</body></html>'''
 
 
 ADVANCED_TOOL_IDS = {
@@ -529,7 +526,7 @@ def tool_scripts(tool) -> str:
             tags.append('<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer crossorigin="anonymous" referrerpolicy="no-referrer"></script>')
         if tool_id in QR_TOOLS:
             tags.append('<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer crossorigin="anonymous" referrerpolicy="no-referrer"></script>')
-        tags.append('<script src="/assets/advanced-tools.js?v=20261106" defer></script>')
+        tags.append(f'<script src="/assets/advanced-tools.js?v={esc(ASSET_VERSION)}" defer></script>')
     return "".join(tags)
 
 def breadcrumb(items):
@@ -771,7 +768,6 @@ def tool_page(tool):
         "provider":{"@type":"Organization","name":"Clicivo","url":ORIGIN}
     }
     faq_ld={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in tool['faqs']]}
-    badge='<span class="badge">Nueva herramienta</span>' if tool.get('new') else '<span class="eyebrow">Herramienta revisada</span>'
     notes=''.join(f'<div class="notice"><strong>Importante:</strong> {esc(n)}</div>' for n in tool.get('notes',[]))
     sources=''.join(f'<li><a href="{esc(url)}" target="_blank" rel="noopener">{esc(name)}</a></li>' for name,url in tool['sources'])
     faqs=''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q,a in tool['faqs'])
@@ -789,12 +785,13 @@ def tool_page(tool):
     accent=esc(tool.get('accent','blue'))
     benefit_heading=esc(tool.get('benefit_heading','Obtén un resultado que puedas utilizar'))
     benefit_copy=esc(tool.get('benefit_copy',tool['description']))
-    hook=esc(tool.get('hook',tool['description']))
     result_heading=esc(tool.get('result_heading','Una cifra clara para decidir mejor'))
+    method_heading = "Método y ejemplo" if tool['id'] in ADVANCED_TOOL_IDS else "Fórmula y ejemplo"
+    feedback = '<p class="editorial-note">Si detectas un error reproducible, <a href="/contacto/">comunícalo aquí</a>.</p>' if SITE.get('contact_email') else ''
     favorite=f'<button class="tool-favorite js-favorite-tool" type="button" data-favorite-tool="{esc(tool["id"])}" data-favorite-title="{esc(tool["short_title"])}" data-favorite-path="{esc(tool["path"])}" aria-pressed="false">☆ Guardar</button>'
-    return head(tool.get('seo_title',tool['title']),tool['description'],tool['path'],[app_ld,faq_ld,crumb_ld],adsense=not SITE.get('recovery_mode',False))+header()+f'''
+    return head(tool.get('seo_title',tool['title']),tool['description'],tool['path'],[app_ld,faq_ld,crumb_ld])+header()+f'''
 <main id="contenido" class="tool-app accent-{accent}" data-tool-page="{esc(tool['id'])}" data-tool-title="{esc(tool['short_title'])}" data-tool-path="{esc(tool['path'])}"><div class="container">{crumbs}</div>
-<section class="tool-hero saas-hero"><div class="container saas-hero-grid"><div class="saas-hero-copy">{badge}<p class="curiosity-hook">{hook}</p><h1>{esc(tool['title'])}</h1><p class="hero-benefit">{esc(tool['description'])}</p><div class="trust-inline"><span>✓ Gratis y sin registro</span><span>✓ Resultado en segundos</span><span>✓ Privacidad desde el diseño</span></div>{favorite}</div><aside class="hero-outcome-card"><span class="status-dot"><i></i> Lista para usar</span><h2>{benefit_heading}</h2><p>{benefit_copy}</p><ul>{feature_html}</ul></aside></div></section>
+<section class="tool-hero saas-hero"><div class="container saas-hero-grid"><div class="saas-hero-copy"><h1>{esc(tool['title'])}</h1><p class="hero-benefit">{esc(tool['description'])}</p>{favorite}</div><aside class="hero-outcome-card"><h2>{benefit_heading}</h2><p>{benefit_copy}</p><ul>{feature_html}</ul></aside></div></section>
 <section class="container app-workspace"><div class="tool-layout">{form_html(tool)}<aside class="result-panel app-card" aria-live="polite" data-report-title="{esc(tool['title'])}" data-report-path="{esc(tool['path'])}"><div class="app-card-head result-head"><span class="app-step">02</span><div><p class="result-kicker">Tu resultado</p><h2>{result_heading}</h2></div></div>{export_badge}<div id="result-body" class="result-placeholder">Completa los campos y pulsa calcular. Aquí verás el resultado, el desglose y los escenarios.</div><div class="result-actions">{result_actions}</div></aside></div>{notes}
 <div class="content-stack">
 {usage_block(tool)}
@@ -803,11 +800,11 @@ def tool_page(tool):
 {affiliate_block(tool)}
 {suite_block(tool)}
 {guide_block(tool)}
-<section class="content-card"><span class="section-badge">Cálculo transparente</span><h2>Fórmula, método y un ejemplo realista</h2><p class="formula">{esc(tool['formula'])}</p><h3>Ejemplo práctico</h3><p>{esc(tool['example'])}</p><p>Las estimaciones se separan de los datos introducidos. En materias económicas, laborales o fiscales, contrasta el resultado con documentación y asesoramiento adecuados.</p></section>
-<section class="content-card faq"><span class="section-badge">Respuestas rápidas</span><h2>Preguntas frecuentes antes de usar la herramienta</h2>{faqs}</section>
+<section class="content-card"><h2>{method_heading}</h2><p class="formula">{esc(tool['formula'])}</p><h3>Ejemplo práctico</h3><p>{esc(tool['example'])}</p><h3>Qué conviene comprobar</h3><p data-usage-tip>{esc(tool['usage_tip'])}</p></section>
+<section class="content-card faq"><h2>Preguntas frecuentes</h2>{faqs}</section>
 <section class="content-card"><span class="section-badge">Confianza</span><h2>Fuentes, actualización y correcciones</h2><p>Última revisión: <strong>{esc(review_date)}</strong> · Referencias enlazadas: <strong>{len(tool['sources'])}</strong>. Las plataformas, normas y productos pueden cambiar, por eso mostramos las referencias y los límites de cada cálculo.</p><ul class="source-list">{sources}</ul><p><a href="/metodologia/">Consulta la metodología editorial y la política de correcciones de Clicivo.</a></p></section>
 <section class="content-card"><span class="section-badge">Siguiente paso</span><h2>Continúa con una herramienta relacionada</h2><div class="related-grid">{rel}</div></section>
-<p class="editorial-note">Metodología, fuentes y política de correcciones: <a href="/metodologia/">cómo revisamos las herramientas</a>. Si detectas un error reproducible, <a href="/contacto/">comunícalo aquí</a>.</p>
+{feedback}
 </div></section></main>'''+footer(tool_scripts(tool))
 
 def page_schema(title,desc,route):
@@ -821,7 +818,7 @@ def collection_page(title,desc,route,tools,eyebrow="Colección de herramientas",
     popular_links=''.join(f'<a class="related-link" href="{esc(t["path"])}"><span>{esc(t["short_title"])}</span><b aria-hidden="true">→</b></a>' for t in popular)
     clusters=sorted({t['cluster'] for t in tools})
     cluster_text=', '.join(clusters)
-    return head(title,desc,route,[page_schema(title,desc,route),crumb_ld],indexable=indexable,adsense=False)+header()+f'''
+    return head(title,desc,route,[page_schema(title,desc,route),crumb_ld],indexable=indexable)+header()+f'''
 <main id="contenido"><div class="container">{crumbs}</div>
 <section class="tool-hero collection-hero"><div class="container"><span class="eyebrow">{esc(eyebrow)}</span><p class="curiosity-hook">Menos pasos, más claridad y resultados que puedes reutilizar.</p><h1>{esc(title)}</h1><p>{esc(desc)}</p><div class="collection-stats"><span><b>{len(tools)}</b> herramientas</span><span>Gratis y sin registro</span><span>Diseñadas para móvil</span></div></div></section>
 <section class="section section-tight"><div class="container"><div class="content-card collection-intro"><span class="section-badge">Resuelve la tarea de principio a fin</span><h2>Todo lo que necesitas para {esc(title.lower())}</h2><p>Esta colección reúne herramientas de {esc(cluster_text)}. Cada utilidad tiene una función diferente, una metodología visible y un resultado que puedes copiar, descargar o continuar en otra herramienta.</p><div class="related-grid">{popular_links}</div></div></div></section>
@@ -851,7 +848,7 @@ def guide_page(guide):
 def guide_hub():
     cards=''.join(guide_card(g) for g in GUIDES)
     desc='Guías prácticas de Clicivo para interpretar resultados, evitar errores y sacar más partido a calculadoras, herramientas para creadores, empleo, PDF e imágenes.'
-    return head('Guías prácticas para interpretar cálculos y herramientas',desc,'/es/guias/',page_schema('Guías de Clicivo',desc,'/es/guias/'),adsense=False)+header()+f'''<main id="contenido"><section class="tool-hero collection-hero"><div class="container"><span class="eyebrow">Contenido editorial original</span><h1>Guías para entender el resultado, no solo obtener una cifra</h1><p>{esc(desc)}</p></div></section><section class="section"><div class="container"><div class="guide-grid">{cards}</div></div></section></main>'''+footer()
+    return head('Guías prácticas para interpretar cálculos y herramientas',desc,'/es/guias/',page_schema('Guías de Clicivo',desc,'/es/guias/'))+header()+f'''<main id="contenido"><section class="tool-hero collection-hero"><div class="container"><span class="eyebrow">Contenido editorial original</span><h1>Guías para entender el resultado, no solo obtener una cifra</h1><p>{esc(desc)}</p></div></section><section class="section"><div class="container"><div class="guide-grid">{cards}</div></div></section></main>'''+footer()
 
 def suite_card(suite_id, suite):
     icon = {"creadores":"✦","laboral":"€","documentos":"▤"}.get(suite_id,"◆")
@@ -861,7 +858,7 @@ def suite_card(suite_id, suite):
 def suite_hub():
     desc='Tres espacios de trabajo integrados para reutilizar datos, comparar resultados y realizar varias operaciones sin saltar entre páginas.'
     cards=''.join(suite_card(k,v) for k,v in SUITES.items())
-    return head('Suites integradas de Clicivo',desc,'/es/suites/',page_schema('Suites integradas de Clicivo',desc,'/es/suites/'),adsense=False)+header()+f'''
+    return head('Suites integradas de Clicivo',desc,'/es/suites/',page_schema('Suites integradas de Clicivo',desc,'/es/suites/'))+header()+f'''
 <main id="contenido"><section class="tool-hero collection-hero suite-hub-hero"><div class="container"><span class="eyebrow">Producto, no solo calculadoras</span><h1>Suites integradas para resolver flujos completos</h1><p>{esc(desc)}</p><div class="collection-stats"><span><b>3</b> espacios de trabajo</span><span>Datos locales</span><span>Diseñadas primero para móvil</span></div></div></section><section class="section"><div class="container"><div class="suite-grid">{cards}</div></div></section><section class="section section-tight"><div class="container"><div class="quality-card"><div><strong>Una sola entrada, varios resultados</strong><p>Las suites conectan tareas que normalmente obligan a repetir datos o volver a seleccionar archivos.</p></div><div><strong>Las herramientas individuales siguen disponibles</strong><p>Cuando necesites más detalle, cada suite enlaza a las calculadoras especializadas sin duplicar su intención.</p></div></div></div></section></main>'''+footer()
 
 
@@ -878,8 +875,8 @@ def suite_creators_page():
 <div class="form-actions"><button class="btn btn-primary" type="submit">Actualizar panel →</button><button class="btn btn-secondary" type="button" data-suite-save>Guardar fotografía</button><button class="btn btn-ghost" type="button" data-suite-load>Recuperar</button></div><div class="error-message" data-suite-error role="alert"></div></form>
 <aside class="suite-results app-card"><div class="app-card-head"><span class="app-step">02</span><div><p class="result-kicker">Panel integrado</p><h2>Compara sin mezclar métricas</h2></div></div><div data-suite-result class="suite-result"></div><div class="result-actions"><button class="btn btn-primary" type="button" data-suite-pdf>Descargar PDF</button><button class="btn btn-secondary" type="button" data-suite-copy>Copiar resumen</button></div></aside></div></section>
 <section class="section"><div class="container"><div class="content-card"><span class="section-badge">Cómo usar la suite</span><h2>Una fotografía comparable, no una clasificación entre plataformas</h2><p>RPM de YouTube y TikTok utilizan bases distintas y no deben interpretarse como una comparación directa de valor. El panel sirve para guardar una fotografía de cada canal con un criterio estable y repetirla en el siguiente periodo.</p></div><div class="section-head"><div><span class="eyebrow">Más detalle</span><h2>Abre la calculadora especializada cuando lo necesites</h2></div></div><div class="tool-grid">{links}</div></div></section></main>'''
-    scripts='<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js" defer crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="/assets/suites.js?v=20261106" defer></script>'
-    return head(suite['title'],suite['description'],suite['path'],[page_schema(suite['title'],suite['description'],suite['path']),crumb_ld],adsense=False)+header()+body+footer(scripts)
+    scripts=f'<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js" defer crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="/assets/suites.js?v={esc(ASSET_VERSION)}" defer></script>'
+    return head(suite['title'],suite['description'],suite['path'],[page_schema(suite['title'],suite['description'],suite['path']),crumb_ld])+header()+body+footer(scripts)
 
 
 def suite_labor_page():
@@ -894,8 +891,8 @@ def suite_labor_page():
 <div class="form-actions"><button class="btn btn-primary" type="submit">Calcular escenario →</button><button class="btn btn-secondary" type="button" data-suite-save>Guardar fotografía</button><button class="btn btn-ghost" type="button" data-suite-load>Recuperar</button></div><div class="error-message" data-suite-error role="alert"></div></form>
 <aside class="suite-results app-card"><div class="app-card-head"><span class="app-step">02</span><div><p class="result-kicker">Panel laboral</p><h2>Una lectura conectada del escenario</h2></div></div><div data-suite-result class="suite-result"></div><div class="notice"><strong>Importante:</strong> resultado orientativo. El IRPF, cotizaciones, vacaciones e indemnización reales dependen de situación personal, convenio, contrato, bases y causa de extinción.</div><div class="result-actions"><button class="btn btn-primary" type="button" data-suite-pdf>Descargar PDF</button><button class="btn btn-secondary" type="button" data-suite-copy>Copiar resumen</button></div></aside></div></section>
 <section class="section"><div class="container"><div class="content-card"><span class="section-badge">Fuentes y límites</span><h2>La suite conecta cálculos; no convierte estimaciones en cifras oficiales</h2><p>Consulta el Estatuto de los Trabajadores, la Agencia Tributaria y la Seguridad Social y utiliza las calculadoras especializadas para revisar cada apartado con más detalle.</p><ul class="source-list"><li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430" target="_blank" rel="noopener">BOE · Estatuto de los Trabajadores</a></li><li><a href="https://sede.agenciatributaria.gob.es/Sede/retenciones-ingresos-cuenta-pagos-cuenta.html" target="_blank" rel="noopener">Agencia Tributaria · Retenciones</a></li><li><a href="https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/CotizacionRecaudacionTrabajadores" target="_blank" rel="noopener">Seguridad Social · Cotización</a></li></ul></div><div class="tool-grid">{links}</div></div></section></main>'''
-    scripts='<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js" defer crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="/assets/suites.js" defer></script>'
-    return head(suite['title'],suite['description'],suite['path'],[page_schema(suite['title'],suite['description'],suite['path']),crumb_ld],adsense=False)+header()+body+footer(scripts)
+    scripts=f'<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js" defer crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="/assets/suites.js?v={esc(ASSET_VERSION)}" defer></script>'
+    return head(suite['title'],suite['description'],suite['path'],[page_schema(suite['title'],suite['description'],suite['path']),crumb_ld])+header()+body+footer(scripts)
 
 
 def suite_documents_page():
@@ -907,8 +904,8 @@ def suite_documents_page():
 <section class="section section-tight"><div class="container"><div class="file-suite-grid"><section class="app-card file-suite-card"><div class="app-card-head"><span class="app-step">01</span><div><h2>Espacio PDF</h2><p>Selecciona una vez y extrae, separa o convierte páginas.</p></div></div><label class="file-drop"><input name="pdfFile" type="file" accept=".pdf,application/pdf"><span><b>Seleccionar PDF</b><small>El archivo no se sube a Clicivo</small></span></label><div class="file-selection suite-file-status" data-pdf-status></div><div class="field"><label for="pdfPages">Páginas</label><input id="pdfPages" name="pdfPages" type="text" value="todas" placeholder="todas · 1-3, 5, 8-10"><small>Puedes cambiar la selección entre operaciones.</small></div><div class="suite-action-grid"><button class="btn btn-primary" type="button" data-pdf-action="extract">Extraer selección</button><button class="btn btn-secondary" type="button" data-pdf-action="split">Separar en PDF</button><button class="btn btn-secondary" type="button" data-pdf-action="jpg">Convertir a JPG</button></div></section>
 <section class="app-card file-suite-card"><div class="app-card-head"><span class="app-step">02</span><div><h2>Espacio de imágenes</h2><p>Selecciona un lote y cambia tamaño, calidad y formato sin volver a subirlo.</p></div></div><label class="file-drop"><input name="imageFiles" type="file" accept="image/*" multiple><span><b>Seleccionar imágenes</b><small>Procesamiento local y por lotes</small></span></label><div class="file-selection suite-file-status" data-image-status></div><div class="suite-image-preview" data-image-preview></div><div class="fields"><div class="field"><label for="maxWidth">Ancho máximo (px)</label><input id="maxWidth" name="maxWidth" type="number" min="0" max="20000" value="1920"></div><div class="field"><label for="maxHeight">Alto máximo (px)</label><input id="maxHeight" name="maxHeight" type="number" min="0" max="20000" value="1920"></div><div class="field"><label for="quality">Calidad</label><input id="quality" name="quality" type="range" min="30" max="100" value="85"></div><div class="field"><label for="imageFormat">Formato</label><select id="imageFormat" name="imageFormat"><option value="webp">WebP</option><option value="jpeg">JPG</option><option value="png">PNG</option></select></div></div><div class="suite-action-grid"><button class="btn btn-primary" type="button" data-image-action="optimize">Redimensionar + optimizar</button><button class="btn btn-secondary" type="button" data-image-action="convert">Convertir formato</button><button class="btn btn-secondary" type="button" data-image-action="clean">Crear copia sin metadatos habituales</button></div></section></div><div class="app-card suite-results file-suite-result"><div class="app-card-head"><span class="app-step">03</span><div><p class="result-kicker">Resultado</p><h2>Reutiliza los archivos cargados</h2></div></div><div class="error-message" data-suite-error role="alert"></div><div data-suite-result class="suite-result"><p class="result-placeholder">Selecciona un PDF o imágenes y ejecuta una operación. Los archivos seguirán disponibles en memoria para el siguiente paso.</p></div></div></div></section>
 <section class="section"><div class="container"><div class="content-card"><span class="section-badge">Privacidad por diseño</span><h2>El archivo no necesita viajar a un servidor para estas operaciones</h2><p>La suite utiliza APIs del navegador y bibliotecas JavaScript para procesar localmente PDF e imágenes. Cierra la pestaña para liberar la memoria del navegador.</p></div><div class="tool-grid">{links}</div></div></section></main>'''
-    scripts='<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="/assets/suites.js" defer></script>'
-    return head(suite['title'],suite['description'],suite['path'],[page_schema(suite['title'],suite['description'],suite['path']),crumb_ld],adsense=False)+header()+body+footer(scripts)
+    scripts=f'<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="/assets/suites.js?v={esc(ASSET_VERSION)}" defer></script>'
+    return head(suite['title'],suite['description'],suite['path'],[page_schema(suite['title'],suite['description'],suite['path']),crumb_ld])+header()+body+footer(scripts)
 
 
 def homepage():
@@ -949,9 +946,9 @@ def homepage():
 <section class="section section-trust"><div class="container"><div class="quality-card"><div><strong>Resultados que puedes reutilizar</strong><p>Copia el resultado o exporta informes PDF y CSV en las calculadoras compatibles.</p></div><div><strong>Privacidad y método visibles</strong><p>Los archivos se procesan en tu dispositivo cuando la herramienta lo indica; las estimaciones explican sus supuestos.</p><a href="/metodologia/">Cómo funciona Clicivo →</a></div></div></div></section>
 </main>'''+footer()
 
-def legal_page(title,route,body):
+def legal_page(title,route,body,indexable=True):
     crumbs,crumb_ld=breadcrumb([("Inicio","/"),(title,None)])
-    return head(title,f"Consulta la información, condiciones y criterios aplicables a {title.lower()} en el sitio web de Clicivo.",route,crumb_ld,adsense=False)+header()+f'<main id="contenido"><div class="container legal">{crumbs}<h1>{esc(title)}</h1>{body}</div></main>'+footer()
+    return head(title,f"Consulta la información, condiciones y criterios aplicables a {title.lower()} en el sitio web de Clicivo.",route,crumb_ld,indexable=indexable)+header()+f'<main id="contenido"><div class="container legal">{crumbs}<h1>{esc(title)}</h1>{body}</div></main>'+footer()
 
 
 def create_logo_assets():
@@ -1054,12 +1051,41 @@ def main():
     build_collections()
 
     legal_body=f'''<p><strong>Marca y sitio:</strong> Clicivo · clicivo.com</p><p><strong>Gestión editorial y operativa:</strong> {esc(SITE['operator_name'])}, proyecto profesional con base en {esc(SITE['operator_location'])}.</p><p><strong>Contacto:</strong> <a href="mailto:{esc(SITE['contact_email'])}">{esc(SITE['contact_email'])}</a></p><h2>Objeto del sitio</h2><p>Clicivo ofrece calculadoras, conversores y herramientas informativas para resolver tareas concretas. El acceso es gratuito y, salvo que se indique lo contrario, no exige registro.</p><h2>Uso responsable y limitación de responsabilidad</h2><p>Los resultados dependen de los datos introducidos y de los supuestos visibles en cada herramienta. Las transformaciones de archivos pueden variar según navegador, formato, memoria y recursos del dispositivo. Las calculadoras financieras, laborales, fiscales o empresariales son estimaciones y no constituyen asesoramiento profesional ni una resolución oficial.</p><h2>Propiedad intelectual</h2><p>El diseño, el código, la estructura y los textos propios de Clicivo están protegidos por la normativa aplicable. Las marcas, bibliotecas y fuentes externas pertenecen a sus respectivos titulares y se identifican cuando procede.</p><h2>Enlaces externos, publicidad y afiliación</h2><p>Clicivo puede financiarse mediante publicidad y enlaces de afiliación. Los enlaces patrocinados se identifican y utilizan atributos adecuados. La existencia de una relación comercial no modifica la metodología de las herramientas.</p><h2>Comunicación de errores</h2><p>Los errores funcionales o de cálculo verificables pueden comunicarse mediante el correo de contacto. Consulta también la <a href="/metodologia/">metodología y política de correcciones</a>.</p>'''
-    privacy_body=f'''<p>Esta política explica cómo Clicivo trata datos y tecnologías de medición. Última revisión: {esc(UPDATED)}.</p><h2>Responsable y contacto</h2><p>El proyecto es gestionado editorialmente por {esc(SITE['operator_name'])}, con base en {esc(SITE['operator_location'])}. Puedes contactar en <a href="mailto:{esc(SITE['contact_email'])}">{esc(SITE['contact_email'])}</a>.</p><h2>Datos introducidos en herramientas</h2><p>Los cálculos y transformaciones se ejecutan en el navegador. Los valores, textos, documentos e imágenes introducidos no se envían a Clicivo ni se guardan en una base de datos del sitio. Algunas herramientas cargan bibliotecas JavaScript desde redes de distribución externas; el código de Clicivo no transfiere a esas bibliotecas los archivos seleccionados.</p><h2>Google Analytics</h2><p>Clicivo utiliza Google Analytics para conocer el uso agregado de las herramientas, detectar errores y mejorar la experiencia. La etiqueta se configura con el consentimiento denegado por defecto y se integra con el sistema de consentimiento de Google.</p><h2>Google AdSense y publicidad</h2><p>Clicivo puede utilizar Google AdSense para mostrar publicidad. Google y sus proveedores pueden tratar información técnica, identificadores y datos de uso para medición, seguridad, limitación de frecuencia y, cuando exista consentimiento, personalización publicitaria. La publicidad no altera el resultado de las herramientas.</p><h2>Consentimiento</h2><p>Para usuarios del Espacio Económico Europeo, Reino Unido y Suiza, Clicivo utiliza la plataforma de gestión del consentimiento de Google. El mensaje permite consentir, no consentir y gestionar opciones. Cuando esté publicado, Google mostrará también un enlace para revisar o retirar la elección.</p><h2>Contacto y conservación</h2><p>Los mensajes enviados al correo de contacto se utilizan para responder y resolver la consulta. Se conservan durante el tiempo necesario para gestionar la comunicación y cumplir obligaciones aplicables.</p><h2>Derechos</h2><p>Puedes solicitar información, acceso, rectificación, supresión, oposición, limitación o portabilidad cuando corresponda mediante el correo indicado. También puedes presentar una reclamación ante la autoridad de control competente.</p><h2>Proveedores y enlaces</h2><p>Consulta la <a href="/cookies/">política de cookies</a> y la página de <a href="/publicidad-y-afiliacion/">publicidad y afiliación</a> para ampliar información.</p>'''
-    cookies_body=f'''<p>Las cookies y tecnologías similares permiten recordar preferencias, medir el uso y, con la configuración adecuada, mostrar publicidad. Última revisión: {esc(UPDATED)}.</p><h2>Preferencias y almacenamiento necesario</h2><p>El navegador puede guardar preferencias técnicas necesarias para el funcionamiento o para respetar decisiones de privacidad. Las herramientas principales siguen funcionando aunque no se autoricen finalidades opcionales.</p><h2>Analítica</h2><p>Google Analytics ayuda a medir páginas consultadas, herramientas iniciadas, cálculos completados y errores generales. La configuración de consentimiento parte de un estado denegado y se actualiza conforme a la elección del usuario.</p><h2>Publicidad</h2><p>Google AdSense y sus proveedores pueden utilizar cookies o almacenamiento local para seguridad, medición, limitación de frecuencia y personalización cuando exista consentimiento. Los anuncios no personalizados también pueden necesitar almacenamiento para funciones como prevención del fraude y medición agregada.</p><h2>Gestionar o retirar el consentimiento</h2><p>Clicivo utiliza el mensaje europeo de Google. Cuando esté publicado, el propio sistema mostrará el enlace requerido para revisar o retirar la elección. También puedes borrar cookies y almacenamiento desde la configuración del navegador.</p><h2>Más información</h2><p>Consulta la <a href="/privacidad/">política de privacidad</a> para conocer finalidades, proveedores y derechos.</p>'''
+    privacy_body=f'''
+<p>Última revisión: {esc(SITE['site_review_date'])}.</p>
+<h2>Responsable y contacto</h2>
+<p>Clicivo está gestionado por {esc(SITE['operator_name'])}. Para consultas sobre privacidad y ejercicio de derechos, escribe a <a href="mailto:{esc(SITE['contact_email'])}">{esc(SITE['contact_email'])}</a>.</p>
+<h2>Archivos y datos de las herramientas</h2>
+<p>Los cálculos y las transformaciones se realizan en tu navegador. Clicivo no recibe los archivos que seleccionas ni los valores que introduces. Los favoritos, el historial y los escenarios que guardas permanecen en el almacenamiento de ese navegador. Puedes borrarlos desde los ajustes del navegador.</p>
+<h2>Alojamiento y bibliotecas de las herramientas</h2>
+<p>El sitio se publica en GitHub Pages. GitHub registra la dirección IP con fines de seguridad. Algunas herramientas descargan bibliotecas desde servicios externos de distribución y la conexión comunica a esos proveedores datos técnicos como la dirección IP. Consulta la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">política de privacidad de GitHub</a>.</p>
+<h2>Google Analytics</h2>
+<p>Si aceptas la analítica, Clicivo utiliza Google Analytics para medir páginas, uso de herramientas y clics. La medición excluye los textos que escribes, los nombres de archivos, los documentos y los valores usados en los cálculos. Puedes retirar tu permiso desde <a href="/cookies/">Preferencias de cookies</a>. Consulta <a href="https://policies.google.com/technologies/partner-sites?hl=es">cómo trata Google esta información</a>.</p>
+<h2>Correo y enlaces externos</h2>
+<p>Los mensajes enviados al correo de contacto se usan para atender la consulta y se conservan el tiempo necesario para responderla y cumplir las obligaciones aplicables. Al abrir un enlace de afiliación se aplican las políticas del destino.</p>
+<h2>Derechos</h2>
+<p>Puedes solicitar acceso, rectificación, supresión, limitación, oposición o portabilidad cuando corresponda a través del correo de contacto. También puedes presentar una reclamación ante la Agencia Española de Protección de Datos.</p>'''
+    cookies_body=f'''
+<p>Última revisión: {esc(SITE['site_review_date'])}.</p>
+<p>Clicivo usa almacenamiento local para recordar tus preferencias. Google Analytics solo se carga si aceptas la analítica.</p>
+<p><button class="btn btn-secondary" type="button" data-cookie-settings aria-controls="cookie-preferences" hidden>Abrir preferencias de cookies</button></p>
+<h2>Preferencias y herramientas</h2>
+<p>Tu decisión sobre analítica se guarda en el navegador durante 180 días. Los favoritos, las herramientas vistas recientemente y los escenarios se guardan en el mismo navegador para que puedas consultarlos más tarde.</p>
+<h2>Cookies de analítica</h2>
+<p>Google Analytics utiliza las cookies <code>_ga</code> y <code>_ga_*</code> para distinguir navegadores y mantener el estado de sesión. Clicivo configura una vigencia de 180 días. Puedes rechazar la analítica, retirar tu permiso o borrar los datos del sitio en el navegador.</p>
+<h2>Publicidad</h2>
+<p>Esta versión de Clicivo no sirve anuncios ni instala cookies publicitarias. Los sitios que abras mediante enlaces externos aplican sus propias políticas.</p>
+<p>Consulta también la <a href="/privacidad/">política de privacidad</a>.</p>'''
     about_body=f'''<p>Clicivo es una plataforma independiente de herramientas online gratuitas para resolver tareas concretas con rapidez, claridad y el mínimo tratamiento de datos posible.</p><h2>Equipo editorial</h2><p>El equipo de Clicivo desarrolla y revisa las herramientas. Puedes enviarle consultas o correcciones desde la <a href="/contacto/">página de contacto</a>.</p><h2>Qué ofrecemos</h2><p>Utilidades para PDF, imágenes, texto, códigos QR, finanzas, empleo, negocios y creadores. Cada herramienta tiene una función definida, explica su método, muestra ejemplos y enlaza con alternativas relacionadas.</p><h2>Cómo se construyen las herramientas</h2><p>Las calculadoras se basan en fórmulas visibles y valores editables. Las herramientas de archivos se diseñan para procesar localmente cuando se indica. Antes de publicar se comprueban rutas, enlaces, metadatos, formularios y cálculos principales mediante pruebas automáticas y revisión manual.</p><h2>Privacidad desde el diseño</h2><p>Cuando una herramienta trabaja con archivos o textos, el procesamiento se realiza en el navegador siempre que se indica expresamente. Clicivo no recibe ni almacena esos contenidos.</p><h2>Modelo de financiación</h2><p>Clicivo puede financiarse mediante publicidad, afiliación y futuras funciones profesionales. Estas vías se identifican y no cambian las fórmulas ni los resultados.</p><h2>Compromiso editorial</h2><p>Priorizamos utilidad, lenguaje claro, accesibilidad, fuentes reconocibles y advertencias en materias financieras, laborales o sensibles. No publicamos diagnósticos ni presentamos estimaciones como resultados oficiales.</p><h2>Qué consideramos una página útil</h2><p>Una URL debe resolver una tarea por sí misma: herramienta funcional o guía editorial con una intención clara. Las páginas de navegación con una sola utilidad se redirigen y las colecciones pequeñas se mantienen fuera del índice hasta que tengan entidad suficiente.</p>'''
     methodology_body=f'''<p>Esta página explica cómo Clicivo selecciona, crea, prueba y corrige sus herramientas. Última revisión: {esc(UPDATED)}.</p><h2>Selección de herramientas</h2><p>Se priorizan tareas con una intención clara, utilidad repetible y posibilidad de resolver el problema de principio a fin. Se evita crear páginas separadas cuando la función es prácticamente idéntica.</p><h2>Fórmulas y fuentes</h2><p>Cada calculadora muestra su fórmula o método. En empleo, finanzas y otras áreas sensibles se incluyen fuentes oficiales o documentación primaria cuando es posible, además de límites y supuestos.</p><h2>Pruebas de calidad</h2><ul><li>Validación de campos, valores mínimos y máximos.</li><li>Pruebas automáticas de rutas, enlaces, SEO básico y cálculos principales.</li><li>Comprobación de funcionamiento en móvil y escritorio.</li><li>Revisión de descargas, archivos y mensajes de error.</li><li>Verificación de que no aparezcan resultados como NaN, undefined o valores imposibles.</li></ul><h2>Actualizaciones</h2><p>Las páginas muestran una fecha de revisión. Las normas, plataformas y productos pueden cambiar, por lo que los resultados deben contrastarse cuando afecten a decisiones relevantes.</p><h2>Correcciones</h2><p>Para comunicar un error, usa la <a href="/contacto/">página de contacto</a> indicando herramienta, dispositivo, navegador, datos de ejemplo y resultado esperado. Los errores reproducibles se revisan con prioridad y se corrigen sin ocultar las limitaciones de la herramienta.</p><h2>Uso de automatización e inteligencia artificial</h2><p>Clicivo puede utilizar automatización como apoyo de producción y pruebas, pero la responsabilidad editorial se mantiene en el proyecto. El objetivo es reducir trabajo repetitivo, no publicar páginas sin utilidad propia.</p><h2>Criterio de indexación</h2><p>No todas las rutas de navegación merecen aparecer en Google. Las colecciones con una sola herramienta redirigen a esa utilidad; las colecciones pequeñas pueden permanecer accesibles con <code>noindex</code>. El sitemap se reserva para páginas que funcionan como destino independiente.</p>'''
     terms_body=f'''<p>Estas condiciones regulan el uso de Clicivo. Última revisión: {esc(UPDATED)}.</p><h2>Aceptación y uso permitido</h2><p>Al utilizar el sitio aceptas emplear las herramientas de forma lícita y responsable. No debes intentar dañar, saturar, desactivar o utilizar el servicio para vulnerar derechos de terceros.</p><h2>Resultados y decisiones</h2><p>Los resultados son informativos y dependen de los datos introducidos. Clicivo no garantiza que una estimación coincida con una liquidación oficial, oferta contractual, resolución administrativa, rendimiento futuro o resultado de una plataforma externa.</p><h2>Archivos y contenido del usuario</h2><p>Cuando se indica procesamiento local, los archivos se manipulan en el navegador. El usuario es responsable de disponer de derechos y permisos sobre los documentos, imágenes y textos utilizados.</p><h2>Disponibilidad</h2><p>Las herramientas pueden cambiar, interrumpirse o dejar de ser compatibles con determinados navegadores o formatos. Clicivo puede corregir, actualizar o retirar funciones para mantener seguridad y calidad.</p><h2>Propiedad intelectual y enlaces</h2><p>No se permite copiar de forma sustancial el diseño, los textos o el código propio para explotar un servicio equivalente. Los enlaces externos se ofrecen como referencia y se rigen por las condiciones de sus titulares.</p><h2>Contacto</h2><p>Para consultas sobre estas condiciones, visita la <a href="/contacto/">página de contacto</a>.</p>'''
-    ads_body=f'''<p>Clicivo busca mantener gratuitas sus herramientas principales. Para financiar alojamiento, desarrollo, revisión y mejoras puede utilizar publicidad y afiliación.</p><h2>Google AdSense</h2><p>Clicivo está conectado a Google AdSense mediante el identificador de editor correspondiente. Los anuncios solo se mostrarán cuando el sitio sea aprobado y conforme a la configuración de consentimiento aplicable.</p><h2>Independencia de resultados</h2><p>La publicidad no influye en las fórmulas, resultados, fuentes ni recomendaciones editoriales. Los anuncios se mantendrán separados de botones de cálculo, descarga y navegación para evitar confusión.</p><h2>Enlaces de afiliación</h2><p>Algunos enlaces pueden generar una comisión para Clicivo sin coste adicional para el usuario. Se identifican como patrocinados y se marcan técnicamente con atributos adecuados.</p><h2>Criterios de selección</h2><p>Solo se incluyen servicios relacionados con la herramienta o la tarea. Una relación comercial no garantiza que un producto sea adecuado para todas las personas.</p><h2>Contacto</h2><p>Para consultas sobre publicidad o afiliación, visita la <a href="/contacto/">página de contacto</a>.</p>'''
+    ads_body='''
+<p>Las herramientas de Clicivo son gratuitas. Esta versión no muestra anuncios.</p>
+<h2>Enlaces de afiliación</h2>
+<p>Algunas herramientas de Instagram incluyen un enlace identificado a Metricool. Si contratas un plan desde ese enlace, Clicivo puede recibir una comisión. El proveedor es responsable de las condiciones del servicio que contrates.</p>
+<h2>Independencia de los cálculos</h2>
+<p>La afiliación no altera las fórmulas, los resultados ni el acceso a las herramientas. Las páginas enlazan las fuentes que sustentan el cálculo y explican cómo interpretar sus resultados.</p>
+<p>Consulta la <a href="/privacidad/">política de privacidad</a> para conocer cómo se mide el uso del sitio.</p>'''
     contact_body=f'''<p>Para comunicar un error, proponer una mejora o plantear una consulta sobre Clicivo, escribe a <a href="mailto:{esc(SITE['contact_email'])}">{esc(SITE['contact_email'])}</a>.</p><h2>Qué información ayuda</h2><p>Indica la URL de la herramienta, el navegador, el dispositivo, los pasos realizados, los valores de ejemplo y el resultado esperado. No envíes documentos privados, contraseñas ni datos personales innecesarios.</p><h2>Prioridad de respuesta</h2><p>Las incidencias funcionales, problemas de accesibilidad, enlaces rotos y errores de cálculo reproducibles se revisan con prioridad.</p><h2>Privacidad</h2><p>Los mensajes se utilizan para gestionar la consulta. Consulta la <a href="/privacidad/">política de privacidad</a> para más información.</p>'''
     write_route('/sobre-clicivo/',legal_page('Quiénes somos','/sobre-clicivo/',about_body))
     write_route('/metodologia/',legal_page('Metodología, fuentes y correcciones','/metodologia/',methodology_body))
@@ -1077,7 +1103,7 @@ def main():
     write_redirect('/es/negocios-y-autonomos/', '/es/negocios/')
     write_redirect('/politica-cookies/', '/cookies/')
 
-    not_found = head('Página no encontrada','La dirección solicitada no existe o se ha trasladado. Busca una herramienta de Clicivo o vuelve al catálogo.','/404/',None,indexable=False,adsense=False)
+    not_found = head('Página no encontrada','La dirección solicitada no existe o se ha trasladado. Busca una herramienta de Clicivo o vuelve al catálogo.','/404/',None,indexable=False)
     not_found = not_found.replace('index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1','noindex,follow')
     not_found += header()+'''<main id="contenido"><section class="tool-hero"><div class="container"><span class="eyebrow">Error 404</span><h1>No encontramos esa página</h1><p>La herramienta puede haberse trasladado o la dirección puede estar incompleta.</p><div class="hero-actions"><a class="btn btn-primary" href="/">Buscar herramientas</a><a class="btn btn-secondary" href="/contacto/">Informar del problema</a></div></div></section></main>'''+footer()
     (PUBLIC/'404.html').write_text(not_found,encoding='utf-8')
@@ -1096,7 +1122,7 @@ def main():
     routes=sorted(set(routes))
     sitemap=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for route in routes:
-        lastmod=tool_dates.get(route,guide_dates.get(route,'2026-12-05' if route=='/' else UPDATED))
+        lastmod=tool_dates.get(route,guide_dates.get(route,SITE['site_review_date'] if route in {'/', '/cookies/', '/privacidad/', '/publicidad-y-afiliacion/'} else UPDATED))
         sitemap.append(f'<url><loc>{esc(canonical(route))}</loc><lastmod>{esc(lastmod)}</lastmod></url>')
     sitemap.append('</urlset>')
     (PUBLIC/'sitemap.xml').write_text('\n'.join(sitemap),encoding='utf-8')

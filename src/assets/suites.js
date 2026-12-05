@@ -8,7 +8,7 @@
   const n0 = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 0 });
   const eur = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 2 });
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const track = (event, details = {}) => { if (window.gtag) window.gtag('event', event, { suite_id: suite, page_path: location.pathname, ...details }); };
+  const track = event => window.clicivoTrack?.(event, { suite_id: suite });
   const money = value => Number.isFinite(Number(value)) ? eur.format(Number(value)) : '—';
   const pct = value => Number.isFinite(Number(value)) ? `${nf.format(Number(value))} %` : '—';
   const num = value => Number.isFinite(Number(value)) ? nf.format(Number(value)) : '—';
@@ -90,7 +90,7 @@
       ${card('Crecimiento Instagram',pct(igGrowth),`${int(igNet)} seguidores netos`)}
       ${card('Ritmo diario Instagram',`${num(igDaily)} seg./día`,igDaysToTarget ? `Meta en ~${int(Math.ceil(igDaysToTarget))} días` : 'Sin fecha proyectable')}
     </div><div class="suite-insight"><strong>Lectura recomendada</strong><p>Compara el RPM de cada plataforma con su propio histórico y usa el crecimiento de Instagram como tendencia, no como predicción. Guarda esta fotografía y repite el mismo criterio en el siguiente periodo.</p></div>`;
-    track('suite_complete', { suite_type:'creators' });
+    track('suite_complete');
   }
 
   function dismissalDays(type, start, end) {
@@ -138,16 +138,16 @@
       <tr><td>Periodo trabajado</td><td>${int(worked)} días</td><td>${num(ind.years)} años</td></tr>
       <tr><td>Vacaciones</td><td>${num(v.annualVacation)} / año</td><td>${num(pending)} pendientes</td></tr>
     </tbody></table></div>`;
-    track('suite_complete', { suite_type:'labor' });
+    track('suite_complete');
   }
 
   function initFormSuite(type, calculator) {
     const form = root.querySelector('[data-suite-form]'); if (!form) return;
     const run = (user=true) => {
-      try { errorBox.textContent=''; calculator(form); if (user) track('suite_result_view',{suite_type:type}); }
-      catch (e) { errorBox.textContent=e.message || 'Revisa los datos.'; if (user) track('suite_error',{suite_type:type}); }
+      try { errorBox.textContent=''; calculator(form); if (user) track('suite_result_view'); }
+      catch (e) { errorBox.textContent=e.message || 'Revisa los datos.'; if (user) track('suite_error'); }
     };
-    form.addEventListener('input',()=>{ if (firstInteraction) { firstInteraction=false; track('suite_start',{suite_type:type}); } });
+    form.addEventListener('input',()=>{ if (firstInteraction) { firstInteraction=false; track('suite_start'); } });
     form.addEventListener('submit',e=>{e.preventDefault();run(true);});
     root.addEventListener('click',e=>{
       const save=e.target.closest('[data-suite-save]'); if(save){saveValues(form);save.textContent='Guardado ✓';setTimeout(()=>save.textContent='Guardar fotografía',1200);track('suite_save');}
@@ -162,9 +162,9 @@
   let pdfFile=null, pdfPageCount=null, imageFiles=[], imagePreviewUrl=null;
   const bytes = size => { const u=['B','KB','MB','GB']; let n=Number(size)||0,i=0; while(n>=1024&&i<u.length-1){n/=1024;i++;} return `${nf.format(n)} ${u[i]}`; };
   const cleanBase = name => String(name||'archivo').replace(/\.[^.]+$/,'').replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ_-]+/g,'-') || 'archivo';
-  function blobDownload(blob,name){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);track('file_download',{file_name:name,file_size:blob.size||0});}
+  function blobDownload(blob,name){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);track('file_download');}
   async function zipDownload(files,name){if(files.length===1){blobDownload(files[0].blob,files[0].name);return;}const zip=new JSZip();files.forEach(f=>zip.file(f.name,f.blob));blobDownload(await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}}),name);}
-  function parsePages(text,count){const raw=String(text||'').trim().toLowerCase();if(!raw||raw==='todas')return Array.from({length:count},(_,i)=>i);const out=[];raw.split(',').forEach(part=>{const t=part.trim(),m=t.match(/^(\d+)\s*-\s*(\d+)$/);if(m){let a=Number(m[1]),b=Number(m[2]);if(a>b)throw new Error(`Rango invertido: ${t}`);for(let i=a;i<=b;i++)out.push(i-1);}else if(/^\d+$/.test(t))out.push(Number(t)-1);else throw new Error(`No se entiende «${t}».`);});const uniq=[...new Set(out)];uniq.forEach(i=>{if(i<0||i>=count)throw new Error(`La página ${i+1} no existe.`);});return uniq;}
+  function parsePages(text,count){const raw=String(text||'').trim().toLowerCase();if(!raw||raw==='todas')return Array.from({length:count},(_,i)=>i);const out=[];raw.split(',').forEach(part=>{const t=part.trim(),m=t.match(/^(\d+)\s*-\s*(\d+)$/);if(m){let a=Number(m[1]),b=Number(m[2]);if(a>b)throw new Error(`Rango invertido: ${t}`);if(a<1||b>count)throw new Error(`El rango ${t} queda fuera de las ${count} páginas del PDF.`);for(let i=a;i<=b;i++)out.push(i-1);}else if(/^\d+$/.test(t))out.push(Number(t)-1);else throw new Error(`No se entiende «${t}».`);});const uniq=[...new Set(out)];uniq.forEach(i=>{if(i<0||i>=count)throw new Error(`La página ${i+1} no existe.`);});return uniq;}
   function renderFileStatus(){
     const pdfStatus=root.querySelector('[data-pdf-status]'); if(pdfStatus) pdfStatus.innerHTML=pdfFile?`<strong>${escapeHtml(pdfFile.name)}</strong><span>${bytes(pdfFile.size)}${Number.isFinite(pdfPageCount)?` · ${int(pdfPageCount)} páginas`:''}</span>`:'Ningún PDF seleccionado.';
     const imgStatus=root.querySelector('[data-image-status]'); if(imgStatus) imgStatus.innerHTML=imageFiles.length?`<strong>${imageFiles.length} imágenes</strong><span>${bytes(imageFiles.reduce((s,f)=>s+f.size,0))}</span>`:'Ninguna imagen seleccionada.';
@@ -183,11 +183,11 @@
       await zipDownload(generated,`${cleanBase(pdfFile.name)}-paginas.zip`); resultBox.innerHTML=`${card('Páginas separadas',int(generated.length),'Descarga ZIP o PDF individual')}<p class="suite-result-note">Puedes cambiar la selección y volver a procesar sin subir de nuevo el archivo.</p>`;
     } else if(action==='jpg') {
       if(!window.pdfjsLib)throw new Error('No se ha cargado el componente de vista PDF.');window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-      const doc=await window.pdfjsLib.getDocument({data:await pdfFile.arrayBuffer()}).promise;const generated=[];
+      const doc=await window.pdfjsLib.getDocument({data:await pdfFile.arrayBuffer(),isEvalSupported:false}).promise;const generated=[];
       for(const index of pages){const page=await doc.getPage(index+1);const viewport=page.getViewport({scale:2});const canvas=document.createElement('canvas');canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;const blob=await new Promise(r=>canvas.toBlob(r,'image/jpeg',.9));generated.push({name:`${cleanBase(pdfFile.name)}-pagina-${index+1}.jpg`,blob});}
       await zipDownload(generated,`${cleanBase(pdfFile.name)}-jpg.zip`);resultBox.innerHTML=`${card('Páginas convertidas',int(generated.length),'JPG a escala 2×')}<p class="suite-result-note">La selección permanece cargada para otra operación.</p>`;
     }
-    track('suite_complete',{suite_type:'files',operation:`pdf_${action}`,pages:pages.length});
+    track('suite_complete');
   }
   async function imageProcess(action){
     if(!imageFiles.length)throw new Error('Selecciona una o varias imágenes.');
@@ -199,15 +199,15 @@
       const canvas=document.createElement('canvas');canvas.width=tw;canvas.height=th;const ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(bmp,0,0,tw,th);bmp.close();const blob=await new Promise(r=>canvas.toBlob(r,mime,format==='png'?undefined:q));after+=blob.size;const suffix=action==='clean'?'limpia':action==='convert'?'convertida':'optimizada';out.push({name:`${cleanBase(file.name)}-${suffix}.${ext}`,blob});
       if(i===0){const original=URL.createObjectURL(file),processed=URL.createObjectURL(blob);comparison=`<div class="image-compare"><figure><img src="${original}" alt="Imagen original"><figcaption>Antes · ${bytes(file.size)}</figcaption></figure><figure><img src="${processed}" alt="Imagen procesada"><figcaption>Después · ${bytes(blob.size)} · ${tw}×${th}</figcaption></figure></div>`;setTimeout(()=>{URL.revokeObjectURL(original);URL.revokeObjectURL(processed);},60000);}
     }
-    await zipDownload(out,`imagenes-clicivo-${action}.zip`);const saving=before?(before-after)/before*100:0;resultBox.innerHTML=`<div class="suite-kpi-grid">${card('Archivos',int(out.length),'Procesados en el navegador')}${card('Peso original',bytes(before))}${card('Peso final',bytes(after))}${card('Ahorro',pct(saving))}</div>${comparison}<p class="suite-result-note">Puedes cambiar calidad, dimensiones o formato y volver a procesar el mismo lote sin seleccionarlo otra vez.</p>`;track('suite_complete',{suite_type:'files',operation:`image_${action}`,files:out.length});
+    await zipDownload(out,`imagenes-clicivo-${action}.zip`);const saving=before?(before-after)/before*100:0;resultBox.innerHTML=`<div class="suite-kpi-grid">${card('Archivos',int(out.length),'Procesados en el navegador')}${card('Peso original',bytes(before))}${card('Peso final',bytes(after))}${card('Ahorro',pct(saving))}</div>${comparison}<p class="suite-result-note">Puedes cambiar calidad, dimensiones o formato y volver a procesar el mismo lote sin seleccionarlo otra vez.</p>`;track('suite_complete');
   }
   function initFilesSuite(){
     const pdfInput=root.querySelector('[name="pdfFile"]'),imgInput=root.querySelector('[name="imageFiles"]');
-    pdfInput?.addEventListener('change',async()=>{pdfFile=pdfInput.files[0]||null;pdfPageCount=null;renderFileStatus();if(pdfFile){track('file_upload',{file_type:'pdf',files:1,total_size:pdfFile.size});try{if(window.PDFLib){const doc=await PDFLib.PDFDocument.load(await pdfFile.arrayBuffer(),{ignoreEncryption:false});pdfPageCount=doc.getPageCount();renderFileStatus();}}catch{pdfPageCount=null;renderFileStatus();}}});
-    imgInput?.addEventListener('change',()=>{imageFiles=[...imgInput.files];renderFileStatus();if(imageFiles.length)track('file_upload',{file_type:'image',files:imageFiles.length,total_size:imageFiles.reduce((s,f)=>s+f.size,0)});});
+    pdfInput?.addEventListener('change',async()=>{pdfFile=pdfInput.files[0]||null;pdfPageCount=null;renderFileStatus();if(pdfFile){track('file_upload');try{if(window.PDFLib){const doc=await PDFLib.PDFDocument.load(await pdfFile.arrayBuffer(),{ignoreEncryption:false});pdfPageCount=doc.getPageCount();renderFileStatus();}}catch{pdfPageCount=null;renderFileStatus();}}});
+    imgInput?.addEventListener('change',()=>{imageFiles=[...imgInput.files];renderFileStatus();if(imageFiles.length)track('file_upload');});
     root.addEventListener('click',async e=>{
-      try{errorBox.textContent='';const p=e.target.closest('[data-pdf-action]');if(p){if(firstInteraction){firstInteraction=false;track('suite_start',{suite_type:'files'});}await pdfExtract(p.dataset.pdfAction);}const im=e.target.closest('[data-image-action]');if(im){if(firstInteraction){firstInteraction=false;track('suite_start',{suite_type:'files'});}await imageProcess(im.dataset.imageAction);}}
-      catch(err){errorBox.textContent=err.message||'No se ha podido procesar el archivo.';track('suite_error',{suite_type:'files',message:(err.message||'').slice(0,90)});}
+      try{errorBox.textContent='';const p=e.target.closest('[data-pdf-action]');if(p){if(firstInteraction){firstInteraction=false;track('suite_start');}await pdfExtract(p.dataset.pdfAction);}const im=e.target.closest('[data-image-action]');if(im){if(firstInteraction){firstInteraction=false;track('suite_start');}await imageProcess(im.dataset.imageAction);}}
+      catch(err){errorBox.textContent=err.message||'No se ha podido procesar el archivo.';track('suite_error');}
     });
     renderFileStatus();
   }
