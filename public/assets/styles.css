@@ -197,3 +197,42 @@ body{background:
   padding: 8px 12px;
   font-size: .88rem;
 }
+.privacy-settings {
+  background: none;
+  padding: 0;
+  border: 0;
+  color: #c8d4eb;
+  text-align: left;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.cookie-preferences:not([hidden]) {
+  position: fixed;
+  inset: auto max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) auto;
+  z-index: 100;
+  width: min(440px, calc(100vw - 24px));
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.cookie-preferences h2 {
+  margin: 0 0 6px;
+  font-size: 1.12rem;
+}
+.cookie-preferences p {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: .92rem;
+}
+.cookie-preferences-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.cookie-preferences-actions .btn {
+  min-height: 44px;
+  padding: 8px;
+  font-size: .88rem;
+}

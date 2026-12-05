@@ -33,14 +33,6 @@
       [
         "¿Qué ocurre si el crecimiento es negativo?",
         "La herramienta mostrará la pérdida neta y no ofrecerá una fecha de objetivo mientras el ritmo sea cero o negativo."
-      ],
-      [
-        "¿Qué puedo hacer con el resultado de crecimiento de seguidores?",
-        "Puedes copiar un resumen preparado para compartir y descargar un informe PDF con los datos y el resultado. Úsalo para comparar escenarios o revisarlo con un cliente o profesional; no sustituye documentación oficial ni asesoramiento cuando corresponda."
-      ],
-      [
-        "¿Puedo guardar este escenario para compararlo después?",
-        "Sí. Clicivo permite guardar el escenario en este navegador, recuperarlo más tarde y exportar los datos en PDF o CSV sin crear una cuenta."
       ]
     ],
     "sources": [
@@ -109,7 +101,8 @@
         "title": "Evita interpretar una proyección como promesa",
         "text": "Una cuenta que gana 150 seguidores netos en 30 días promedia cinco al día. Mantener ese ritmo daría unos 150 al mes, pero no garantiza el crecimiento futuro."
       }
-    ]
+    ],
+    "usage_tip": "Si tu cuenta ganó 210 seguidores y perdió 60, el saldo es +150. Compara ese saldo con los seguidores que tenías al comienzo del periodo para calcular tu crecimiento porcentual."
   },
   {
     "id": "instagram-engagement-followers",
@@ -141,14 +134,6 @@
       [
         "¿Por qué muestra el peso de guardados y compartidos?",
         "Ayuda a separar interacciones rápidas de acciones que suelen reflejar intención de conservar o difundir el contenido, sin convertirlas en una puntuación universal."
-      ],
-      [
-        "¿Qué puedo hacer con el resultado de engagement por seguidores?",
-        "Puedes copiar un resumen preparado para compartir y descargar un informe PDF con los datos y el resultado. Úsalo para comparar escenarios o revisarlo con un cliente o profesional; no sustituye documentación oficial ni asesoramiento cuando corresponda."
-      ],
-      [
-        "¿Puedo guardar este escenario para compararlo después?",
-        "Sí. Clicivo permite guardar el escenario en este navegador, recuperarlo más tarde y exportar los datos en PDF o CSV sin crear una cuenta."
       ]
     ],
     "sources": [
@@ -216,7 +201,8 @@
         "title": "Compara la misma base y el mismo periodo",
         "text": "No compares una tasa por seguidores con otra por alcance: responden a preguntas distintas. Repite la fórmula sobre el mismo conjunto de publicaciones y periodo."
       }
-    ]
+    ],
+    "usage_tip": "Si solo tienes métricas públicas, compara me gusta y comentarios en todas las cuentas. Añade guardados y compartidos únicamente si dispones de esas cifras para toda la muestra."
   },
   {
     "id": "instagram-engagement-reach",
@@ -240,14 +226,6 @@
       [
         "¿Se guardan mis datos?",
         "No. El cálculo se realiza localmente."
-      ],
-      [
-        "¿Qué puedo hacer con el resultado de engagement por alcance?",
-        "Puedes copiar un resumen preparado para compartir y descargar un informe PDF con los datos y el resultado. Úsalo para comparar escenarios o revisarlo con un cliente o profesional; no sustituye documentación oficial ni asesoramiento cuando corresponda."
-      ],
-      [
-        "¿Puedo guardar este escenario para compararlo después?",
-        "Sí. Clicivo permite guardar el escenario en este navegador, recuperarlo más tarde y exportar los datos en PDF o CSV sin crear una cuenta."
       ]
     ],
     "sources": [
@@ -264,11 +242,12 @@
     "new": false,
     "accent": "pink",
     "notes": [],
-    "reviewed": "2026-08-02",
+    "reviewed": "2026-12-05",
     "features": [],
     "hook": "El alcance importa; la reacción que provoca, todavía más.",
     "benefit_heading": "Identifica las publicaciones que convierten alcance en acción",
-    "benefit_copy": "Compara piezas con audiencias distintas y detecta qué formatos generan una respuesta más intensa."
+    "benefit_copy": "Compara piezas con audiencias distintas y detecta qué formatos generan una respuesta más intensa.",
+    "usage_tip": "Compara el alcance con las interacciones de la misma publicación. Las cuentas alcanzadas y las impresiones miden cosas distintas: una cuenta puede ver una pieza varias veces."
   },
   {
     "id": "instagram-fonts",
@@ -292,14 +271,6 @@
       [
         "¿Conviene transformar todo el texto?",
         "Es mejor reservarlo para títulos o palabras cortas por legibilidad y accesibilidad."
-      ],
-      [
-        "¿Qué puedo hacer con el resultado de letras para instagram?",
-        "Puedes copiar un resumen preparado para compartir y descargar un informe PDF con los datos y el resultado. Úsalo para comparar escenarios o revisarlo con un cliente o profesional; no sustituye documentación oficial ni asesoramiento cuando corresponda."
-      ],
-      [
-        "¿Puedo guardar este escenario para compararlo después?",
-        "Sí. Clicivo permite guardar el escenario en este navegador, recuperarlo más tarde y exportar los datos en PDF o CSV sin crear una cuenta."
       ]
     ],
     "sources": [
@@ -320,7 +291,7 @@
       "Usa estilos especiales con moderación: algunos lectores de pantalla pueden pronunciarlos de forma distinta."
     ],
     "seo_title": "Generador de letras para Instagram gratis | Copiar y pegar",
-    "reviewed": "2026-11-06",
+    "reviewed": "2026-12-05",
     "features": [
       "Conversión instantánea de texto",
       "Variantes Unicode listas para copiar",
@@ -368,7 +339,8 @@
         "title": "No confundas letras Unicode con formato real",
         "text": "Estos estilos son caracteres Unicode, no una opción de negrita de Instagram. Algunos lectores de pantalla, buscadores o dispositivos pueden interpretarlos de forma diferente."
       }
-    ]
+    ],
+    "usage_tip": "Reserva los caracteres decorativos para nombres o titulares cortos. Comprueba cómo se leen en la app y escribe en texto normal cualquier información imprescindible, como fechas o instrucciones."
   },
   {
     "id": "instagram-counter",
@@ -392,14 +364,6 @@
       [
         "¿Puedo usar un límite personalizado?",
         "Sí. Selecciona la opción personalizada e introduce cualquier máximo."
-      ],
-      [
-        "¿Qué puedo hacer con el resultado de contador de caracteres?",
-        "Puedes copiar un resumen preparado para compartir y descargar un informe PDF con los datos y el resultado. Úsalo para comparar escenarios o revisarlo con un cliente o profesional; no sustituye documentación oficial ni asesoramiento cuando corresponda."
-      ],
-      [
-        "¿Puedo guardar este escenario para compararlo después?",
-        "Sí. Clicivo permite guardar el escenario en este navegador, recuperarlo más tarde y exportar los datos en PDF o CSV sin crear una cuenta."
       ]
     ],
     "sources": [
@@ -416,7 +380,7 @@
     "new": true,
     "accent": "pink",
     "notes": [],
-    "reviewed": "2026-09-13",
+    "reviewed": "2026-12-05",
     "features": [
       "Conteo de caracteres en tiempo real",
       "Límites de referencia configurables",
@@ -450,7 +414,8 @@
         "text": "Clicivo utiliza referencias prácticas, pero conviene comprobar las restricciones actuales dentro de la propia plataforma antes de publicar."
       }
     ],
-    "result_heading": "Longitud y margen disponible"
+    "result_heading": "Longitud y margen disponible",
+    "usage_tip": "Si vas a editar una biografía publicada, pega el texto final con saltos de línea, emojis y espacios. Usar un borrador incompleto puede darte un margen de caracteres falso."
   },
   {
     "id": "instagram-spaces",
@@ -459,7 +424,7 @@
     "short_title": "Espacios para Instagram",
     "category": "Redes sociales",
     "cluster": "Instagram",
-    "description": "Prepara espacios y saltos de línea para Instagram y copia un texto limpio, ordenado y fácil de leer desde el móvil.",
+    "description": "Añade saltos de línea a tus textos de Instagram. Escribe o pega el contenido, separa los párrafos y copia el texto preparado para publicar.",
     "formula": "Las líneas vacías se sustituyen por un carácter Unicode invisible para ayudar a conservar la separación visual.",
     "example": "Escribe tres párrafos separados por líneas vacías y copia el texto formateado con un clic.",
     "faqs": [
@@ -474,14 +439,6 @@
       [
         "¿Puedo eliminar espacios sobrantes?",
         "Sí. La herramienta recorta espacios al inicio y al final de cada línea."
-      ],
-      [
-        "¿Qué puedo hacer con el resultado de espacios para instagram?",
-        "Puedes copiar un resumen preparado para compartir y descargar un informe PDF con los datos y el resultado. Úsalo para comparar escenarios o revisarlo con un cliente o profesional; no sustituye documentación oficial ni asesoramiento cuando corresponda."
-      ],
-      [
-        "¿Puedo guardar este escenario para compararlo después?",
-        "Sí. Clicivo permite guardar el escenario en este navegador, recuperarlo más tarde y exportar los datos en PDF o CSV sin crear una cuenta."
       ]
     ],
     "sources": [
@@ -498,7 +455,7 @@
     "new": true,
     "accent": "pink",
     "notes": [],
-    "reviewed": "2026-09-13",
+    "reviewed": "2026-12-05",
     "features": [
       "Mantiene separaciones entre párrafos",
       "Texto preparado para copiar",
@@ -532,7 +489,9 @@
         "text": "El objetivo es mejorar la jerarquía visual. Demasiadas líneas vacías pueden hacer que el texto resulte más difícil de escanear."
       }
     ],
-    "result_heading": "Texto preparado con separaciones"
+    "result_heading": "Texto preparado con separaciones",
+    "usage_tip": "Pega el texto preparado en una publicación de prueba y revisa la vista previa. Conserva una versión del original por si otra app elimina el carácter que mantiene el salto.",
+    "seo_title": "Espacios para Instagram | Saltos de línea para copiar"
   },
   {
     "id": "tiktok-engagement",
@@ -556,14 +515,6 @@
       [
         "¿Existe una tasa ideal?",
         "No hay un umbral universal; compárala con tu histórico y con contenidos similares."
-      ],
-      [
-        "¿Qué puedo hacer con el resultado de engagement de tiktok?",
-        "Puedes copiar un resumen preparado para compartir y descargar un informe PDF con los datos y el resultado. Úsalo para comparar escenarios o revisarlo con un cliente o profesional; no sustituye documentación oficial ni asesoramiento cuando corresponda."
-      ],
-      [
-        "¿Puedo guardar este escenario para compararlo después?",
-        "Sí. Clicivo permite guardar el escenario en este navegador, recuperarlo más tarde y exportar los datos en PDF o CSV sin crear una cuenta."
       ]
     ],
     "sources": [
@@ -580,7 +531,7 @@
     "new": true,
     "accent": "black",
     "notes": [],
-    "reviewed": "2026-09-13",
+    "reviewed": "2026-12-05",
     "features": [
       "Cálculo por visualizaciones o seguidores",
       "Suma de likes, comentarios, compartidos y guardados",
@@ -614,7 +565,8 @@
         "text": "Una tasa sobre visualizaciones describe la respuesta entre quienes vieron el vídeo; sobre seguidores sirve mejor para contextualizar la cuenta."
       }
     ],
-    "result_heading": "Tasa de interacción y desglose"
+    "result_heading": "Tasa de interacción y desglose",
+    "usage_tip": "Si quieres comparar la respuesta a dos vídeos, usa visualizaciones como base para ambos. La tasa por seguidores sirve para otro análisis y puede superar el 100 %."
   },
   {
     "id": "tiktok-income",
@@ -650,10 +602,6 @@
       [
         "¿Puedo descargar el resultado?",
         "Sí. Puedes copiar un resumen y descargar un PDF con los datos, escenarios y resultado."
-      ],
-      [
-        "¿Puedo guardar este escenario para compararlo después?",
-        "Sí. Clicivo permite guardar el escenario en este navegador, recuperarlo más tarde y exportar los datos en PDF o CSV sin crear una cuenta."
       ]
     ],
     "sources": [
@@ -678,7 +626,7 @@
     "notes": [
       "TikTok calcula las recompensas con visualizaciones cualificadas y un RPM que puede variar. Introduce tus propios datos y trata el resultado como una estimación, no como una promesa de ingresos."
     ],
-    "reviewed": "2026-09-02",
+    "reviewed": "2026-12-05",
     "features": [
       "Ratio de vistas cualificadas",
       "Tres escenarios de RPM",
@@ -718,7 +666,8 @@
         "text": "La calculadora reproduce una relación matemática. La participación, la elegibilidad del contenido y el pago final dependen de TikTok y de la región."
       }
     ],
-    "result_heading": "Ingresos estimados con vistas cualificadas"
+    "result_heading": "Ingresos estimados con vistas cualificadas",
+    "usage_tip": "Si un vídeo tiene 800.000 vistas totales y el programa reconoce 500.000 cualificadas, usa 500.000 para estimar el ingreso. A 0,50 € de RPM, el escenario sería 250 €."
   },
   {
     "id": "tiktok-rpm",
@@ -754,10 +703,6 @@
       [
         "¿Puedo exportar el resultado?",
         "Sí. Puedes copiar el resumen o descargar un PDF con los datos y la proyección."
-      ],
-      [
-        "¿Puedo guardar este escenario para compararlo después?",
-        "Sí. Clicivo permite guardar el escenario en este navegador, recuperarlo más tarde y exportar los datos en PDF o CSV sin crear una cuenta."
       ]
     ],
     "sources": [
@@ -784,7 +729,7 @@
       "Proyección a vistas objetivo",
       "Comparación con la calculadora de ingresos"
     ],
-    "reviewed": "2026-08-31",
+    "reviewed": "2026-12-05",
     "usage_steps": [
       {
         "title": "Usa datos del mismo periodo",
@@ -815,7 +760,8 @@
         "title": "Una proyección no congela el algoritmo",
         "text": "La proyección mantiene el RPM actual como hipótesis. El rendimiento del contenido y las reglas del programa pueden cambiar."
       }
-    ]
+    ],
+    "usage_tip": "Si el RPM cae de un mes a otro, compara primero el formato y el país de la audiencia. Mantén en el denominador las vistas cualificadas de los vídeos que generaron la recompensa."
   },
   {
     "id": "youtube-rpm-revenue",
@@ -843,14 +789,6 @@
       [
         "¿Para qué sirve el campo de visualizaciones objetivo?",
         "Permite convertir el RPM calculado en una estimación de ingresos para un volumen futuro de vistas."
-      ],
-      [
-        "¿Qué puedo hacer con el resultado de calcular rpm de youtube?",
-        "Puedes copiar un resumen preparado para compartir y descargar un informe PDF con los datos y el resultado. Úsalo para comparar escenarios o revisarlo con un cliente o profesional; no sustituye documentación oficial ni asesoramiento cuando corresponda."
-      ],
-      [
-        "¿Puedo guardar este escenario para compararlo después?",
-        "Sí. Clicivo permite guardar el escenario en este navegador, recuperarlo más tarde y exportar los datos en PDF o CSV sin crear una cuenta."
       ]
     ],
     "sources": [
@@ -875,7 +813,7 @@
       "RPM necesario para una meta",
       "Comparación clara con CPM"
     ],
-    "reviewed": "2026-11-06",
+    "reviewed": "2026-12-05",
     "usage_steps": [
       {
         "title": "Usa datos del mismo periodo",
@@ -918,7 +856,8 @@
         "title": "Distingue vistas de rentabilidad",
         "text": "Si el RPM pasa de 4 € a 2 € con 100.000 vistas, los ingresos estimados pasan de 400 € a 200 €. Más visitas no siempre significan más ingresos."
       }
-    ]
+    ],
+    "usage_tip": "Para saber si la caída del ingreso se debe a las vistas o a una menor monetización, calcula el RPM de dos periodos comparables del mismo formato y después compara las visualizaciones."
   },
   {
     "id": "youtube-cpm",
@@ -954,10 +893,6 @@
       [
         "¿Puedo guardar el resultado?",
         "Sí. Puedes copiar el resumen y descargar un PDF para comparar campañas o periodos."
-      ],
-      [
-        "¿Puedo guardar este escenario para compararlo después?",
-        "Sí. Clicivo permite guardar el escenario en este navegador, recuperarlo más tarde y exportar los datos en PDF o CSV sin crear una cuenta."
       ]
     ],
     "sources": [
@@ -984,7 +919,7 @@
       "Comparación entre ambas métricas",
       "Estimación de coste a otro volumen"
     ],
-    "reviewed": "2026-08-31",
+    "reviewed": "2026-12-05",
     "usage_steps": [
       {
         "title": "Introduce el coste del mismo periodo",
@@ -1015,7 +950,8 @@
         "title": "Compara siempre periodos equivalentes",
         "text": "País, temática, audiencia, temporada y formatos pueden alterar el CPM. Evita comparar cifras de contextos distintos."
       }
-    ]
+    ],
+    "usage_tip": "Si hubo 2.000 impresiones publicitarias en 1.500 reproducciones con anuncios, hubo en promedio más de un anuncio por reproducción monetizada. Esa diferencia explica por qué los dos CPM calculados pueden variar."
   },
   {
     "id": "youtube-watch-hours",
@@ -1098,7 +1034,8 @@
         "title": "Si ya tienes parte del objetivo",
         "text": "Con 2.500 horas válidas y 3 minutos por vista, necesitas alrededor de 30.000 vistas para añadir las 1.500 horas restantes."
       }
-    ]
+    ],
+    "usage_tip": "Si varios vídeos tienen duraciones muy distintas, calcula por separado las horas de cada grupo y suma las previsiones. Añade las horas válidas ya acumuladas una sola vez."
   },
   {
     "id": "youtube-shorts-income",
@@ -1138,10 +1075,6 @@
       [
         "¿Puedo guardar el resultado?",
         "Sí. Puedes copiar un resumen o descargar un PDF para comparar periodos o compartirlo con un cliente."
-      ],
-      [
-        "¿Puedo guardar este escenario para compararlo después?",
-        "Sí. Clicivo permite guardar el escenario en este navegador, recuperarlo más tarde y exportar los datos en PDF o CSV sin crear una cuenta."
       ]
     ],
     "sources": [
@@ -1219,7 +1152,8 @@
       10000,
       100000,
       1000000
-    ]
+    ],
+    "usage_tip": "Si cambias el RPM para el escenario central, ajusta también los extremos si hace falta. Los tres valores deben quedar ordenados de menor a mayor."
   },
   {
     "id": "youtube-income",
@@ -1255,14 +1189,6 @@
       [
         "¿La estimación garantiza esos ingresos?",
         "No. Es una simulación matemática basada en los datos introducidos, no una predicción ni una promesa de monetización."
-      ],
-      [
-        "¿Qué puedo hacer con el resultado de ingresos de youtube?",
-        "Puedes copiar un resumen preparado para compartir y descargar un informe PDF con los datos y el resultado. Úsalo para comparar escenarios o revisarlo con un cliente o profesional; no sustituye documentación oficial ni asesoramiento cuando corresponda."
-      ],
-      [
-        "¿Puedo guardar este escenario para compararlo después?",
-        "Sí. Clicivo permite guardar el escenario en este navegador, recuperarlo más tarde y exportar los datos en PDF o CSV sin crear una cuenta."
       ]
     ],
     "sources": [
@@ -1339,7 +1265,8 @@
       10000,
       100000,
       1000000
-    ]
+    ],
+    "usage_tip": "Para comparar dos canales, mantén el mismo número de vistas y varía el RPM. Para simular crecimiento en tu propio canal, conserva su RPM y cambia solo las vistas."
   },
   {
     "id": "youtube-views-goal",
@@ -1363,14 +1290,6 @@
       [
         "¿Incluye YouTube Premium?",
         "El RPM de Studio puede integrar varias fuentes; depende del dato que introduzcas."
-      ],
-      [
-        "¿Qué puedo hacer con el resultado de visualizaciones objetivo?",
-        "Puedes copiar un resumen preparado para compartir y descargar un informe PDF con los datos y el resultado. Úsalo para comparar escenarios o revisarlo con un cliente o profesional; no sustituye documentación oficial ni asesoramiento cuando corresponda."
-      ],
-      [
-        "¿Puedo guardar este escenario para compararlo después?",
-        "Sí. Clicivo permite guardar el escenario en este navegador, recuperarlo más tarde y exportar los datos en PDF o CSV sin crear una cuenta."
       ]
     ],
     "sources": [
@@ -1388,11 +1307,12 @@
     "accent": "red",
     "notes": [],
     "seo_title": "Vistas necesarias para ganar dinero en YouTube",
-    "reviewed": "2026-08-02",
+    "reviewed": "2026-12-05",
     "features": [],
     "hook": "Una meta de ingresos es más útil cuando sabes cuántas visitas exige.",
     "benefit_heading": "Transforma una meta económica en un plan de tráfico",
-    "benefit_copy": "Obtén las visitas totales y diarias que necesitarías para saber si el objetivo es realista con tu rendimiento actual."
+    "benefit_copy": "Obtén las visitas totales y diarias que necesitarías para saber si el objetivo es realista con tu rendimiento actual.",
+    "usage_tip": "Para ganar 500 € en 30 días con un RPM de 2 €, la referencia es 250.000 vistas en total. Si tu RPM subiera a 4 €, el mismo objetivo exigiría 125.000 vistas."
   },
   {
     "id": "compound-interest",
@@ -1420,14 +1340,6 @@
       [
         "¿La comisión se descuenta antes de calcular?",
         "Sí. La simulación utiliza una rentabilidad anual neta aproximada igual a rentabilidad bruta menos comisión anual."
-      ],
-      [
-        "¿Qué puedo hacer con el resultado de interés compuesto?",
-        "Puedes copiar un resumen preparado para compartir y descargar un informe PDF con los datos y el resultado. Úsalo para comparar escenarios o revisarlo con un cliente o profesional; no sustituye documentación oficial ni asesoramiento cuando corresponda."
-      ],
-      [
-        "¿Puedo guardar este escenario para compararlo después?",
-        "Sí. Clicivo permite guardar el escenario en este navegador, recuperarlo más tarde y exportar los datos en PDF o CSV sin crear una cuenta."
       ]
     ],
     "sources": [
@@ -1446,11 +1358,12 @@
     "accent": "green",
     "notes": [],
     "seo_title": "Calculadora de interés compuesto con aportaciones mensuales",
-    "reviewed": "2026-08-02",
+    "reviewed": "2026-12-05",
     "features": [],
     "hook": "La diferencia entre ahorrar e invertir se vuelve enorme cuando entra el tiempo.",
     "benefit_heading": "Visualiza lo que el tiempo puede hacer con tus aportaciones",
-    "benefit_copy": "Separa ahorro e intereses, compara valor nominal y real, y prueba escenarios antes de comprometer tu plan."
+    "benefit_copy": "Separa ahorro e intereses, compara valor nominal y real, y prueba escenarios antes de comprometer tu plan.",
+    "usage_tip": "Prueba dos escenarios con las mismas aportaciones y cambia solo la comisión. Compara el capital final y el poder adquisitivo, que pueden contar historias distintas."
   },
   {
     "id": "mortgage",
@@ -1474,14 +1387,6 @@
       [
         "¿Por qué baja el interés con el tiempo?",
         "En el sistema francés la cuota es estable, pero al reducirse el capital pendiente disminuye la parte de intereses."
-      ],
-      [
-        "¿Qué puedo hacer con el resultado de calculadora de hipoteca?",
-        "Puedes copiar un resumen preparado para compartir y descargar un informe PDF con los datos y el resultado. Úsalo para comparar escenarios o revisarlo con un cliente o profesional; no sustituye documentación oficial ni asesoramiento cuando corresponda."
-      ],
-      [
-        "¿Puedo guardar este escenario para compararlo después?",
-        "Sí. Clicivo permite guardar el escenario en este navegador, recuperarlo más tarde y exportar los datos en PDF o CSV sin crear una cuenta."
       ]
     ],
     "sources": [
@@ -1499,7 +1404,7 @@
     "accent": "green",
     "notes": [],
     "seo_title": "Calculadora hipoteca | Cuota mensual e intereses",
-    "reviewed": "2026-09-13",
+    "reviewed": "2026-12-05",
     "features": [
       "Cuota mensual",
       "Tabla completa de amortización",
@@ -1537,7 +1442,8 @@
         "title": "Añade gastos fuera de la cuota",
         "text": "La simulación de cuota no sustituye el coste completo de la operación ni incorpora automáticamente seguros, comisiones o impuestos."
       }
-    ]
+    ],
+    "usage_tip": "Para comparar dos propuestas, introduce el capital que se financia, el tipo nominal y el plazo de cada una. Compara después la cuota y lo que pagarías en intereses con el mismo importe inicial."
   },
   {
     "id": "personal-loan",
@@ -1561,14 +1467,6 @@
       [
         "¿Es una oferta bancaria?",
         "No. Es un simulador independiente y orientativo."
-      ],
-      [
-        "¿Qué puedo hacer con el resultado de préstamo personal?",
-        "Puedes copiar un resumen preparado para compartir y descargar un informe PDF con los datos y el resultado. Úsalo para comparar escenarios o revisarlo con un cliente o profesional; no sustituye documentación oficial ni asesoramiento cuando corresponda."
-      ],
-      [
-        "¿Puedo guardar este escenario para compararlo después?",
-        "Sí. Clicivo permite guardar el escenario en este navegador, recuperarlo más tarde y exportar los datos en PDF o CSV sin crear una cuenta."
       ]
     ],
     "sources": [
@@ -1585,7 +1483,7 @@
     "new": false,
     "accent": "green",
     "notes": [],
-    "reviewed": "2026-09-02",
+    "reviewed": "2026-12-05",
     "features": [
       "Cuota mensual",
       "Tabla completa de amortización",
@@ -1624,7 +1522,8 @@
         "text": "La TAE de la oferta puede incorporar otros costes y es la referencia adecuada para comparar productos reales."
       }
     ],
-    "result_heading": "Cuota, coste total y amortización"
+    "result_heading": "Cuota, coste total y amortización",
+    "usage_tip": "Una cuota mensual menor puede venir de un plazo más largo. Compara también los intereses totales e introduce las comisiones para evaluar ofertas por el mismo importe."
   },
   {
     "id": "monthly-savings",
@@ -1648,14 +1547,6 @@
       [
         "¿La rentabilidad es segura?",
         "No. Si la incluyes, funciona como hipótesis para escenarios de inversión."
-      ],
-      [
-        "¿Qué puedo hacer con el resultado de ahorro mensual?",
-        "Puedes copiar un resumen preparado para compartir y descargar un informe PDF con los datos y el resultado. Úsalo para comparar escenarios o revisarlo con un cliente o profesional; no sustituye documentación oficial ni asesoramiento cuando corresponda."
-      ],
-      [
-        "¿Puedo guardar este escenario para compararlo después?",
-        "Sí. Clicivo permite guardar el escenario en este navegador, recuperarlo más tarde y exportar los datos en PDF o CSV sin crear una cuenta."
       ]
     ],
     "sources": [
@@ -1672,7 +1563,7 @@
     "new": true,
     "accent": "green",
     "notes": [],
-    "reviewed": "2026-09-13",
+    "reviewed": "2026-12-05",
     "features": [
       "Objetivo de ahorro configurable",
       "Aportación mensual necesaria",
@@ -1706,7 +1597,8 @@
         "text": "Una meta de ahorro basada en aportaciones no necesita asumir ganancias futuras. Si incluyes rendimiento, trátalo como un escenario separado."
       }
     ],
-    "result_heading": "Aportación mensual necesaria"
+    "result_heading": "Aportación mensual necesaria",
+    "usage_tip": "Si cobras de forma irregular, usa una aportación mensual sostenible y compárala con la que exige tu objetivo. Ajustar el plazo te permite ver cuánta presión quitas al presupuesto mensual."
   },
   {
     "id": "index-funds",
@@ -1730,14 +1622,6 @@
       [
         "¿Incluye impuestos?",
         "No. La fiscalidad depende del producto, país y situación personal."
-      ],
-      [
-        "¿Qué puedo hacer con el resultado de fondos indexados?",
-        "Puedes copiar un resumen preparado para compartir y descargar un informe PDF con los datos y el resultado. Úsalo para comparar escenarios o revisarlo con un cliente o profesional; no sustituye documentación oficial ni asesoramiento cuando corresponda."
-      ],
-      [
-        "¿Puedo guardar este escenario para compararlo después?",
-        "Sí. Clicivo permite guardar el escenario en este navegador, recuperarlo más tarde y exportar los datos en PDF o CSV sin crear una cuenta."
       ]
     ],
     "sources": [
@@ -1755,7 +1639,7 @@
     "accent": "green",
     "notes": [],
     "seo_title": "Simulador de fondos indexados y comisiones",
-    "reviewed": "2026-09-13",
+    "reviewed": "2026-12-05",
     "features": [
       "Aportación inicial y periódica",
       "Rentabilidad y comisiones editables",
@@ -1793,7 +1677,8 @@
         "text": "Si ajustas por inflación podrás separar crecimiento monetario de poder adquisitivo estimado."
       }
     ],
-    "result_heading": "Proyección de capital por escenarios"
+    "result_heading": "Proyección de capital por escenarios",
+    "usage_tip": "Compara fondos usando la misma rentabilidad hipotética, horizonte y aportación. Cambia las comisiones para aislar su efecto. Las cifras son escenarios y pueden alejarse del resultado real."
   },
   {
     "id": "mortgage-prepayment",
@@ -1817,14 +1702,6 @@
       [
         "¿Coincidirá exactamente con el banco?",
         "Puede haber diferencias por fechas de liquidación, redondeos, tipo variable y condiciones contractuales."
-      ],
-      [
-        "¿Qué puedo hacer con el resultado de amortizar hipoteca?",
-        "Puedes copiar un resumen preparado para compartir y descargar un informe PDF con los datos y el resultado. Úsalo para comparar escenarios o revisarlo con un cliente o profesional; no sustituye documentación oficial ni asesoramiento cuando corresponda."
-      ],
-      [
-        "¿Puedo guardar este escenario para compararlo después?",
-        "Sí. Clicivo permite guardar el escenario en este navegador, recuperarlo más tarde y exportar los datos en PDF o CSV sin crear una cuenta."
       ]
     ],
     "sources": [
@@ -1841,7 +1718,7 @@
     "new": true,
     "accent": "green",
     "notes": [],
-    "reviewed": "2026-09-13",
+    "reviewed": "2026-12-05",
     "features": [
       "Compara reducir cuota o plazo",
       "Estima intereses evitados",
@@ -1879,7 +1756,8 @@
         "text": "Amortizar deuda tiene un coste de oportunidad. La calculadora permite cuantificar el efecto hipotecario, no decidir por ti entre ahorro, inversión y liquidez."
       }
     ],
-    "result_heading": "Ahorro estimado y nuevo escenario"
+    "result_heading": "Ahorro estimado y nuevo escenario",
+    "usage_tip": "Simula el mismo importe en las opciones de reducir cuota y reducir plazo. Anota cuánto baja el pago mensual en una y cuánto interés ahorras en la otra."
   },
   {
     "id": "freelance-rate",
@@ -1903,14 +1781,6 @@
       [
         "¿Incluye vacaciones?",
         "Sí. Las semanas no trabajadas reducen las horas facturables anuales."
-      ],
-      [
-        "¿Qué puedo hacer con el resultado de tarifa por hora?",
-        "Puedes copiar un resumen preparado para compartir y descargar un informe PDF con los datos y el resultado. Úsalo para comparar escenarios o revisarlo con un cliente o profesional; no sustituye documentación oficial ni asesoramiento cuando corresponda."
-      ],
-      [
-        "¿Puedo guardar este escenario para compararlo después?",
-        "Sí. Clicivo permite guardar el escenario en este navegador, recuperarlo más tarde y exportar los datos en PDF o CSV sin crear una cuenta."
       ]
     ],
     "sources": [
@@ -1927,11 +1797,12 @@
     "new": false,
     "accent": "orange",
     "notes": [],
-    "reviewed": "2026-08-02",
+    "reviewed": "2026-12-05",
     "features": [],
     "hook": "Tu tarifa no debe cubrir solo las horas que facturas.",
     "benefit_heading": "Deja de poner precio sin contar todos tus costes",
-    "benefit_copy": "Convierte tu objetivo neto en una tarifa mínima y comprueba si cada proyecto sostiene realmente tu actividad."
+    "benefit_copy": "Convierte tu objetivo neto en una tarifa mínima y comprueba si cada proyecto sostiene realmente tu actividad.",
+    "usage_tip": "Cuenta las horas que realmente puedes facturar. Las reuniones comerciales y la gestión pueden consumir tiempo aunque no aparezcan como líneas en la factura."
   },
   {
     "id": "profit-margin",
@@ -1955,14 +1826,6 @@
       [
         "¿Puedo calcular un precio objetivo?",
         "Sí. Introduce el margen deseado y la herramienta despeja el precio."
-      ],
-      [
-        "¿Qué puedo hacer con el resultado de margen de beneficio?",
-        "Puedes copiar un resumen preparado para compartir y descargar un informe PDF con los datos y el resultado. Úsalo para comparar escenarios o revisarlo con un cliente o profesional; no sustituye documentación oficial ni asesoramiento cuando corresponda."
-      ],
-      [
-        "¿Puedo guardar este escenario para compararlo después?",
-        "Sí. Clicivo permite guardar el escenario en este navegador, recuperarlo más tarde y exportar los datos en PDF o CSV sin crear una cuenta."
       ]
     ],
     "sources": [
@@ -1979,7 +1842,7 @@
     "new": false,
     "accent": "orange",
     "notes": [],
-    "reviewed": "2026-09-13",
+    "reviewed": "2026-12-05",
     "features": [
       "Margen y markup",
       "Beneficio unitario y total",
@@ -2018,7 +1881,8 @@
         "title": "Simula un cambio cada vez",
         "text": "Prueba precio, coste o volumen por separado para entender qué variable mueve realmente el margen."
       }
-    ]
+    ],
+    "usage_tip": "Un producto que cuesta 60 € y se vende por 100 € tiene un margen del 40 % sobre el precio de venta. Si aplicas un recargo del 40 % al coste, solo cobrarías 84 €."
   },
   {
     "id": "break-even",
@@ -2042,14 +1906,6 @@
       [
         "¿Puedo usar servicios?",
         "Sí. Trata cada servicio o proyecto como una unidad comparable."
-      ],
-      [
-        "¿Qué puedo hacer con el resultado de punto de equilibrio?",
-        "Puedes copiar un resumen preparado para compartir y descargar un informe PDF con los datos y el resultado. Úsalo para comparar escenarios o revisarlo con un cliente o profesional; no sustituye documentación oficial ni asesoramiento cuando corresponda."
-      ],
-      [
-        "¿Puedo guardar este escenario para compararlo después?",
-        "Sí. Clicivo permite guardar el escenario en este navegador, recuperarlo más tarde y exportar los datos en PDF o CSV sin crear una cuenta."
       ]
     ],
     "sources": [
@@ -2066,11 +1922,12 @@
     "new": false,
     "accent": "orange",
     "notes": [],
-    "reviewed": "2026-08-02",
+    "reviewed": "2026-12-05",
     "features": [],
     "hook": "Antes de buscar beneficios, necesitas saber cuántas ventas cubren el mes.",
     "benefit_heading": "Pon una cifra concreta a tu mínimo de ventas",
-    "benefit_copy": "Compara costes fijos, margen por unidad y ventas previstas para detectar rápidamente si el escenario es sostenible."
+    "benefit_copy": "Compara costes fijos, margen por unidad y ventas previstas para detectar rápidamente si el escenario es sostenible.",
+    "usage_tip": "Con varios productos, empieza por una unidad representativa o haz un cálculo por línea. Si cambia la proporción de ventas, puede cambiar también el punto de equilibrio total."
   },
   {
     "id": "dismissal-compensation",
@@ -2102,14 +1959,6 @@
       [
         "¿Qué salario debo introducir?",
         "Utiliza el salario bruto anual que corresponda al salario regulador, incluyendo los conceptos salariales computables. La composición exacta puede requerir revisar convenio, nóminas y jurisprudencia."
-      ],
-      [
-        "¿Qué puedo hacer con el resultado de indemnización por despido?",
-        "Puedes copiar un resumen preparado para compartir y descargar un informe PDF con los datos y el resultado. Úsalo para comparar escenarios o revisarlo con un cliente o profesional; no sustituye documentación oficial ni asesoramiento cuando corresponda."
-      ],
-      [
-        "¿Puedo guardar este escenario para compararlo después?",
-        "Sí. Clicivo permite guardar el escenario en este navegador, recuperarlo más tarde y exportar los datos en PDF o CSV sin crear una cuenta."
       ]
     ],
     "sources": [
@@ -2136,7 +1985,7 @@
       "Topes orientativos",
       "Desglose de antigüedad y salario diario"
     ],
-    "reviewed": "2026-09-13",
+    "reviewed": "2026-12-05",
     "hook": "La indemnización y el finiquito no son la misma cantidad.",
     "benefit_heading": "Obtén un desglose comprensible antes de revisar la documentación",
     "benefit_copy": "Visualiza días indemnizatorios, antigüedad y cuantía estimada sin confundirla con salarios o vacaciones pendientes.",
@@ -2164,7 +2013,8 @@
         "text": "Un error en fechas de alta o extinción puede cambiar el número de días indemnizables y, por tanto, el resultado."
       }
     ],
-    "result_heading": "Indemnización estimada y variables usadas"
+    "result_heading": "Indemnización estimada y variables usadas",
+    "usage_tip": "Usa las fechas y el salario de los documentos laborales. Revisa aparte los conceptos del finiquito y contrasta el cálculo si hay cambios de jornada, periodos discontinuos o dudas sobre la modalidad de despido."
   },
   {
     "id": "severance",
@@ -2196,14 +2046,6 @@
       [
         "¿El resultado sustituye el documento de liquidación?",
         "No. Contrasta el resultado con nóminas, convenio, contrato, carta de extinción y asesoramiento profesional cuando sea necesario."
-      ],
-      [
-        "¿Qué puedo hacer con el resultado de calculadora de finiquito?",
-        "Puedes copiar un resumen preparado para compartir y descargar un informe PDF con los datos y el resultado. Úsalo para comparar escenarios o revisarlo con un cliente o profesional; no sustituye documentación oficial ni asesoramiento cuando corresponda."
-      ],
-      [
-        "¿Puedo guardar este escenario para compararlo después?",
-        "Sí. Clicivo permite guardar el escenario en este navegador, recuperarlo más tarde y exportar los datos en PDF o CSV sin crear una cuenta."
       ]
     ],
     "sources": [
@@ -2231,7 +2073,7 @@
       "Pagas extra y otros conceptos",
       "Indemnización adicional opcional"
     ],
-    "reviewed": "2026-09-02",
+    "reviewed": "2026-12-05",
     "usage_steps": [
       {
         "title": "Separa cada concepto",
@@ -2263,7 +2105,8 @@
         "title": "Exporta el desglose",
         "text": "El PDF y el CSV facilitan localizar dónde aparece una diferencia antes de consultar con una persona profesional."
       }
-    ]
+    ],
+    "usage_tip": "Antes de sumar las pagas extra, revisa si ya se cobraron prorrateadas en cada nómina. Añadirlas otra vez puede elevar el finiquito estimado por duplicado."
   },
   {
     "id": "net-salary",
@@ -2299,10 +2142,6 @@
       [
         "¿Puedo descargar el resultado?",
         "Sí. Puedes copiar el resumen o generar un PDF orientativo con los datos utilizados."
-      ],
-      [
-        "¿Puedo guardar este escenario para compararlo después?",
-        "Sí. Clicivo permite guardar el escenario en este navegador, recuperarlo más tarde y exportar los datos en PDF o CSV sin crear una cuenta."
       ]
     ],
     "sources": [
@@ -2328,7 +2167,7 @@
       "IRPF y cotización editables",
       "Desglose anual y por paga"
     ],
-    "reviewed": "2026-09-13",
+    "reviewed": "2026-12-05",
     "hook": "¿Quieres pasar de bruto a neto o saber qué bruto necesitarías para cobrar una cantidad concreta?",
     "benefit_heading": "Calcula en los dos sentidos sin rehacer las cuentas",
     "benefit_copy": "Trabaja bruto → neto o neto → bruto, ajusta IRPF y cotización, compara 12 y 14 pagas y revisa el tipo efectivo total de deducciones.",
@@ -2346,7 +2185,8 @@
         "title": "Contrasta con una nómina real",
         "text": "La cifra es una simulación. Convenio, situación personal, bases y regularizaciones pueden cambiar el resultado final."
       }
-    ]
+    ],
+    "usage_tip": "Usa la retención y cotización de tu nómina o de la propuesta que quieres comparar. Esta estimación aplica los porcentajes introducidos y no determina automáticamente la retención personal."
   },
   {
     "id": "vacation-days",
@@ -2370,14 +2210,6 @@
       [
         "¿Redondea el resultado?",
         "Muestra decimales y una referencia redondeada; la regla aplicada puede depender de convenio o acuerdo."
-      ],
-      [
-        "¿Qué puedo hacer con el resultado de días de vacaciones?",
-        "Puedes copiar un resumen preparado para compartir y descargar un informe PDF con los datos y el resultado. Úsalo para comparar escenarios o revisarlo con un cliente o profesional; no sustituye documentación oficial ni asesoramiento cuando corresponda."
-      ],
-      [
-        "¿Puedo guardar este escenario para compararlo después?",
-        "Sí. Clicivo permite guardar el escenario en este navegador, recuperarlo más tarde y exportar los datos en PDF o CSV sin crear una cuenta."
       ]
     ],
     "sources": [
@@ -2397,7 +2229,7 @@
       "El convenio colectivo o contrato puede mejorar el número de días y establecer reglas propias."
     ],
     "seo_title": "Calculadora días de vacaciones proporcionales | España",
-    "reviewed": "2026-09-13",
+    "reviewed": "2026-12-05",
     "features": [
       "Días generados",
       "Días pendientes",
@@ -2435,7 +2267,8 @@
         "title": "Comprueba convenio y criterio de cómputo",
         "text": "Días naturales, laborables y reglas de redondeo pueden variar, por lo que el resultado debe contrastarse con la documentación aplicable."
       }
-    ]
+    ],
+    "usage_tip": "Confirma si tu convenio o contrato expresa las vacaciones en días laborables o naturales. Introduce el derecho anual y los días ya disfrutados con la misma unidad."
   },
   {
     "id": "employer-cost",
@@ -2459,14 +2292,6 @@
       [
         "¿Sirve para presupuestar una contratación?",
         "Sirve como primera aproximación, pero confirma el coste con nóminas o asesoría laboral."
-      ],
-      [
-        "¿Qué puedo hacer con el resultado de coste empresa trabajador?",
-        "Puedes copiar un resumen preparado para compartir y descargar un informe PDF con los datos y el resultado. Úsalo para comparar escenarios o revisarlo con un cliente o profesional; no sustituye documentación oficial ni asesoramiento cuando corresponda."
-      ],
-      [
-        "¿Puedo guardar este escenario para compararlo después?",
-        "Sí. Clicivo permite guardar el escenario en este navegador, recuperarlo más tarde y exportar los datos en PDF o CSV sin crear una cuenta."
       ]
     ],
     "sources": [
@@ -2485,7 +2310,7 @@
     "notes": [
       "La tasa empresarial es editable y orientativa; no representa una cotización universal."
     ],
-    "reviewed": "2026-09-13",
+    "reviewed": "2026-12-05",
     "features": [
       "Coste anual y mensual",
       "Cotización empresarial editable",
@@ -2524,7 +2349,8 @@
         "title": "Separa nómina y presupuesto total",
         "text": "El resultado muestra capas distintas para evitar confundir salario bruto con coste total para la empresa."
       }
-    ]
+    ],
+    "usage_tip": "Asegúrate de que el bruto anual incluya las pagas extra. Añade otros costes empresariales solo cuando no estén incorporados en la base que ya has introducido."
   },
   {
     "id": "pdf-merge",
@@ -2553,10 +2379,6 @@
       [
         "¿Funciona con PDF protegidos?",
         "Los PDF cifrados o con restricciones pueden no abrirse. Clicivo no intenta eludir contraseñas."
-      ],
-      [
-        "¿Qué puedo hacer con el resultado de unir pdf?",
-        "Puedes descargar el archivo generado y conservar el original sin cambios. Revisa siempre el resultado antes de enviarlo o sustituir una copia importante."
       ]
     ],
     "sources": [
@@ -2576,21 +2398,22 @@
     "notes": [
       "Para documentos confidenciales, confirma que el navegador y el dispositivo son de confianza. Los archivos permanecen en tu equipo."
     ],
-    "reviewed": "2026-08-02",
+    "reviewed": "2026-12-05",
     "features": [],
     "hook": "Varios archivos separados pueden convertirse en un único documento en segundos.",
     "benefit_heading": "Crea un PDF único sin subir documentos privados",
-    "benefit_copy": "Ordena, elimina archivos y descarga el resultado final desde una herramienta rápida y fácil de usar."
+    "benefit_copy": "Ordena, elimina archivos y descarga el resultado final desde una herramienta rápida y fácil de usar.",
+    "usage_tip": "Antes de exportar, comprueba los saltos entre documentos y que las hojas de firma queden en su posición. Si los PDF originales llevan firma electrónica, conserva esos originales."
   },
   {
     "id": "pdf-split",
     "path": "/es/pdf/unir-dividir/dividir-pdf/",
     "title": "Dividir PDF por páginas o rangos",
-    "seo_title": "Dividir PDF online gratis | Separar y extraer páginas",
+    "seo_title": "Dividir PDF online | Extraer páginas o separar por rangos",
     "short_title": "Dividir PDF",
     "category": "PDF y documentos",
     "cluster": "PDF",
-    "description": "Divide un PDF por rangos o crea un archivo por página. Extrae, separa y descarga las páginas seleccionadas en un ZIP sin subir el documento.",
+    "description": "Extrae páginas concretas de un PDF o sepáralo por rangos. Descarga un PDF con las páginas elegidas o un ZIP con varios archivos.",
     "formula": "Cada archivo nuevo copia únicamente las páginas seleccionadas del PDF original y conserva su contenido vectorial.",
     "example": "Escribe 1-3, 4-7, 10 para generar tres PDF: páginas 1 a 3, páginas 4 a 7 y página 10.",
     "faqs": [
@@ -2609,10 +2432,6 @@
       [
         "¿Se envía mi documento a un servidor?",
         "No. La lectura y la división ocurren en tu navegador."
-      ],
-      [
-        "¿Qué puedo hacer con el resultado de dividir pdf?",
-        "Puedes descargar el archivo generado y conservar el original sin cambios. Revisa siempre el resultado antes de enviarlo o sustituir una copia importante."
       ]
     ],
     "sources": [
@@ -2632,7 +2451,7 @@
     "notes": [
       "Los PDF protegidos con contraseña pueden requerir desbloqueo legítimo previo."
     ],
-    "reviewed": "2026-09-02",
+    "reviewed": "2026-12-05",
     "features": [],
     "usage_steps": [
       {
@@ -2650,7 +2469,8 @@
     ],
     "hook": "No necesitas cortar un PDF página a página: define los rangos y descarga todo el resultado de una vez.",
     "benefit_heading": "Separa o extrae páginas con rangos personalizados",
-    "benefit_copy": "Escribe rangos como 1-3, 5, 8-10 o genera una página por archivo. Todo el procesamiento se realiza localmente en tu navegador."
+    "benefit_copy": "Escribe rangos como 1-3, 5, 8-10 o genera una página por archivo. Todo el procesamiento se realiza localmente en tu navegador.",
+    "usage_tip": "En modo ZIP, escribe 1-3, 5, 8-10 para obtener tres documentos. Para reunir esas mismas páginas en un único PDF, elige el modo que las combina."
   },
   {
     "id": "pdf-organize",
@@ -2679,10 +2499,6 @@
       [
         "¿Dónde se procesa el archivo?",
         "En la memoria del navegador, sin enviarlo a Clicivo."
-      ],
-      [
-        "¿Qué puedo hacer con el resultado de organizar páginas pdf?",
-        "Puedes descargar el archivo generado y conservar el original sin cambios. Revisa siempre el resultado antes de enviarlo o sustituir una copia importante."
       ]
     ],
     "sources": [
@@ -2706,7 +2522,7 @@
     "notes": [
       "En documentos muy grandes, el rendimiento depende de la memoria disponible en el dispositivo."
     ],
-    "reviewed": "2026-09-02",
+    "reviewed": "2026-12-05",
     "features": [],
     "usage_steps": [
       {
@@ -2724,7 +2540,8 @@
     ],
     "hook": "Ver las páginas antes de moverlas evita errores: organiza el documento con una vista previa real.",
     "benefit_heading": "Reordena visualmente el PDF antes de descargarlo",
-    "benefit_copy": "Genera miniaturas, arrastra páginas, gira o elimina y exporta un PDF nuevo manteniendo el archivo dentro de tu navegador."
+    "benefit_copy": "Genera miniaturas, arrastra páginas, gira o elimina y exporta un PDF nuevo manteniendo el archivo dentro de tu navegador.",
+    "usage_tip": "Si tienes que borrar páginas y reorganizar a la vez, primero identifica las miniaturas que se conservarán. Revisa la primera y última página antes de exportar."
   },
   {
     "id": "images-to-pdf",
@@ -2753,10 +2570,6 @@
       [
         "¿Se suben las fotografías?",
         "No. La conversión se realiza en el navegador."
-      ],
-      [
-        "¿Qué puedo hacer con el resultado de imágenes a pdf?",
-        "Puedes descargar el archivo generado y conservar el original sin cambios. Revisa siempre el resultado antes de enviarlo o sustituir una copia importante."
       ]
     ],
     "sources": [
@@ -2780,11 +2593,12 @@
     "notes": [
       "Las imágenes animadas se convertirán usando un único fotograma."
     ],
-    "reviewed": "2026-08-02",
+    "reviewed": "2026-12-05",
     "features": [],
     "hook": "Una colección de imágenes puede convertirse en un documento listo para enviar.",
     "benefit_heading": "Crea un documento profesional a partir de imágenes",
-    "benefit_copy": "Combina varias imágenes en un solo archivo y ajusta la presentación antes de descargarlo."
+    "benefit_copy": "Combina varias imágenes en un solo archivo y ajusta la presentación antes de descargarlo.",
+    "usage_tip": "Ordena las imágenes antes de generar el archivo. Si hay fotos verticales y horizontales, revisa la vista final en el formato de papel elegido para evitar márgenes inesperados."
   },
   {
     "id": "pdf-to-jpg",
@@ -2813,10 +2627,6 @@
       [
         "¿Mi PDF se sube a Clicivo?",
         "No. PDF.js renderiza el documento en el navegador."
-      ],
-      [
-        "¿Qué puedo hacer con el resultado de pdf a jpg?",
-        "Puedes descargar el archivo generado y conservar el original sin cambios. Revisa siempre el resultado antes de enviarlo o sustituir una copia importante."
       ]
     ],
     "sources": [
@@ -2840,11 +2650,12 @@
     "notes": [
       "La conversión de muchas páginas a alta resolución puede consumir bastante memoria."
     ],
-    "reviewed": "2026-08-02",
+    "reviewed": "2026-12-05",
     "features": [],
     "hook": "Cada página de un PDF puede convertirse en una imagen reutilizable.",
     "benefit_heading": "Extrae páginas listas para presentaciones y redes",
-    "benefit_copy": "Selecciona páginas concretas o convierte el documento completo con una calidad adaptada a tu uso."
+    "benefit_copy": "Selecciona páginas concretas o convierte el documento completo con una calidad adaptada a tu uso.",
+    "usage_tip": "Una escala de 2× duplica el ancho y la altura de la imagen respecto a 1×. Prueba primero una página si el documento es largo y ajusta la resolución según el uso."
   },
   {
     "id": "image-compress",
@@ -2873,10 +2684,6 @@
       [
         "¿Las imágenes se envían a un servidor?",
         "No. Canvas las procesa localmente."
-      ],
-      [
-        "¿Qué puedo hacer con el resultado de comprimir imágenes?",
-        "Puedes descargar el archivo generado y conservar el original sin cambios. Revisa siempre el resultado antes de enviarlo o sustituir una copia importante."
       ]
     ],
     "sources": [
@@ -2896,7 +2703,7 @@
     "notes": [
       "La recompresión puede eliminar metadatos y, en formatos con pérdida, reducir ligeramente la calidad."
     ],
-    "reviewed": "2026-09-02",
+    "reviewed": "2026-12-05",
     "features": [
       "Procesamiento por lotes",
       "Vista previa antes y después",
@@ -2920,17 +2727,18 @@
         "text": "Repetir compresiones con pérdida puede degradar la imagen. Conserva un original de calidad."
       }
     ],
-    "result_heading": "Ahorro de peso y comparación visual del lote"
+    "result_heading": "Ahorro de peso y comparación visual del lote",
+    "usage_tip": "Para una imagen con fondo transparente, usa PNG o WebP si necesitas conservarlo. En fotografías, compara el peso de dos calidades y amplía una zona con detalles antes de decidir."
   },
   {
     "id": "image-resize",
     "path": "/es/imagenes/redimensionar/cambiar-tamano-imagen/",
     "title": "Cambiar el tamaño de imágenes en lote",
-    "seo_title": "Cambiar tamaño de imagen online gratis | Redimensionar en lote",
+    "seo_title": "Cambiar el tamaño de una imagen en píxeles | Clicivo",
     "short_title": "Redimensionar imágenes",
     "category": "Imágenes",
     "cluster": "Imágenes",
-    "description": "Cambia el tamaño de una o varias imágenes online, limita ancho y alto, conserva proporciones y descarga el lote en JPG, PNG o WebP.",
+    "description": "Redimensiona fotos JPG, PNG y WebP por ancho, alto o tamaño máximo. Procesa varias imágenes en tu navegador y conserva la proporción.",
     "formula": "Escala = mínimo(ancho máximo ÷ ancho original, alto máximo ÷ alto original). Las dimensiones se multiplican por esa escala.",
     "example": "Ajusta fotografías a un máximo de 1.200 × 1.200 px sin deformarlas ni ampliar las que ya son más pequeñas.",
     "faqs": [
@@ -2949,10 +2757,6 @@
       [
         "¿Se mantienen los metadatos?",
         "La recodificación mediante canvas suele eliminarlos."
-      ],
-      [
-        "¿Qué puedo hacer con el resultado de redimensionar imágenes?",
-        "Puedes descargar el archivo generado y conservar el original sin cambios. Revisa siempre el resultado antes de enviarlo o sustituir una copia importante."
       ]
     ],
     "sources": [
@@ -2972,7 +2776,7 @@
     "notes": [
       "Para impresión profesional, revisa también la resolución física y el perfil de color."
     ],
-    "reviewed": "2026-09-02",
+    "reviewed": "2026-12-05",
     "features": [
       "Procesamiento por lotes",
       "Vista previa antes y después",
@@ -3010,7 +2814,8 @@
         "text": "Ampliar una imagen pequeña no crea detalle nuevo. Mantén desactivada la ampliación salvo que tengas un motivo concreto."
       }
     ],
-    "result_heading": "Dimensiones, peso y comparación visual del lote"
+    "result_heading": "Dimensiones, peso y comparación visual del lote",
+    "usage_tip": "Si limitas una foto de 4.000 × 3.000 px a un cuadro de 1.200 × 1.200 px manteniendo la proporción, obtendrás 1.200 × 900 px. Usa recorte si necesitas un cuadrado exacto."
   },
   {
     "id": "image-convert",
@@ -3039,10 +2844,6 @@
       [
         "¿Se mantiene la animación de un GIF?",
         "No. Se utiliza un único fotograma."
-      ],
-      [
-        "¿Qué puedo hacer con el resultado de convertir jpg, png y webp?",
-        "Puedes descargar el archivo generado y conservar el original sin cambios. Revisa siempre el resultado antes de enviarlo o sustituir una copia importante."
       ]
     ],
     "sources": [
@@ -3062,11 +2863,12 @@
     "notes": [
       "Al convertir a JPG se pierde la transparencia."
     ],
-    "reviewed": "2026-08-02",
+    "reviewed": "2026-12-05",
     "features": [],
     "hook": "El formato adecuado puede mejorar compatibilidad, peso y calidad.",
     "benefit_heading": "Elige el formato que mejor encaja con cada uso",
-    "benefit_copy": "Pasa tus archivos a un formato compatible y descarga todas las conversiones sin enviarlas a Clicivo."
+    "benefit_copy": "Pasa tus archivos a un formato compatible y descarga todas las conversiones sin enviarlas a Clicivo.",
+    "usage_tip": "Usa PNG o WebP para conservar la transparencia. Elige JPG si tu destino lo exige y revisa el resultado en los bordes de la imagen si el original no tenía fondo."
   },
   {
     "id": "image-crop",
@@ -3095,10 +2897,6 @@
       [
         "¿Dónde se procesa la foto?",
         "En tu navegador."
-      ],
-      [
-        "¿Qué puedo hacer con el resultado de recortar imagen?",
-        "Puedes descargar el archivo generado y conservar el original sin cambios. Revisa siempre el resultado antes de enviarlo o sustituir una copia importante."
       ]
     ],
     "sources": [
@@ -3118,11 +2916,12 @@
     "notes": [
       "El recorte no inventa detalle: ampliar mucho una imagen pequeña puede hacer visibles los píxeles."
     ],
-    "reviewed": "2026-08-02",
+    "reviewed": "2026-12-05",
     "features": [],
     "hook": "Un recorte preciso puede mejorar una imagen más que cualquier filtro.",
     "benefit_heading": "Enfoca la atención donde realmente importa",
-    "benefit_copy": "Ajusta el encuadre y prepara una versión lista para publicar, presentar o compartir."
+    "benefit_copy": "Ajusta el encuadre y prepara una versión lista para publicar, presentar o compartir.",
+    "usage_tip": "Para cambiar un retrato a 4:5, ajusta el marco sobre la persona antes de exportar. Si solo quieres que pese menos y conservar todo el encuadre, utiliza la herramienta de compresión."
   },
   {
     "id": "remove-exif",
@@ -3151,10 +2950,6 @@
       [
         "¿Las fotos salen de mi dispositivo?",
         "No. Se procesan en el navegador."
-      ],
-      [
-        "¿Qué puedo hacer con el resultado de eliminar metadatos exif?",
-        "Puedes descargar el archivo generado y conservar el original sin cambios. Revisa siempre el resultado antes de enviarlo o sustituir una copia importante."
       ]
     ],
     "sources": [
@@ -3174,11 +2969,12 @@
     "notes": [
       "La herramienta elimina los metadatos que no se copian al recodificar; no puede garantizar la ausencia de información visible dentro de la propia imagen."
     ],
-    "reviewed": "2026-08-02",
+    "reviewed": "2026-12-05",
     "features": [],
     "hook": "Una fotografía puede contener más información de la que se ve.",
     "benefit_heading": "Comparte imágenes con menos información oculta",
-    "benefit_copy": "Genera una nueva copia sin los metadatos habituales y conserva el archivo original sin cambios."
+    "benefit_copy": "Genera una nueva copia sin los metadatos habituales y conserva el archivo original sin cambios.",
+    "usage_tip": "Guarda el original aparte si la fecha de captura o la ubicación son importantes para tu archivo. Abre una de las copias con el visor de metadatos de tu sistema y comprueba el resultado."
   },
   {
     "id": "word-counter",
@@ -3207,10 +3003,6 @@
       [
         "¿Se guarda mi texto?",
         "No. El análisis se ejecuta localmente."
-      ],
-      [
-        "¿Qué puedo hacer con el resultado de contador de palabras?",
-        "Puedes copiar o descargar el resultado para reutilizarlo en tu trabajo. Comprueba el contenido final antes de publicarlo, imprimirlo o compartirlo."
       ]
     ],
     "sources": [
@@ -3228,11 +3020,12 @@
     "new": true,
     "accent": "purple",
     "notes": [],
-    "reviewed": "2026-08-02",
+    "reviewed": "2026-12-05",
     "features": [],
     "hook": "Un texto puede ser demasiado largo antes de parecerlo.",
     "benefit_heading": "Controla longitud y ritmo antes de publicar",
-    "benefit_copy": "Comprueba de un vistazo si el texto encaja en una entrega, una publicación o una lectura determinada."
+    "benefit_copy": "Comprueba de un vistazo si el texto encaja en una entrega, una publicación o una lectura determinada.",
+    "usage_tip": "Pega solo el texto que vas a publicar si el límite excluye títulos o referencias. Para comparar la longitud de dos versiones, aplica el mismo criterio a ambas."
   },
   {
     "id": "case-converter",
@@ -3261,10 +3054,6 @@
       [
         "¿El texto se envía a Clicivo?",
         "No. Se transforma en el navegador."
-      ],
-      [
-        "¿Qué puedo hacer con el resultado de mayúsculas y minúsculas?",
-        "Puedes copiar o descargar el resultado para reutilizarlo en tu trabajo. Comprueba el contenido final antes de publicarlo, imprimirlo o compartirlo."
       ]
     ],
     "sources": [
@@ -3282,11 +3071,12 @@
     "new": true,
     "accent": "purple",
     "notes": [],
-    "reviewed": "2026-08-02",
+    "reviewed": "2026-12-05",
     "features": [],
     "hook": "Corregir el formato de un texto no debería llevar más de un clic.",
     "benefit_heading": "Uniforma el estilo sin reescribir",
-    "benefit_copy": "Limpia encabezados, listados y bloques de texto directamente en el navegador."
+    "benefit_copy": "Limpia encabezados, listados y bloques de texto directamente en el navegador.",
+    "usage_tip": "Tras pasar frases a mayúscula inicial, revisa las siglas y los nombres propios. La conversión de texto no puede distinguir de forma fiable todas las marcas y abreviaturas."
   },
   {
     "id": "text-diff",
@@ -3315,10 +3105,6 @@
       [
         "¿Se guardan los documentos?",
         "No. La comparación es local."
-      ],
-      [
-        "¿Qué puedo hacer con el resultado de comparar textos?",
-        "Puedes copiar o descargar el resultado para reutilizarlo en tu trabajo. Comprueba el contenido final antes de publicarlo, imprimirlo o compartirlo."
       ]
     ],
     "sources": [
@@ -3338,11 +3124,12 @@
     "notes": [
       "No sustituye un control de cambios jurídico o editorial con historial de autores."
     ],
-    "reviewed": "2026-08-02",
+    "reviewed": "2026-12-05",
     "features": [],
     "hook": "Los cambios importantes se esconden fácilmente dentro de dos versiones largas.",
     "benefit_heading": "Encuentra diferencias sin releerlo todo",
-    "benefit_copy": "Pega ambas versiones y localiza cambios concretos antes de aprobar, enviar o publicar el texto."
+    "benefit_copy": "Pega ambas versiones y localiza cambios concretos antes de aprobar, enviar o publicar el texto.",
+    "usage_tip": "Pega la versión anterior como original y la nueva como revisada. Un párrafo desplazado puede aparecer como eliminado y añadido en otra posición; busca el fragmento antes de darlo por borrado."
   },
   {
     "id": "qr-generator",
@@ -3371,10 +3158,6 @@
       [
         "¿Clicivo guarda la URL?",
         "No. El QR se genera localmente."
-      ],
-      [
-        "¿Qué puedo hacer con el resultado de generador de código qr?",
-        "Puedes copiar o descargar el resultado para reutilizarlo en tu trabajo. Comprueba el contenido final antes de publicarlo, imprimirlo o compartirlo."
       ]
     ],
     "sources": [
@@ -3394,11 +3177,12 @@
     "notes": [
       "Prueba el código con varios móviles antes de imprimirlo y mantén suficiente contraste y margen blanco."
     ],
-    "reviewed": "2026-08-02",
+    "reviewed": "2026-12-05",
     "features": [],
     "hook": "Un enlace se vuelve más fácil de abrir cuando basta con escanearlo.",
     "benefit_heading": "Convierte información en un acceso inmediato",
-    "benefit_copy": "Ajusta colores y tamaño, comprueba el contenido y descarga un QR para carteles, tarjetas o pantallas."
+    "benefit_copy": "Ajusta colores y tamaño, comprueba el contenido y descarga un QR para carteles, tarjetas o pantallas.",
+    "usage_tip": "Antes de imprimir, escanea el código con un móvil distinto y comprueba el destino. Deja un margen claro alrededor y evita colocar el QR sobre una foto con poco contraste."
   },
   {
     "id": "wifi-qr",
@@ -3427,10 +3211,6 @@
       [
         "¿Es seguro imprimir la contraseña?",
         "Quien escanee el QR puede obtener acceso a la red. Utiliza una red de invitados y cambia la clave cuando sea necesario."
-      ],
-      [
-        "¿Qué puedo hacer con el resultado de qr para wi-fi?",
-        "Puedes copiar o descargar el resultado para reutilizarlo en tu trabajo. Comprueba el contenido final antes de publicarlo, imprimirlo o compartirlo."
       ]
     ],
     "sources": [
@@ -3450,11 +3230,12 @@
     "notes": [
       "Un QR Wi-Fi revela las credenciales a cualquier persona que pueda escanearlo. Usa preferentemente una red de invitados."
     ],
-    "reviewed": "2026-08-02",
+    "reviewed": "2026-12-05",
     "features": [],
     "hook": "Compartir una contraseña de Wi-Fi puede ser tan simple como enseñar un código.",
     "benefit_heading": "Facilita el acceso sin repetir la contraseña",
-    "benefit_copy": "Crea un código para casa, oficina o eventos y descárgalo para imprimir o mostrar en una pantalla."
+    "benefit_copy": "Crea un código para casa, oficina o eventos y descárgalo para imprimir o mostrar en una pantalla.",
+    "usage_tip": "Si vas a exponer el código en un local, usa la red de invitados. Quien pueda escanear la imagen puede acceder a la información que contiene, incluida la contraseña."
   },
   {
     "id": "marketing-roas-cac",
@@ -3487,10 +3268,6 @@
       [
         "¿Es una medición contable oficial?",
         "No. Es una estimación de marketing que depende del modelo de atribución y de los costes que hayas incluido."
-      ],
-      [
-        "¿Puedo guardar este escenario para compararlo después?",
-        "Sí. Clicivo permite guardar el escenario en este navegador, recuperarlo más tarde y exportar los datos en PDF o CSV sin crear una cuenta."
       ]
     ],
     "sources": [
@@ -3517,7 +3294,7 @@
       "Contribución después de publicidad",
       "ROAS mínimo según margen"
     ],
-    "reviewed": "2026-09-02",
+    "reviewed": "2026-12-05",
     "hook": "Una campaña puede vender mucho y aun así perder dinero: mide el retorno después de mirar el margen.",
     "benefit_heading": "Une ROAS, CAC y margen para decidir si la campaña crea valor",
     "benefit_copy": "Compara ingresos atribuidos, inversión, clientes y margen bruto para detectar si el crecimiento publicitario compensa realmente el coste de adquisición.",
@@ -3549,7 +3326,8 @@
         "title": "El punto de equilibrio depende del margen",
         "text": "Cuanto menor sea tu margen bruto, mayor ROAS necesitarás para cubrir la inversión publicitaria."
       }
-    ]
+    ],
+    "usage_tip": "Alinea los ingresos, el gasto y los nuevos clientes en el mismo periodo y con el mismo criterio de atribución. Una campaña con buen ROAS puede tener poco margen después de costes."
   },
   {
     "id": "customer-profitability",
@@ -3582,10 +3360,6 @@
       [
         "¿Qué puedo exportar?",
         "Puedes guardar el escenario localmente, copiar el resumen y descargar un CSV para trabajar con los datos en Excel u otra hoja de cálculo."
-      ],
-      [
-        "¿Puedo guardar este escenario para compararlo después?",
-        "Sí. Clicivo permite guardar el escenario en este navegador, recuperarlo más tarde y exportar los datos en PDF o CSV sin crear una cuenta."
       ]
     ],
     "sources": [
@@ -3610,7 +3384,7 @@
       "Beneficio medio y margen",
       "Escenario exportable"
     ],
-    "reviewed": "2026-09-02",
+    "reviewed": "2026-12-05",
     "hook": "La facturación total puede crecer mientras cada cliente deja menos margen: mide la unidad económica.",
     "benefit_heading": "Descubre cuánto valor económico deja cada cliente en el periodo",
     "benefit_copy": "Convierte facturación y costes en ingreso, coste, beneficio y margen por cliente para comparar segmentos, canales o periodos con una misma unidad.",
@@ -3642,7 +3416,8 @@
         "title": "La adquisición cambia la economía unitaria",
         "text": "Un canal puede generar clientes valiosos y aun así resultar caro si el coste de captación crece demasiado."
       }
-    ]
+    ],
+    "usage_tip": "Separa los clientes nuevos de los recurrentes si sus costes de captación son distintos. Usa el importe de ingresos y costes del mismo grupo antes de comparar su rentabilidad."
   },
   {
     "id": "vat-calculator",
@@ -3675,10 +3450,6 @@
       [
         "¿Puedo usar un tipo personalizado?",
         "Sí. Permite calcular porcentajes diferentes para supuestos o territorios que quieras analizar, sin afirmar que sean tipos legales aplicables."
-      ],
-      [
-        "¿Puedo guardar este escenario para compararlo después?",
-        "Sí. Clicivo permite guardar el escenario en este navegador, recuperarlo más tarde y exportar los datos en PDF o CSV sin crear una cuenta."
       ]
     ],
     "sources": [
@@ -3709,7 +3480,7 @@
       "Tipos 21 %, 10 % y 4 %",
       "Tipo personalizado"
     ],
-    "reviewed": "2026-09-02",
+    "reviewed": "2026-12-05",
     "hook": "Quitar IVA no consiste en restar el mismo porcentaje: calcula base, cuota y total correctamente.",
     "benefit_heading": "Pasa de base a total —o de total a base— sin fórmulas manuales",
     "benefit_copy": "Selecciona un tipo habitual o personalizado y obtén base imponible, cuota de IVA y total con una explicación clara del sentido del cálculo.",
@@ -3741,7 +3512,8 @@
         "title": "Los redondeos pueden variar",
         "text": "Facturación y contabilidad pueden aplicar reglas de redondeo por línea o documento. Revisa el sistema que utilices."
       }
-    ]
+    ],
+    "usage_tip": "Para quitar un IVA del 21 % a un total de 121 €, divide 121 entre 1,21. Restar el 21 % al total no devuelve la base de 100 €."
   },
   {
     "id": "percentage-calculator",
@@ -3798,7 +3570,7 @@
       "Aumento o descuento",
       "Variación y valor original"
     ],
-    "reviewed": "2026-09-02",
+    "reviewed": "2026-12-05",
     "hook": "Un porcentaje cambia de significado según la base: elige la operación correcta antes de calcular.",
     "benefit_heading": "Resuelve las operaciones porcentuales más habituales en una sola página",
     "benefit_copy": "Cambia de modo para calcular una parte, una proporción, un aumento, un descuento o recuperar el valor original sin memorizar fórmulas distintas.",
@@ -3830,7 +3602,8 @@
         "title": "Cambios consecutivos se multiplican",
         "text": "Dos cambios porcentuales sucesivos no se suman de forma simple porque cada uno usa una base distinta."
       }
-    ]
+    ],
+    "usage_tip": "Pasar del 20 % al 25 % equivale a 5 puntos porcentuales, o a un aumento relativo del 25 %. Elige la operación según cómo quieras comunicar el cambio."
   },
   {
     "id": "date-difference",
@@ -3889,7 +3662,7 @@
       "Intervalo inclusivo opcional",
       "Descuento manual de festivos"
     ],
-    "reviewed": "2026-09-02",
+    "reviewed": "2026-12-05",
     "hook": "Contar días parece simple hasta que entran fines de semana, inclusividad y festivos.",
     "benefit_heading": "Obtén el intervalo natural y una referencia laborable en el mismo cálculo",
     "benefit_copy": "Compara días naturales con lunes a viernes, decide si cuentas ambos extremos y descuenta festivos manuales para adaptar el resultado a tu calendario.",
@@ -3921,7 +3694,8 @@
         "title": "La inclusividad cambia el total",
         "text": "Contar o no el día inicial es una diferencia frecuente entre calculadoras y plazos. Comprueba el criterio que necesitas."
       }
-    ]
+    ],
+    "usage_tip": "Entre un lunes y el viernes de esa semana hay cuatro días de diferencia natural. Cuenta cinco fechas si incluyes ambos extremos y añade aparte los festivos que correspondan."
   },
   {
     "id": "unit-converter",
@@ -3930,7 +3704,7 @@
     "short_title": "Conversor de unidades",
     "category": "Texto y productividad",
     "cluster": "Cálculos rápidos",
-    "description": "Convierte unidades de longitud, masa, volumen, temperatura, velocidad y datos con factores transparentes y resultados instantáneos.",
+    "description": "Convierte kilómetros, millas, kilos, libras, grados Celsius y otras unidades. Consulta el factor aplicado e intercambia origen y destino en un clic.",
     "formula": "Cada magnitud se convierte a una unidad base y después a la unidad de destino. En temperatura se aplican las fórmulas específicas de °C, °F y K.",
     "example": "10 kilómetros equivalen a 6,2137 millas; 25 °C equivalen a 77 °F; 1 GB decimal equivale a 1.000 MB.",
     "faqs": [
@@ -3978,14 +3752,14 @@
     "notes": [
       "En almacenamiento, MB/GB son unidades decimales y MiB/GiB son binarias."
     ],
-    "seo_title": "Conversor de unidades online | Longitud, peso, temperatura y más",
+    "seo_title": "Conversor de unidades online | Longitud, peso y temperatura",
     "features": [
       "6 magnitudes",
       "Intercambio origen/destino",
       "Decimal y binario en datos",
       "Cálculo local"
     ],
-    "reviewed": "2026-09-02",
+    "reviewed": "2026-12-05",
     "usage_steps": [
       {
         "title": "Elige la magnitud",
@@ -4017,6 +3791,7 @@
         "text": "Celsius, Fahrenheit y Kelvin requieren una transformación con suma o resta además del factor."
       }
     ],
-    "result_heading": "Valor convertido y factor aplicado"
+    "result_heading": "Valor convertido y factor aplicado",
+    "usage_tip": "Para temperatura usa la escala adecuada: 0 °C son 32 °F. En almacenamiento, distingue los múltiplos decimales (GB) de los binarios (GiB) antes de comparar capacidades."
   }
 ]
