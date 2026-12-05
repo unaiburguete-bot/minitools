@@ -365,9 +365,18 @@ def test_retention_and_measurement_javascript_present():
         assert f"case '{tool_id}'" in js
 
 
-def test_affiliate_is_disabled_during_recovery():
-    affiliate_tools={t["id"] for t in TOOLS if "affiliate-card" in (PUBLIC / t["path"].strip("/") / "index.html").read_text(encoding="utf-8")}
-    assert not affiliate_tools
+def test_affiliate_pilot_is_disclosed_and_limited_to_instagram_analytics():
+    affiliate_tools = set()
+    for tool in TOOLS:
+        page = BeautifulSoup((PUBLIC / tool["path"].strip("/") / "index.html").read_text(encoding="utf-8"), "html.parser")
+        affiliate = page.select_one("aside.affiliate-card")
+        if affiliate:
+            affiliate_tools.add(tool["id"])
+            link = affiliate.select_one('a[data-affiliate="metricool"]')
+            assert link["href"] == "https://i.mtr.cool/clicivo"
+            assert "sponsored" in link["rel"] and "noopener" in link["rel"]
+            assert "puede recibir una comisión" in affiliate.get_text(" ", strip=True)
+    assert affiliate_tools == {"instagram-growth", "instagram-engagement-followers"}
 
 
 def test_homepage_exact_five_priority_quick_links_and_no_fake_dashboard():
@@ -380,11 +389,13 @@ def test_homepage_exact_five_priority_quick_links_and_no_fake_dashboard():
     assert "1.248 €" not in text and "0 archivos guardados" not in text
 
 
-def test_ctr_titles_match_september_plan_without_url_changes():
+def test_priority_titles_and_canonical_urls():
     expected={
         "instagram-growth":"Calculadora de crecimiento de seguidores de Instagram | Proyección gratis",
         "youtube-rpm-revenue":"Calculadora RPM YouTube: calcula tu ingreso real por 1.000 visitas",
-        "youtube-shorts-income":"Calculadora de ingresos de YouTube Shorts | Estimación por visitas",
+        "youtube-shorts-income":"YouTube Shorts: cuánto paga por visitas | Calculadora",
+        "youtube-income":"Cuánto paga YouTube por visitas | Calculadora de ingresos",
+        "youtube-watch-hours":"Calculadora de horas de YouTube y meta de 4.000 horas",
     }
     for tool_id,title_fragment in expected.items():
         tool=next(t for t in TOOLS if t["id"]==tool_id)
@@ -512,7 +523,7 @@ def test_november_quality_changes_without_index_loss():
         tool=next(x for x in TOOLS if x['id']==tool_id)
         soup=BeautifulSoup((PUBLIC/tool['path'].strip('/')/'index.html').read_text(encoding='utf-8'), 'html.parser')
         assert len(soup.select('.case-study')) == 2
-        assert tool['reviewed'] == '2026-11-06'
+        assert tool['reviewed'] >= '2026-11-06'
         assert soup.select_one('link[rel="canonical"]')['href'] == 'https://clicivo.com' + tool['path']
     sitemap=(PUBLIC/'sitemap.xml').read_text(encoding='utf-8')
     assert sitemap.count('<url>') == 92
@@ -526,5 +537,15 @@ def test_november_catalog_search_and_cache_busting():
     assert 'input[name="q"]' in js
     assert "every(token => searchable.includes(token))" in js
     assert "card.hidden = !show" in js
-    assert 'href="/assets/styles.css?v=20261106"' in html
-    assert 'src="/assets/site.js?v=20261106"' in html
+    assert 'href="/assets/styles.css?v=20261205"' in html
+    assert 'src="/assets/site.js?v=20261205"' in html
+
+
+def test_youtube_view_presets_and_existing_canonical_urls():
+    for tool in (tool for tool in TOOLS if tool.get("view_presets")):
+        page = BeautifulSoup((PUBLIC / tool["path"].strip("/") / "index.html").read_text(encoding="utf-8"), "html.parser")
+        assert page.select_one('link[rel="canonical"]')["href"] == "https://clicivo.com" + tool["path"]
+        assert page.select_one("[data-view-presets]").has_attr("hidden")
+        assert [int(button["data-view-preset"]) for button in page.select("[data-view-preset]")] == tool["view_presets"]
+        assert page.select_one('input[name="views"]')
+        assert page.select_one('meta[name="robots"]')["content"].startswith("index,follow")

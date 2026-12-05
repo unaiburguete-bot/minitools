@@ -186,3 +186,14 @@ body{background:
  .catalog-first .filter{font-size:.79rem;padding:7px 11px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.view-presets:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.view-presets .btn {
+  min-height: 44px;
+  padding: 8px 12px;
+  font-size: .88rem;
+}

@@ -368,20 +368,30 @@
         ], 'CPM es una métrica enfocada en anunciantes y no equivale al RPM ni al ingreso final del creador.');
       }
       case 'youtube-watch-hours': {
-        const hours = v.views * v.duration * v.retention / 100 / 60;
+        const averageMinutes = v.duration * v.retention / 100;
+        const projectedHours = v.views * averageMinutes / 60;
+        const currentHours = v.currentHours ?? 0;
+        const totalHours = currentHours + projectedHours;
         const target = v.target === 'custom' ? v.customTarget : Number(v.target);
-        const progress = target ? hours / target * 100 : 0;
-        const neededViews = v.duration * v.retention > 0 ? Math.max(0, (target - hours) * 60 / (v.duration * v.retention / 100)) : 0;
+        const progress = totalHours / target * 100;
+        const remainingHours = Math.max(0, target - currentHours);
+        const neededViews = averageMinutes > 0 ? Math.max(0, Math.ceil(remainingHours * 60 / averageMinutes) - v.views) : null;
         const extra = `<div class="progress"><span style="width:${clamp(progress,0,100)}%"></span></div>`;
-        return result('Horas estimadas', `${number(hours)} h`, [item('Avance sobre objetivo', pct(progress)), item('Objetivo', `${integer(target)} h`), item('Vistas adicionales estimadas', integer(neededViews)), item('Minutos vistos', integer(hours * 60))], 'Solo cuentan las horas públicas válidas conforme a las reglas de YouTube.', extra);
+        return result('Horas acumuladas y previstas', `${number(totalHours)} h`, [
+          item('Horas ya acumuladas', `${number(currentHours)} h`),
+          item('Horas previstas con esas vistas', `${number(projectedHours)} h`),
+          item('Avance sobre objetivo', pct(progress)),
+          item('Objetivo', `${integer(target)} h`),
+          item('Vistas adicionales estimadas', remainingHours === 0 ? '0' : neededViews === null ? '—' : integer(neededViews))
+        ], 'La estimación supone que las horas acumuladas siguen dentro del periodo válido. Confirma la cifra oficial en YouTube Studio → Ingresos.', extra);
       }
       case 'youtube-shorts-income': {
         if (!(v.rpmLow <= v.rpm && v.rpm <= v.rpmHigh)) throw new Error('Ordena los escenarios: RPM bajo ≤ central ≤ alto.');
         if (v.months <= 0) throw new Error('El periodo debe ser mayor que cero.');
         const low=v.views/1000*v.rpmLow, base=v.views/1000*v.rpm, high=v.views/1000*v.rpmHigh;
         const monthly=base/v.months;
-        const targetViews=v.rpm>0?v.targetIncome/v.rpm*1000:0;
-        const rows=[100000,500000,1000000,5000000,10000000].map(views=>[
+        const targetViews=v.rpm>0?Math.ceil(v.targetIncome*1000/v.rpm):0;
+        const rows=[10000,100000,500000,1000000,5000000,10000000].map(views=>[
           integer(views),money(views/1000*v.rpmLow),money(views/1000*v.rpm),money(views/1000*v.rpmHigh)
         ]);
         return result('Ingresos del periodo · escenario central',money(base),[
@@ -397,10 +407,10 @@
         if (!(v.rpmLow <= v.rpm && v.rpm <= v.rpmHigh)) throw new Error('Ordena los escenarios: RPM bajo ≤ central ≤ alto.');
         if (v.months <= 0) throw new Error('El periodo debe ser mayor que cero.');
         const low = v.views / 1000 * v.rpmLow, base = v.views / 1000 * v.rpm, high = v.views / 1000 * v.rpmHigh, monthly = base / v.months;
-        const targetViews = v.rpm > 0 ? v.targetIncome / v.rpm * 1000 : 0;
+        const targetViews = v.rpm > 0 ? Math.ceil(v.targetIncome * 1000 / v.rpm) : 0;
         const rpmNeeded = v.views > 0 ? v.targetIncome / v.views * 1000 : 0;
         const viewsGap = Math.max(0,targetViews-v.views);
-        const rows = [10000,100000,250000,500000,1000000].map(views => [
+        const rows = [1000,10000,100000,250000,500000,1000000].map(views => [
           integer(views), money(views/1000*v.rpmLow), money(views/1000*v.rpm), money(views/1000*v.rpmHigh)
         ]);
         return result('Ingresos del periodo · escenario central', money(base), [
@@ -412,7 +422,7 @@
           item('Vistas adicionales frente al volumen actual', targetViews ? integer(viewsGap) : '—'),
           item('RPM necesario con tus vistas actuales', rpmNeeded ? money(rpmNeeded) : '—'),
           item('Objetivo introducido', money(v.targetIncome))
-        ], 'La estimación se basa únicamente en las visualizaciones y los RPM introducidos; no incluye patrocinios, afiliación ni venta de productos.', table(['Visualizaciones','RPM bajo','RPM central','RPM alto'], rows));
+        ], 'La estimación aplica el RPM introducido. Calcula aparte los ingresos externos a YouTube, como los patrocinios y la afiliación.', table(['Visualizaciones','RPM bajo','RPM central','RPM alto'], rows));
       }
       case 'youtube-rpm-monthly': {
         const views = v.dailyViews * v.days, income = views / 1000 * v.rpm;
@@ -998,6 +1008,16 @@
     };
     form.addEventListener('submit', e => { e.preventDefault(); markStarted(); run(true); });
     form.addEventListener('reset', () => { track('tool_reset', { tool_id:id }); setTimeout(() => run(false), 0); });
+    const presets = form.querySelector('[data-view-presets]');
+    if (presets) {
+      presets.hidden = false;
+      presets.querySelectorAll('[data-view-preset]').forEach(button => {
+        button.addEventListener('click', () => {
+          form.elements.namedItem('views').value = button.dataset.viewPreset;
+          form.requestSubmit();
+        });
+      });
+    }
     if (live) form.addEventListener('input', () => run(started));
     run(false);
 
