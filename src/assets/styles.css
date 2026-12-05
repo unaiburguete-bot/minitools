@@ -236,3 +236,500 @@ body{background:
   padding: 8px;
   font-size: .88rem;
 }
+
+@font-face {
+  font-family: Manrope;
+  src: url("manrope-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+/* Visual theme shared by the library, calculators and guides. */
+:root {
+  --ink: #17192b;
+  --muted: #565c72;
+  --bg: #f6f7fb;
+  --card: #fff;
+  --line: #e2e4ef;
+  --primary: #4936c4;
+  --primary-2: #007f69;
+  --soft: #efedff;
+  --shadow: 0 16px 42px -24px #23264955;
+  --shadow-soft: 0 12px 30px -23px #23264955;
+  --shadow-lift: 0 16px 34px -23px #352d6f70;
+  --dark: #17182b;
+  --dark-soft: #252640;
+  --mint: #a4f5d2;
+  --header-height: 68px;
+}
+
+body {
+  font-family: Manrope, system-ui, sans-serif;
+}
+
+main {
+  min-width: 0;
+}
+
+:is(a, button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid #6b59e8;
+  outline-offset: 3px;
+}
+
+.site-header {
+  background: #fcfcfef7;
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+.header-inner {
+  min-height: var(--header-height);
+}
+
+.brand {
+  font-weight: 800;
+  letter-spacing: -.055em;
+}
+
+.nav a {
+  color: #424961;
+  padding: 9px 10px;
+  font-size: .86rem;
+  font-weight: 750;
+}
+
+.btn {
+  border-radius: 12px;
+}
+
+.btn-primary {
+  background: var(--primary);
+  box-shadow: 0 7px 18px -8px #4936c488;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.09);
+}
+
+.saas-home-hero {
+  isolation: isolate;
+  position: relative;
+  overflow: clip;
+  padding: clamp(36px, 5vw, 78px) 0;
+  background:
+    radial-gradient(ellipse at 85% 4%, #4a3c87 0, transparent 53%),
+    radial-gradient(ellipse at 3% 106%, #174957 0, transparent 42%),
+    var(--dark);
+  color: #fff;
+}
+
+.saas-home-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(#ffffff15 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff15 1px, transparent 1px);
+  background-size: 38px 38px;
+  mask-image: radial-gradient(ellipse at 89% 19%, #000 0, transparent 71%);
+}
+
+.saas-home-hero .hero-grid {
+  grid-template-columns: minmax(0, 1.5fr) minmax(310px, 1fr);
+  gap: clamp(26px, 4.5vw, 78px);
+}
+
+.saas-home-hero h1 {
+  max-width: 720px;
+  margin: 0 0 18px;
+  font-size: clamp(2.6rem, 4.3vw, 4.05rem);
+  font-weight: 800;
+  line-height: 1.07;
+  letter-spacing: -.065em;
+  text-wrap: balance;
+}
+
+.saas-home-hero h1 span {
+  color: var(--mint);
+}
+
+.saas-home-hero .home-intro > p {
+  max-width: 52ch;
+  color: #d7d9ed;
+}
+
+.saas-home-hero .home-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  max-width: 540px;
+  gap: 6px;
+  padding: 6px;
+  background: #fff;
+  border: 0;
+  border-radius: 15px;
+  box-shadow: 0 18px 34px -18px #131223;
+}
+
+.saas-home-hero .home-search input {
+  min-width: 0;
+  min-height: 45px;
+  padding-inline: 12px;
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.saas-home-hero .home-search .btn {
+  min-height: 45px;
+  padding: 8px 13px;
+}
+
+.saas-home-hero .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.saas-home-hero .hero-actions .btn {
+  min-height: 44px;
+  background: #ffffff10;
+  border: 1px solid #ffffff36;
+  color: #f7f8ff;
+}
+
+.saas-home-hero .hero-actions .btn:hover {
+  background: #ffffff22;
+}
+
+.saas-home-hero .home-quick-panel {
+  min-width: 0;
+  padding: clamp(18px, 2.25vw, 30px);
+  border: 1px solid #ffffff2c;
+  border-radius: 24px;
+  background: #282940d9;
+  box-shadow: 0 22px 56px -23px #0e1028;
+}
+
+.saas-home-hero .home-quick-panel > h2 {
+  display: block;
+  margin: 0 0 16px;
+  color: #fff;
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+}
+
+.saas-home-hero .quick-tool-list {
+  display: grid;
+  gap: 7px;
+  padding: 0;
+}
+
+.saas-home-hero .home-quick-panel .quick-tool-list a {
+  display: grid;
+  grid-template-columns: 67px minmax(0, 1fr) 26px;
+  grid-template-rows: auto;
+  gap: 9px;
+  align-items: center;
+  min-height: 47px;
+  padding: 8px 9px 8px 12px;
+  border: 1px solid #ffffff1a;
+  border-radius: 11px;
+  color: #fff;
+  background: #ffffff09;
+}
+
+.saas-home-hero .home-quick-panel .quick-tool-list a:hover {
+  background: #ffffff1b;
+  border-color: #ffffff40;
+}
+
+.saas-home-hero .quick-tool-list a span {
+  grid-area: 1 / 1;
+  color: #c3b9fa;
+  font-size: .72rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.saas-home-hero .quick-tool-list a strong {
+  grid-area: 1 / 2;
+  color: #f8f8ff;
+  font-size: .88rem;
+  line-height: 1.25;
+}
+
+.saas-home-hero .quick-tool-list a b {
+  display: grid;
+  grid-area: 1 / 3;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: #ffffff12;
+  color: var(--mint);
+}
+
+.saas-home-hero :is(a, button):focus-visible,
+.site-footer :is(a, button):focus-visible {
+  outline-color: var(--mint);
+}
+
+.catalog-first {
+  background: var(--bg);
+  scroll-margin-top: calc(var(--header-height) + 10px);
+}
+
+.catalog-first .tool-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.tool-card::before {
+  display: none;
+}
+
+.tool-card,
+.catalog-first .tool-card {
+  border-color: var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow-soft);
+}
+
+.catalog-first .tool-card {
+  min-height: 168px;
+  padding: 18px 20px;
+}
+
+.tool-card:hover,
+.catalog-first .tool-card:hover {
+  border-color: #bfb9ec;
+  box-shadow: var(--shadow-lift);
+}
+
+.tool-card .card-category {
+  color: #61667c;
+  font-size: .76rem;
+  font-weight: 750;
+}
+
+.tool-card .link {
+  color: var(--primary);
+}
+
+.catalog-first .filter.active {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.catalog-first .catalog-search-wrap {
+  border-color: #d9d4f3;
+  background: #fff;
+}
+
+.catalog-first .catalog-search-wrap:focus-within {
+  outline: 2px solid #6b59e8;
+}
+
+.catalog-first .catalog-search-wrap input:focus-visible {
+  outline: none;
+}
+
+.guide-card,
+.suite-card,
+.content-card,
+.case-study,
+.app-card {
+  border-color: var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow-soft);
+}
+
+.suite-home-section {
+  background: #eeedf8;
+}
+
+.tool-app .saas-hero {
+  padding: clamp(22px, 3.2vw, 43px) 0;
+  background: linear-gradient(115deg, #f8f7ff, #fff 60%);
+  border-bottom-color: var(--line);
+}
+
+.tool-app .saas-hero-copy h1 {
+  margin: 0 0 13px;
+  font-weight: 800;
+  font-size: clamp(2.1rem, 3.9vw, 3.65rem);
+  line-height: 1.1;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+
+.tool-app .hero-outcome-card {
+  padding: 22px;
+  border-radius: 19px;
+  border-color: #dfdcf0;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: var(--shadow-soft);
+}
+
+.tool-app .hero-outcome-card::after {
+  display: none;
+}
+
+.tool-app .hero-outcome-card h2 {
+  margin-top: 0;
+  font-size: 1.25rem;
+}
+
+.tool-app .hero-outcome-card p,
+.tool-app .hero-outcome-card li {
+  color: var(--muted);
+}
+
+.tool-app .hero-outcome-card li span {
+  color: #13765b;
+}
+
+.tool-app .app-workspace {
+  padding-top: 24px;
+}
+
+.tool-app .field :is(input, select, textarea) {
+  border-color: #d8dced;
+  background: #f9f9ff;
+}
+
+.tool-app .field :is(select, input:not([type="checkbox"], [type="range"], [type="file"])) {
+  min-height: 46px;
+}
+
+.tool-app .result-panel {
+  border-color: #3c3a62;
+  background: linear-gradient(143deg, #22243d 2%, #333051 85%);
+}
+
+.tool-app .result-panel .result-hero {
+  background: #ffffff13;
+}
+
+.tool-app .result-panel .result-hero strong {
+  color: var(--mint);
+  font-variant-numeric: tabular-nums;
+}
+
+.tool-app .result-item b,
+.tool-app .data-table {
+  font-variant-numeric: tabular-nums;
+}
+
+.operator-details {
+  display: grid;
+  grid-template-columns: minmax(95px, max-content) minmax(0, 1fr);
+  gap: 10px 24px;
+  padding: 19px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.operator-details dt {
+  font-weight: 800;
+}
+
+.operator-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.site-footer {
+  background: var(--dark);
+}
+
+@media (max-width: 960px) {
+  .saas-home-hero .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .saas-home-hero h1 {
+    font-size: clamp(2.1rem, 8.5vw, 3.5rem);
+    text-wrap: unset;
+  }
+
+  .saas-home-hero .home-quick-panel {
+    padding: 16px;
+  }
+
+  .saas-home-hero .quick-tool-list {
+    display: flex;
+    overflow-x: auto;
+    padding: 3px 4px 8px;
+    scrollbar-color: #757391 transparent;
+  }
+
+  .saas-home-hero .home-quick-panel .quick-tool-list a {
+    flex-basis: 183px;
+    grid-template-columns: minmax(0, 1fr) 26px;
+    grid-template-rows: auto auto;
+    gap: 3px 6px;
+    min-height: 65px;
+  }
+
+  .saas-home-hero .quick-tool-list a strong {
+    grid-area: 2 / 1;
+  }
+
+  .saas-home-hero .quick-tool-list a b {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+
+  .catalog-first .tool-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tool-app .saas-hero-copy h1 {
+    text-wrap: unset;
+  }
+}
+
+@media (max-width: 720px) {
+  .nav {
+    top: var(--header-height);
+  }
+}
+
+@media (max-width: 520px) {
+  .container,
+  .site-header .container {
+    width: calc(100% - 32px);
+  }
+
+  .saas-home-hero .hero-actions .btn {
+    flex: 1 1 max-content;
+    width: auto;
+  }
+
+  .catalog-first .tool-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .catalog-first .tool-card {
+    min-height: unset;
+    padding: 14px;
+  }
+
+  .catalog-first .tool-card .card-category {
+    display: none;
+  }
+
+  .operator-details {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .operator-details dd + dt {
+    margin-top: 8px;
+  }
+}
