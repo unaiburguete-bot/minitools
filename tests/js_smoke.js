@@ -18,7 +18,11 @@ const tiktokIncome = t.calculate('tiktok-income',{totalViews:650000,views:500000
 if (!tiktokIncome.includes('Ingresos del periodo') || !tiktokIncome.includes('Vistas cualificadas para la meta')) throw new Error('TikTok income smoke test failed.');
 
 const youtubeIncome = t.calculate('youtube-income',{views:250000,rpmLow:2,rpm:3.5,rpmHigh:5,months:1,targetIncome:1000});
-if (!youtubeIncome.includes('Ingresos del periodo') || !youtubeIncome.includes('Vistas para el objetivo')) throw new Error('YouTube income smoke test failed.');
+if (!youtubeIncome.includes('Ingresos del periodo') || !youtubeIncome.includes('285.715')) throw new Error('YouTube income target must round up to a whole view.');
+const youtubeHours = t.calculate('youtube-watch-hours',{views:10000,duration:8,retention:50,currentHours:1500,target:'4000'});
+if (!youtubeHours.includes('2166,67 h') || !youtubeHours.includes('27.500')) throw new Error('YouTube hours should combine accumulated hours and projected views.');
+const youtubeHoursNoRetention = t.calculate('youtube-watch-hours',{views:10000,duration:8,retention:0,currentHours:1500,target:'4000'});
+if (!youtubeHoursNoRetention.includes('<span>Vistas adicionales estimadas</span><b>—</b>')) throw new Error('YouTube hours should not estimate a views target when no time is watched.');
 const youtubeRpm = t.calculate('youtube-rpm-revenue',{revenue:425,views:100000,targetViews:250000,targetIncome:1000});
 if (!youtubeRpm.includes('RPM calculado') || !youtubeRpm.includes('RPM necesario')) throw new Error('YouTube RPM smoke test failed.');
 const severance = t.calculate('severance',{monthly:2200,salaryDays:15,vacationDays:8,extraPay:500,other:0,includeCompensation:true,compensation:3000,deductions:0});

@@ -11,6 +11,10 @@
     "example": "Si una cuenta pasa de 8.000 a 8.640 seguidores en 30 días, crece un 8 %, suma 21,3 seguidores diarios y proyecta 640 nuevos seguidores cada 30 días.",
     "faqs": [
       [
+        "¿Qué son los seguidores netos en Instagram?",
+        "Son las cuentas que empezaron a seguirte menos las que dejaron de hacerlo en el mismo periodo. Por ejemplo, 210 altas y 60 bajas dan 150 seguidores netos. Si tu cuenta tiene estadísticas de Instagram, consulta allí el intervalo que quieres comparar."
+      ],
+      [
         "¿Sirve para comparar periodos de distinta duración?",
         "Sí. El ritmo diario, semanal y mensual permite normalizar periodos diferentes, aunque conviene comparar campañas y temporadas equivalentes."
       ],
@@ -62,7 +66,7 @@
       "Proyección a 7, 30 y 90 días",
       "Ritmo necesario para llegar a la meta"
     ],
-    "reviewed": "2026-11-06",
+    "reviewed": "2026-12-05",
     "usage_steps": [
       {
         "title": "Define un periodo comparable",
@@ -170,7 +174,7 @@
       "Peso de guardados y compartidos",
       "Contexto del tamaño de muestra"
     ],
-    "reviewed": "2026-11-06",
+    "reviewed": "2026-12-05",
     "usage_steps": [
       {
         "title": "Selecciona una muestra coherente",
@@ -1020,29 +1024,25 @@
     "short_title": "Horas de visualización",
     "category": "Redes sociales",
     "cluster": "YouTube",
-    "description": "Calcula horas de visualización de YouTube y estima cuántas visitas necesitas para alcanzar un objetivo según duración y retención.",
-    "formula": "Horas = visualizaciones × duración en minutos × retención ÷ 100 ÷ 60.",
-    "example": "10.000 visualizaciones de un vídeo de 8 minutos al 50 % producen unas 666,67 horas.",
+    "description": "Calcula las horas de visualización de YouTube y las visitas que te faltan para llegar a 4.000 horas según la duración de tus vídeos y su retención.",
+    "formula": "Horas previstas = visualizaciones previstas × duración en minutos × porcentaje medio visto ÷ 100 ÷ 60. Horas totales = horas ya acumuladas + horas previstas.",
+    "example": "Si ya tienes 1.500 horas válidas, 10.000 vistas de un vídeo de 8 minutos con una retención media del 50 % añadirían unas 666,67 horas. Con el mismo tiempo medio visto, te harían falta 27.500 vistas adicionales para llegar a 4.000 horas.",
     "faqs": [
       [
+        "¿Qué horas cuentan para monetizar YouTube?",
+        "YouTube cuenta las horas públicas válidas de vídeos largos públicos. Para la vía de los anuncios por horas, el umbral es de 4.000 horas en 12 meses y 1.000 suscriptores, además de los requisitos del programa."
+      ],
+      [
         "¿Las horas de Shorts cuentan para las 4.000 horas?",
-        "Las horas del feed de Shorts no cuentan para ese requisito de horas públicas."
+        "Las horas procedentes del feed de Shorts quedan fuera de ese umbral. YouTube contempla una vía de acceso por visualizaciones válidas de Shorts."
       ],
       [
-        "¿La retención debe ser exacta?",
-        "Usa el porcentaje medio visto de YouTube Analytics para una estimación más útil."
+        "¿Dónde veo las horas válidas de mi canal?",
+        "Abre YouTube Studio → Ingresos. La cifra de ese apartado es la referencia para el programa y puede diferir del tiempo de visualización total de Analytics."
       ],
       [
-        "¿YouTube puede excluir horas?",
-        "Sí. Solo cuentan las horas públicas válidas según las reglas vigentes del programa."
-      ],
-      [
-        "¿Qué puedo hacer con el resultado de horas de visualización?",
-        "Puedes copiar un resumen preparado para compartir y descargar un informe PDF con los datos y el resultado. Úsalo para comparar escenarios o revisarlo con un cliente o profesional; no sustituye documentación oficial ni asesoramiento cuando corresponda."
-      ],
-      [
-        "¿Puedo guardar este escenario para compararlo después?",
-        "Sí. Clicivo permite guardar el escenario en este navegador, recuperarlo más tarde y exportar los datos en PDF o CSV sin crear una cuenta."
+        "¿Por qué puede cambiar el avance?",
+        "La ventana de 12 meses se va desplazando. Algunas horas pueden salir del periodo antes de que consigas las visitas previstas."
       ]
     ],
     "sources": [
@@ -1059,20 +1059,55 @@
     "new": false,
     "accent": "red",
     "notes": [],
-    "reviewed": "2026-08-02",
-    "features": [],
-    "hook": "La monetización no depende solo de sumar visitas, sino de cuánto tiempo se queda la audiencia.",
-    "benefit_heading": "Convierte retención y visitas en horas acumuladas",
-    "benefit_copy": "Prueba distintos escenarios y descubre qué combinación de volumen y tiempo medio te acerca más rápido al objetivo."
+    "reviewed": "2026-12-05",
+    "features": [
+      "Horas acumuladas y previstas",
+      "Avance hacia una meta de 3.000, 4.000 horas o personalizada",
+      "Visualizaciones adicionales necesarias"
+    ],
+    "hook": "Estima cuántas vistas necesitas para llegar a 4.000 horas públicas.",
+    "benefit_heading": "Suma la previsión a tus horas acumuladas",
+    "benefit_copy": "Introduce las horas de YouTube Studio y simula cuánto sumarían las próximas visualizaciones de tus vídeos largos.",
+    "seo_title": "Calculadora de horas de YouTube y meta de 4.000 horas",
+    "result_heading": "Horas totales y vistas que te faltan",
+    "view_presets": [
+      1000,
+      10000,
+      100000
+    ],
+    "usage_steps": [
+      {
+        "title": "Mira el contador oficial",
+        "text": "En YouTube Studio, abre Ingresos y anota tus horas públicas válidas. Deja el campo en cero para simular desde el inicio."
+      },
+      {
+        "title": "Simula tus próximas vistas",
+        "text": "Introduce cuántas visitas esperas, la duración media del vídeo y el porcentaje medio visto. Usa datos de vídeos largos comparables."
+      },
+      {
+        "title": "Calcula lo que te queda",
+        "text": "La herramienta indica qué parte del objetivo cubrirías y cuántas vistas más harían falta con la misma retención."
+      }
+    ],
+    "practical_cases": [
+      {
+        "title": "¿Cuántas vistas son 4.000 horas?",
+        "text": "Desde cero y con una media de 4 minutos por vista, hacen falta 60.000 visualizaciones. Con 2 minutos por vista, serían 120.000."
+      },
+      {
+        "title": "Si ya tienes parte del objetivo",
+        "text": "Con 2.500 horas válidas y 3 minutos por vista, necesitas alrededor de 30.000 vistas para añadir las 1.500 horas restantes."
+      }
+    ]
   },
   {
     "id": "youtube-shorts-income",
     "path": "/es/youtube/monetizacion/ingresos-youtube-shorts/",
-    "title": "Calculadora de ingresos de YouTube Shorts por visitas y RPM",
+    "title": "Calculadora de ingresos de YouTube Shorts por visitas",
     "short_title": "Ingresos de Shorts",
     "category": "Redes sociales",
     "cluster": "YouTube",
-    "description": "Calcula cuánto podrían generar tus YouTube Shorts con vistas y RPM. Compara tres escenarios y las vistas necesarias para tu meta, gratis y sin registro.",
+    "description": "Estima cuánto paga YouTube Shorts con 10.000, 100.000 o 1 millón de vistas. Compara tres escenarios de RPM y calcula las visitas que necesitas.",
     "formula": "Ingresos = visualizaciones interesadas ÷ 1.000 × RPM de Shorts. La herramienta compara un RPM bajo, central y alto y calcula las vistas necesarias para una meta.",
     "example": "Con 1.000.000 de visualizaciones interesadas y RPM de 0,04 €, 0,08 € y 0,12 €, los escenarios serían 40 €, 80 € y 120 €.",
     "faqs": [
@@ -1085,8 +1120,12 @@
         "Porque el RPM puede cambiar con la audiencia, el país, la temporada y el rendimiento. El rango permite medir sensibilidad sin presentar una cifra como garantía."
       ],
       [
-        "¿Qué visualizaciones debo usar?",
-        "Usa la métrica de visualizaciones interesadas que YouTube emplea para el RPM de Shorts y evita mezclarla con impresiones o vistas de vídeos largos."
+        "¿Qué visualizaciones debo usar para calcular ingresos de Shorts?",
+        "Usa las visualizaciones interesadas que YouTube tiene en cuenta para el RPM de Shorts. El contador público puede mostrar un total distinto."
+      ],
+      [
+        "¿Todos los Shorts generan ingresos por anuncios?",
+        "Para recibir el reparto de anuncios del feed debes pertenecer al Programa para Partners y aceptar el módulo de monetización de Shorts. YouTube aplica sus reglas de elegibilidad a las visualizaciones."
       ],
       [
         "¿La herramienta incluye patrocinios o afiliación?",
@@ -1111,7 +1150,7 @@
         "https://support.google.com/youtube/answer/12504220?hl=es"
       ],
       [
-        "YouTube Help: RPM",
+        "YouTube Studio: cómo se calcula el RPM",
         "https://support.google.com/youtube/answer/9314357?hl=es"
       ]
     ],
@@ -1122,8 +1161,10 @@
     ],
     "new": false,
     "accent": "red",
-    "notes": [],
-    "reviewed": "2026-11-06",
+    "notes": [
+      "Los RPM iniciales son ejemplos editables. Usa tu RPM y las visualizaciones interesadas del mismo periodo si ya monetizas en YouTube."
+    ],
+    "reviewed": "2026-12-05",
     "features": [
       "Tres escenarios de RPM",
       "Meta de ingresos y vistas necesarias",
@@ -1144,10 +1185,10 @@
         "text": "Cambia el RPM para medir la sensibilidad del resultado sin tratarlo como una promesa."
       }
     ],
-    "hook": "Un millón de vistas en Shorts no dice cuánto ganarás: el RPM cambia completamente el resultado.",
-    "benefit_heading": "Pon un rango realista alrededor de tus ingresos de Shorts",
-    "benefit_copy": "Introduce vistas interesadas y tres escenarios de RPM para obtener una horquilla, una media mensual y las vistas necesarias para alcanzar tu objetivo.",
-    "seo_title": "Calculadora de ingresos de YouTube Shorts | Estimación por visitas",
+    "hook": "Prueba cuánto darían 100.000 o 1 millón de vistas con distintos RPM.",
+    "benefit_heading": "Calcula ingresos con tu RPM de Shorts",
+    "benefit_copy": "Usa las visualizaciones interesadas del mismo periodo que tu RPM o compara tres valores de ejemplo.",
+    "seo_title": "YouTube Shorts: cuánto paga por visitas | Calculadora",
     "opportunity": true,
     "interpretation": [
       {
@@ -1166,26 +1207,35 @@
     "result_heading": "Ingresos de Shorts por escenario y objetivo",
     "practical_cases": [
       {
-        "title": "Compara dos escenarios sin prometer una tarifa",
-        "text": "Para 500.000 visualizaciones interesadas, un RPM hipotético de 0,05 € daría 25 € y uno de 0,10 € daría 50 €. Son ejemplos matemáticos, no tarifas garantizadas de YouTube."
+        "title": "100.000 vistas interesadas de Shorts",
+        "text": "Con un RPM hipotético de 0,08 €, 100.000 vistas darían 8 €. Si el RPM fuera de 0,04 € o 0,12 €, el resultado sería 4 € o 12 €, respectivamente."
       },
       {
-        "title": "Usa tu propio RPM siempre que sea posible",
-        "text": "El RPM puede variar según audiencia, elegibilidad, periodo y monetización. Cambia la cifra de referencia por el dato real de YouTube Analytics si está disponible."
+        "title": "1 millón de vistas interesadas de Shorts",
+        "text": "Con esos mismos RPM hipotéticos de 0,04 €, 0,08 € y 0,12 €, la estimación sería de 40 €, 80 € y 120 €. Sustituye los ejemplos por el dato de tu canal."
       }
+    ],
+    "view_presets": [
+      10000,
+      100000,
+      1000000
     ]
   },
   {
     "id": "youtube-income",
     "path": "/es/youtube/monetizacion/ingresos-youtube/",
-    "title": "Calculadora de ingresos de YouTube: cuánto puedes ganar por visitas",
+    "title": "Calculadora de ingresos de YouTube por visitas",
     "short_title": "Ingresos de YouTube",
     "category": "Redes sociales",
     "cluster": "YouTube",
-    "description": "Estima ingresos de YouTube con tus visualizaciones y un rango de RPM, compara escenarios y calcula cuántas vistas necesitarías para llegar a una meta.",
+    "description": "Calcula cuánto paga YouTube por 1.000, 100.000 o 1 millón de visitas en vídeos largos. Introduce el RPM de tu canal y compara tres escenarios.",
     "formula": "Ingresos = visualizaciones ÷ 1.000 × RPM. La herramienta compara un RPM bajo, central y alto y calcula las visualizaciones necesarias para un objetivo económico.",
     "example": "Con 250.000 visualizaciones y RPM de 2 €, 3,50 € y 5 €, los escenarios estiman 500 €, 875 € y 1.250 €.",
     "faqs": [
+      [
+        "¿Cuánto paga YouTube por 1.000 visitas?",
+        "Mil visitas equivalen al valor de tu RPM. Por ejemplo, con un RPM de 3,50 €, serían 3,50 €. El RPM real cambia según el canal, el público y el periodo."
+      ],
       [
         "¿Qué RPM debo introducir?",
         "Usa preferentemente el RPM real de YouTube Analytics del mismo tipo de contenido, audiencia y periodo. Si todavía no tienes histórico, trabaja con varios escenarios prudentes."
@@ -1217,7 +1267,7 @@
     ],
     "sources": [
       [
-        "YouTube Help: RPM",
+        "YouTube Studio: cómo se calcula el RPM",
         "https://support.google.com/youtube/answer/9314357?hl=es"
       ]
     ],
@@ -1231,16 +1281,16 @@
     "new": false,
     "accent": "red",
     "notes": [
-      "Estimación orientativa. Usa tu RPM real de YouTube Analytics siempre que sea posible y analiza Shorts y vídeos largos por separado."
+      "Los RPM iniciales son ejemplos editables. Esta calculadora está pensada para vídeos largos. Para el feed de Shorts, usa la calculadora específica enlazada en esta página."
     ],
-    "seo_title": "Calculadora ingresos YouTube | Ganancias por visitas y RPM",
+    "seo_title": "Cuánto paga YouTube por visitas | Calculadora de ingresos",
     "features": [
       "Tres escenarios de RPM",
       "Vistas necesarias para la meta",
       "RPM necesario con las vistas actuales",
       "Proyección mensual y anual"
     ],
-    "reviewed": "2026-11-06",
+    "reviewed": "2026-12-05",
     "usage_steps": [
       {
         "title": "Introduce un periodo real",
@@ -1255,9 +1305,9 @@
         "text": "Indica un objetivo de ingresos para conocer las visualizaciones aproximadas necesarias con el RPM central."
       }
     ],
-    "hook": "¿Cuántas visitas necesitas para que un objetivo de ingresos deje de ser una cifra abstracta?",
-    "benefit_heading": "Transforma visitas y RPM en tres escenarios de ingresos",
-    "benefit_copy": "Compara un escenario prudente, central y alto, normaliza el resultado por mes y calcula las visualizaciones necesarias para alcanzar un objetivo económico.",
+    "hook": "Simula los ingresos de tus vídeos largos con tres valores de RPM.",
+    "benefit_heading": "Estima cuánto pueden generar tus vídeos largos",
+    "benefit_copy": "Usa el RPM de YouTube Studio y las vistas del mismo periodo para simular ingresos y estimar cuántas visitas necesitas para tu objetivo.",
     "opportunity": true,
     "interpretation": [
       {
@@ -1276,13 +1326,19 @@
     "result_heading": "Ingresos estimados y visualizaciones necesarias",
     "practical_cases": [
       {
-        "title": "Haz una estimación con una horquilla",
-        "text": "Con 100.000 vistas y un RPM supuesto de 2–5 €, el cálculo arroja 200–500 €. La horquilla permite comparar supuestos, no predecir un pago exacto."
+        "title": "¿Cuánto paga YouTube por 100.000 visitas?",
+        "text": "Con RPM hipotéticos de 2 €, 3,50 € y 5 €, 100.000 visitas equivalen a 200 €, 350 € o 500 €. Son escenarios matemáticos para comparar."
       },
       {
-        "title": "Revisa el formato y los datos de origen",
-        "text": "No equipares automáticamente el RPM de vídeos largos al de Shorts. Usa métricas de periodos comparables y separa los formatos cuando el resultado vaya a utilizarse en una decisión."
+        "title": "¿Cuántas vistas hacen falta para ganar 1.000 €?",
+        "text": "Con un RPM de 3,50 € necesitarías al menos 285.715 vistas. Con un RPM de 5 €, el mismo objetivo exigiría 200.000 vistas."
       }
+    ],
+    "view_presets": [
+      1000,
+      10000,
+      100000,
+      1000000
     ]
   },
   {

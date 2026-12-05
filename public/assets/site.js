@@ -14,41 +14,95 @@
   const menuButton = document.querySelector('.menu-button');
   const nav = document.querySelector('.nav');
   if (menuButton && nav) {
+    const closeMenu = () => {
+      nav.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', 'Abrir el menú de navegación');
+    };
     menuButton.addEventListener('click', () => {
       const open = nav.classList.toggle('open');
       menuButton.setAttribute('aria-expanded', String(open));
+      menuButton.setAttribute('aria-label', open ? 'Cerrar el menú de navegación' : 'Abrir el menú de navegación');
+    });
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && nav.classList.contains('open')) { closeMenu(); menuButton.focus(); }
     });
   }
 
   function initCatalog() {
     const search = document.querySelector('.catalog-search');
+    const heroSearch = document.querySelector('[data-home-search]');
     const cards = [...document.querySelectorAll('.tool-card[data-search]')];
     const filters = [...document.querySelectorAll('.filter[data-filter]')];
     const empty = document.querySelector('.empty-state');
+    const count = document.querySelector('[data-catalog-count]');
+    const expand = document.querySelector('[data-expand-catalog]');
+    const clear = document.querySelector('[data-clear-search]');
+    const homeCatalog = Boolean(document.querySelector('.catalog-first'));
     if (!cards.length) return;
     let active = 'all';
+    let expanded = false;
+    const normalize = text => String(text || '').toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
     const apply = () => {
-      const q = (search?.value || '').trim().toLowerCase();
-      let shown = 0;
+      const query = normalize(search?.value || '');
+      const tokens = query.split(/\s+/).filter(Boolean);
+      const limited = homeCatalog && !expanded && !tokens.length && active === 'all';
+      let matches = 0;
+      let visible = 0;
       cards.forEach(card => {
-        const matchText = !q || card.dataset.search.includes(q);
-        const matchCat = active === 'all' || card.dataset.category === active;
-        const show = matchText && matchCat;
+        const searchable = normalize(card.dataset.search);
+        const category = active === 'all' || card.dataset.category === active;
+        const matchesQuery = tokens.every(token => searchable.includes(token));
+        const isMatch = category && matchesQuery;
+        if (isMatch) matches++;
+        const show = isMatch && (!limited || visible < 12);
+        if (show) visible++;
         card.classList.toggle('hidden', !show);
-        if (show) shown++;
+        card.hidden = !show;
       });
-      if (empty) empty.style.display = shown ? 'none' : 'block';
+      if (empty) empty.hidden = matches !== 0;
+      if (count) count.textContent = `${visible} de ${cards.length} herramientas visibles${tokens.length ? ' para «' + (search.value.trim().slice(0, 60)) + '»' : ''}`;
+      if (clear) clear.hidden = !query;
+      if (expand) {
+        expand.hidden = !homeCatalog || active !== 'all' || Boolean(tokens.length);
+        expand.setAttribute('aria-expanded', String(expanded));
+        expand.innerHTML = expanded ? 'Mostrar menos <span aria-hidden="true">↑</span>' : `Ver las ${cards.length} herramientas <span aria-hidden="true">↓</span>`;
+      }
     };
     search?.addEventListener('input', apply);
+    clear?.addEventListener('click', () => { search.value=''; apply(); search.focus(); });
     filters.forEach(btn => btn.addEventListener('click', () => {
-      filters.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active'); active = btn.dataset.filter; apply();
+      filters.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed','false'); });
+      btn.classList.add('active'); btn.setAttribute('aria-pressed','true'); active = btn.dataset.filter; apply();
     }));
+    expand?.addEventListener('click', () => {
+      expanded = !expanded;
+      apply();
+      if (!expanded) document.querySelector('#herramientas')?.scrollIntoView({block:'start',behavior:'smooth'});
+    });
+    heroSearch?.addEventListener('submit', event => {
+      event.preventDefault();
+      const text = heroSearch.querySelector('input[name="q"]')?.value || '';
+      if (search) search.value = text;
+      active = 'all';
+      filters.forEach(b => {const selected=b.dataset.filter === 'all';b.classList.toggle('active',selected);b.setAttribute('aria-pressed',String(selected));});
+      expanded = false;
+      apply();
+      document.querySelector('#herramientas')?.scrollIntoView({block:'start',behavior:'smooth'});
+      if (search && text.trim()) search.focus({preventScroll:true});
+    });
     const q = new URLSearchParams(location.search).get('q');
-    if (q && search) { search.value = q; apply(); }
+    if (q && search) {
+      search.value = q;
+      const top = heroSearch?.querySelector('input[name="q"]');
+      if (top) top.value = q;
+      apply();
+      window.requestAnimationFrame?.(() => document.querySelector('#herramientas')?.scrollIntoView({block:'start'}));
+    } else apply();
   }
 
-  const track = (event, details = {}) => {
+    const track = (event, details = {}) => {
     if (typeof window !== 'undefined' && window.gtag) {
       window.gtag('event', event, { page_path: location.pathname, ...details });
     }
@@ -314,20 +368,30 @@
         ], 'CPM es una métrica enfocada en anunciantes y no equivale al RPM ni al ingreso final del creador.');
       }
       case 'youtube-watch-hours': {
-        const hours = v.views * v.duration * v.retention / 100 / 60;
+        const averageMinutes = v.duration * v.retention / 100;
+        const projectedHours = v.views * averageMinutes / 60;
+        const currentHours = v.currentHours ?? 0;
+        const totalHours = currentHours + projectedHours;
         const target = v.target === 'custom' ? v.customTarget : Number(v.target);
-        const progress = target ? hours / target * 100 : 0;
-        const neededViews = v.duration * v.retention > 0 ? Math.max(0, (target - hours) * 60 / (v.duration * v.retention / 100)) : 0;
+        const progress = totalHours / target * 100;
+        const remainingHours = Math.max(0, target - currentHours);
+        const neededViews = averageMinutes > 0 ? Math.max(0, Math.ceil(remainingHours * 60 / averageMinutes) - v.views) : null;
         const extra = `<div class="progress"><span style="width:${clamp(progress,0,100)}%"></span></div>`;
-        return result('Horas estimadas', `${number(hours)} h`, [item('Avance sobre objetivo', pct(progress)), item('Objetivo', `${integer(target)} h`), item('Vistas adicionales estimadas', integer(neededViews)), item('Minutos vistos', integer(hours * 60))], 'Solo cuentan las horas públicas válidas conforme a las reglas de YouTube.', extra);
+        return result('Horas acumuladas y previstas', `${number(totalHours)} h`, [
+          item('Horas ya acumuladas', `${number(currentHours)} h`),
+          item('Horas previstas con esas vistas', `${number(projectedHours)} h`),
+          item('Avance sobre objetivo', pct(progress)),
+          item('Objetivo', `${integer(target)} h`),
+          item('Vistas adicionales estimadas', remainingHours === 0 ? '0' : neededViews === null ? '—' : integer(neededViews))
+        ], 'La estimación supone que las horas acumuladas siguen dentro del periodo válido. Confirma la cifra oficial en YouTube Studio → Ingresos.', extra);
       }
       case 'youtube-shorts-income': {
         if (!(v.rpmLow <= v.rpm && v.rpm <= v.rpmHigh)) throw new Error('Ordena los escenarios: RPM bajo ≤ central ≤ alto.');
         if (v.months <= 0) throw new Error('El periodo debe ser mayor que cero.');
         const low=v.views/1000*v.rpmLow, base=v.views/1000*v.rpm, high=v.views/1000*v.rpmHigh;
         const monthly=base/v.months;
-        const targetViews=v.rpm>0?v.targetIncome/v.rpm*1000:0;
-        const rows=[100000,500000,1000000,5000000,10000000].map(views=>[
+        const targetViews=v.rpm>0?Math.ceil(v.targetIncome*1000/v.rpm):0;
+        const rows=[10000,100000,500000,1000000,5000000,10000000].map(views=>[
           integer(views),money(views/1000*v.rpmLow),money(views/1000*v.rpm),money(views/1000*v.rpmHigh)
         ]);
         return result('Ingresos del periodo · escenario central',money(base),[
@@ -343,10 +407,10 @@
         if (!(v.rpmLow <= v.rpm && v.rpm <= v.rpmHigh)) throw new Error('Ordena los escenarios: RPM bajo ≤ central ≤ alto.');
         if (v.months <= 0) throw new Error('El periodo debe ser mayor que cero.');
         const low = v.views / 1000 * v.rpmLow, base = v.views / 1000 * v.rpm, high = v.views / 1000 * v.rpmHigh, monthly = base / v.months;
-        const targetViews = v.rpm > 0 ? v.targetIncome / v.rpm * 1000 : 0;
+        const targetViews = v.rpm > 0 ? Math.ceil(v.targetIncome * 1000 / v.rpm) : 0;
         const rpmNeeded = v.views > 0 ? v.targetIncome / v.views * 1000 : 0;
         const viewsGap = Math.max(0,targetViews-v.views);
-        const rows = [10000,100000,250000,500000,1000000].map(views => [
+        const rows = [1000,10000,100000,250000,500000,1000000].map(views => [
           integer(views), money(views/1000*v.rpmLow), money(views/1000*v.rpm), money(views/1000*v.rpmHigh)
         ]);
         return result('Ingresos del periodo · escenario central', money(base), [
@@ -358,7 +422,7 @@
           item('Vistas adicionales frente al volumen actual', targetViews ? integer(viewsGap) : '—'),
           item('RPM necesario con tus vistas actuales', rpmNeeded ? money(rpmNeeded) : '—'),
           item('Objetivo introducido', money(v.targetIncome))
-        ], 'La estimación se basa únicamente en las visualizaciones y los RPM introducidos; no incluye patrocinios, afiliación ni venta de productos.', table(['Visualizaciones','RPM bajo','RPM central','RPM alto'], rows));
+        ], 'La estimación aplica el RPM introducido. Calcula aparte los ingresos externos a YouTube, como los patrocinios y la afiliación.', table(['Visualizaciones','RPM bajo','RPM central','RPM alto'], rows));
       }
       case 'youtube-rpm-monthly': {
         const views = v.dailyViews * v.days, income = views / 1000 * v.rpm;
@@ -944,6 +1008,16 @@
     };
     form.addEventListener('submit', e => { e.preventDefault(); markStarted(); run(true); });
     form.addEventListener('reset', () => { track('tool_reset', { tool_id:id }); setTimeout(() => run(false), 0); });
+    const presets = form.querySelector('[data-view-presets]');
+    if (presets) {
+      presets.hidden = false;
+      presets.querySelectorAll('[data-view-preset]').forEach(button => {
+        button.addEventListener('click', () => {
+          form.elements.namedItem('views').value = button.dataset.viewPreset;
+          form.requestSubmit();
+        });
+      });
+    }
     if (live) form.addEventListener('input', () => run(started));
     run(false);
 
