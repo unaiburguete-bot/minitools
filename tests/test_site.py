@@ -486,7 +486,7 @@ def test_advertising_runtime_stays_off_during_site_review():
 def test_sitemap_uses_route_specific_lastmod():
     text=(PUBLIC/"sitemap.xml").read_text(encoding="utf-8")
     assert "<changefreq>" not in text and "<priority>" not in text
-    assert "<loc>https://clicivo.com/aviso-legal/</loc><lastmod>2026-09-13</lastmod>" in text
+    assert "<loc>https://clicivo.com/metodologia/</loc><lastmod>2026-09-13</lastmod>" in text
     assert "<loc>https://clicivo.com/cookies/</loc><lastmod>2026-12-05</lastmod>" in text
 
 
@@ -531,8 +531,18 @@ def test_november_catalog_search_and_cache_busting():
     assert 'input[name="q"]' in js
     assert "every(token => searchable.includes(token))" in js
     assert "card.hidden = !show" in js
-    assert 'href="/assets/styles.css?v=2026.12.05-revision"' in html
-    assert 'src="/assets/site.js?v=2026.12.05-revision"' in html
+    assert 'href="/assets/styles.css?v=2026.12.05-diseno"' in html
+    assert 'src="/assets/site.js?v=2026.12.05-diseno"' in html
+
+
+def test_legal_data_and_local_font_are_published():
+    settings = json.loads((ROOT / "config/site.json").read_text(encoding="utf-8"))
+    notice = BeautifulSoup((PUBLIC / "aviso-legal/index.html").read_text(encoding="utf-8"), "html.parser")
+    values = [field.get_text(strip=True) for field in notice.select(".operator-details dd")]
+    assert values == [settings[key] for key in ("operator_name", "operator_tax_id", "operator_address", "contact_email")]
+    assert settings["operator_tax_id"] not in (PUBLIC / "index.html").read_text(encoding="utf-8")
+    assert (PUBLIC / "assets/manrope-latin.woff2").read_bytes().startswith(b"wOF2")
+    assert (PUBLIC / "assets/manrope-OFL.txt").is_file()
 
 
 def test_every_tool_has_a_distinct_practical_check():

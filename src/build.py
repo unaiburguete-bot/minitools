@@ -428,7 +428,8 @@ def head(title: str, description: str, route: str, ld=None, image: str = "/asset
         f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(full_title)}"><meta name="twitter:description" content="{esc(description[:200])}"><meta name="twitter:image" content="{esc(canonical(image))}">',
         '<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/favicon-48.png" sizes="48x48"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">',
         f'<link rel="stylesheet" href="/assets/styles.css?v={esc(ASSET_VERSION)}">',
-        '<meta name="theme-color" content="#2657d8">',
+        '<link rel="preload" href="/assets/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>',
+        '<meta name="theme-color" content="#f6f7fb">',
     ]
     if ld:
         for block in (ld if isinstance(ld, list) else [ld]):
@@ -550,9 +551,8 @@ def tool_icon(tool):
 
 
 def tool_card(tool):
-    badge = '<span class="badge">Nueva</span>' if tool.get("new") else ('<span class="badge badge-priority">Destacada</span>' if tool.get("opportunity") else '<span class="badge badge-free">Gratis</span>')
     promise = tool.get('benefit_heading', tool['description'])
-    return f'''<a class="tool-card accent-{esc(tool.get('accent','blue'))}" href="{esc(tool['path'])}" data-tool-card="{esc(tool['id'])}" data-category="{esc(tool['category'])}" data-search="{esc((tool['title']+' '+tool['short_title']+' '+tool['cluster']+' '+tool['description']+' '+' '.join(tool['keywords'])).lower())}"><div class="top"><span class="tool-icon" aria-hidden="true">{esc(tool_icon(tool))}</span>{badge}</div><h3>{esc(tool['short_title'])}</h3><p>{esc(promise)}</p><span class="link">Abrir herramienta <span aria-hidden="true">→</span></span></a>'''
+    return f'''<a class="tool-card accent-{esc(tool.get('accent','blue'))}" href="{esc(tool['path'])}" data-tool-card="{esc(tool['id'])}" data-category="{esc(tool['category'])}" data-search="{esc((tool['title']+' '+tool['short_title']+' '+tool['cluster']+' '+tool['description']+' '+' '.join(tool['keywords'])).lower())}"><div class="top"><span class="tool-icon" aria-hidden="true">{esc(tool_icon(tool))}</span><span class="card-category">{esc(tool['cluster'])}</span></div><h3>{esc(tool['short_title'])}</h3><p>{esc(promise)}</p><span class="link">Abrir <span aria-hidden="true">→</span></span></a>'''
 
 def field_html(field):
     kind,name,label,value,minv,maxv,step,hint = field
@@ -919,13 +919,12 @@ def homepage():
     return head('Herramientas online para calcular, convertir y descargar | Clicivo',SITE['site_description'],'/',[website_ld,org_ld])+header()+f'''
 <main id="contenido">
 <section class="hero saas-home-hero"><div class="container hero-grid">
-<div class="home-intro"><span class="eyebrow">Gratis · Sin registro · Resultado inmediato</span>
-<h1>Herramientas online gratuitas para calcular, convertir y crear</h1>
-<p>Calcula métricas de Instagram y YouTube, resuelve gestiones de empleo o edita PDF e imágenes. <strong>Elige una herramienta y úsala directamente.</strong></p>
-<form class="home-search" action="/" method="get" data-home-search role="search"><label class="sr-only" for="home-q">Buscar herramienta</label><input id="home-q" name="q" type="search" autocomplete="off" placeholder="Prueba: engagement, RPM, finiquito o unir PDF…"><button class="btn btn-primary" type="submit">Buscar <span aria-hidden="true">→</span></button></form>
-<div class="hero-actions"><a class="btn btn-secondary" href="#herramientas">Ver las 50 herramientas</a><a class="btn btn-secondary" href="/es/guias/">Guías prácticas</a></div>
-<div class="hero-proof"><span>✓ Sin instalar nada</span><span>✓ Compatible con móvil</span><span>✓ Archivos procesados localmente cuando se indica</span></div></div>
-<aside class="home-quick-panel" aria-label="Herramientas populares"><span class="eyebrow">Accesos directos</span><h2>Resuelve algo ahora mismo</h2><p>Cinco tareas frecuentes, un clic para empezar.</p><nav class="quick-tool-list">
+<div class="home-intro">
+<h1>Herramientas online gratuitas para <span>calcular, convertir y crear</span></h1>
+<p>Calcula métricas de Instagram y YouTube, resuelve gestiones de empleo o edita PDF e imágenes. Todo desde tu navegador y sin registro.</p>
+<form class="home-search" action="/" method="get" data-home-search role="search"><label class="sr-only" for="home-q">Buscar herramienta</label><input id="home-q" name="q" type="search" autocomplete="off" placeholder="Busca una herramienta…"><button class="btn btn-primary" type="submit">Buscar <span aria-hidden="true">→</span></button></form>
+<div class="hero-actions"><a class="btn btn-secondary" href="#herramientas">Ver catálogo <span aria-hidden="true">↓</span></a><a class="btn btn-secondary" href="/es/guias/">Guías prácticas <span aria-hidden="true">→</span></a></div></div>
+<aside class="home-quick-panel" aria-labelledby="home-quick-title"><h2 id="home-quick-title">Herramientas populares</h2><nav class="quick-tool-list">
 <a data-home-quick="instagram-growth" href="/es/instagram/analitica/crecimiento-seguidores-instagram/"><span>Instagram</span><strong>Crecimiento de seguidores</strong><b aria-hidden="true">→</b></a>
 <a data-home-quick="youtube-income" href="/es/youtube/monetizacion/ingresos-youtube/"><span>YouTube</span><strong>Calcular ingresos</strong><b aria-hidden="true">→</b></a>
 <a data-home-quick="severance" href="/es/empleo/liquidacion-laboral/calculadora-finiquito/"><span>Empleo</span><strong>Calcular finiquito</strong><b aria-hidden="true">→</b></a>
@@ -933,16 +932,16 @@ def homepage():
 <a data-home-quick="pdf-organize" href="/es/pdf/organizar/organizar-paginas-pdf/"><span>PDF</span><strong>Organizar páginas</strong><b aria-hidden="true">→</b></a>
 </nav></aside></div></section>
 <section class="section catalog-first" id="herramientas"><div class="container">
-<div class="section-head"><div><span class="eyebrow">Catálogo completo</span><h2>Encuentra tu herramienta</h2></div><p>Las 50 herramientas siguen disponibles. Filtra por temática o busca por el nombre de la tarea.</p></div>
+<div class="section-head"><h2>Explora las herramientas</h2></div>
 <div class="search-wrap catalog-search-wrap"><span aria-hidden="true">⌕</span><input id="catalog-query" type="search" class="catalog-search" autocomplete="off" placeholder="Buscar entre las 50 herramientas…" aria-label="Buscar herramientas del catálogo"><button class="catalog-clear" type="button" data-clear-search hidden aria-label="Borrar búsqueda">Borrar</button></div>
 <div class="filters" role="group" aria-label="Filtrar por área"><button type="button" class="filter active" data-filter="all" aria-pressed="true">Todas</button>{''.join(f'<button type="button" class="filter" data-filter="{esc(k)}" aria-pressed="false">{esc(k)}</button>' for k in CATEGORY_META)}</div>
 <p class="catalog-summary" data-catalog-count role="status" aria-live="polite">Herramientas disponibles: {len(TOOLS)}</p>
 <div class="tool-grid" id="tool-grid">{allcards}</div><p class="empty-state" hidden>No hemos encontrado ninguna herramienta. Prueba con otra palabra o selecciona «Todas».</p>
 <div class="catalog-expand"><button type="button" class="btn btn-secondary" data-expand-catalog aria-expanded="false" aria-controls="tool-grid">Ver las 50 herramientas <span aria-hidden="true">↓</span></button></div>
 </div></section>
-<section class="section recent-section" data-recent-section hidden><div class="container"><div class="section-head"><div><span class="eyebrow">Tu espacio local</span><h2>Favoritas y usadas recientemente</h2></div><p>Se guarda únicamente en este navegador. No necesitas cuenta.</p></div><div class="recent-tools-grid" data-recent-tools></div></div></section>
-<section class="section suite-home-section"><div class="container"><div class="section-head"><div><span class="eyebrow">Trabaja de principio a fin</span><h2>Una tarea, varias herramientas conectadas</h2></div><p>Las suites permiten comparar resultados sin introducir los mismos datos en distintas calculadoras.</p></div><div class="suite-grid">{''.join(suite_card(k,v) for k,v in SUITES.items())}</div><div class="section-cta"><a class="btn btn-secondary" href="/es/suites/">Explorar suites →</a></div></div></section>
-<section class="section section-guides"><div class="container"><div class="section-head"><div><span class="eyebrow">Aprende a interpretar el resultado</span><h2>Guías claras para tomar mejores decisiones</h2></div><p>Explicaciones prácticas con ejemplos, supuestos y fuentes para utilizar las herramientas con criterio.</p></div><div class="guide-grid">{guidecards}</div><div class="section-cta"><a class="btn btn-secondary" href="/es/guias/">Ver las 12 guías →</a></div></div></section>
+<section class="section recent-section" data-recent-section hidden><div class="container"><div class="section-head"><h2>Favoritas y recientes</h2><p>Guardadas en este navegador.</p></div><div class="recent-tools-grid" data-recent-tools></div></div></section>
+<section class="section suite-home-section"><div class="container"><div class="section-head"><h2>Suites de herramientas</h2><p>Reutiliza tus datos en varias herramientas desde un solo panel.</p></div><div class="suite-grid">{''.join(suite_card(k,v) for k,v in SUITES.items())}</div><div class="section-cta"><a class="btn btn-secondary" href="/es/suites/">Explorar suites →</a></div></div></section>
+<section class="section section-guides"><div class="container"><div class="section-head"><h2>Guías prácticas</h2><p>Ejemplos y fuentes para interpretar los resultados.</p></div><div class="guide-grid">{guidecards}</div><div class="section-cta"><a class="btn btn-secondary" href="/es/guias/">Ver las 12 guías →</a></div></div></section>
 <section class="section section-trust"><div class="container"><div class="quality-card"><div><strong>Resultados que puedes reutilizar</strong><p>Copia el resultado o exporta informes PDF y CSV en las calculadoras compatibles.</p></div><div><strong>Privacidad y método visibles</strong><p>Los archivos se procesan en tu dispositivo cuando la herramienta lo indica; las estimaciones explican sus supuestos.</p><a href="/metodologia/">Cómo funciona Clicivo →</a></div></div></div></section>
 </main>'''+footer()
 
@@ -1037,6 +1036,8 @@ def main():
     shutil.copy2(ROOT/'src'/'assets'/'site.js', PUBLIC/'assets'/'site.js')
     shutil.copy2(ROOT/'src'/'assets'/'advanced-tools.js', PUBLIC/'assets'/'advanced-tools.js')
     shutil.copy2(ROOT/'src'/'assets'/'suites.js', PUBLIC/'assets'/'suites.js')
+    shutil.copy2(ROOT/'src'/'assets'/'manrope-latin.woff2', PUBLIC/'assets'/'manrope-latin.woff2')
+    shutil.copy2(ROOT/'src'/'assets'/'manrope-OFL.txt', PUBLIC/'assets'/'manrope-OFL.txt')
     create_logo_assets()
     write_route('/',homepage())
     for t in TOOLS:
@@ -1050,11 +1051,19 @@ def main():
     write_route(SUITES['documentos']['path'], suite_documents_page())
     build_collections()
 
-    legal_body=f'''<p><strong>Marca y sitio:</strong> Clicivo · clicivo.com</p><p><strong>Gestión editorial y operativa:</strong> {esc(SITE['operator_name'])}, proyecto profesional con base en {esc(SITE['operator_location'])}.</p><p><strong>Contacto:</strong> <a href="mailto:{esc(SITE['contact_email'])}">{esc(SITE['contact_email'])}</a></p><h2>Objeto del sitio</h2><p>Clicivo ofrece calculadoras, conversores y herramientas informativas para resolver tareas concretas. El acceso es gratuito y, salvo que se indique lo contrario, no exige registro.</p><h2>Uso responsable y limitación de responsabilidad</h2><p>Los resultados dependen de los datos introducidos y de los supuestos visibles en cada herramienta. Las transformaciones de archivos pueden variar según navegador, formato, memoria y recursos del dispositivo. Las calculadoras financieras, laborales, fiscales o empresariales son estimaciones y no constituyen asesoramiento profesional ni una resolución oficial.</p><h2>Propiedad intelectual</h2><p>El diseño, el código, la estructura y los textos propios de Clicivo están protegidos por la normativa aplicable. Las marcas, bibliotecas y fuentes externas pertenecen a sus respectivos titulares y se identifican cuando procede.</p><h2>Enlaces externos, publicidad y afiliación</h2><p>Clicivo puede financiarse mediante publicidad y enlaces de afiliación. Los enlaces patrocinados se identifican y utilizan atributos adecuados. La existencia de una relación comercial no modifica la metodología de las herramientas.</p><h2>Comunicación de errores</h2><p>Los errores funcionales o de cálculo verificables pueden comunicarse mediante el correo de contacto. Consulta también la <a href="/metodologia/">metodología y política de correcciones</a>.</p>'''
+    legal_body=f'''
+<h2>Datos del titular</h2>
+<dl class="operator-details">
+  <dt>Titular del sitio</dt><dd>{esc(SITE['operator_name'])}</dd>
+  <dt>NIF</dt><dd>{esc(SITE['operator_tax_id'])}</dd>
+  <dt>Domicilio</dt><dd>{esc(SITE['operator_address'])}</dd>
+  <dt>Contacto</dt><dd><a href="mailto:{esc(SITE['contact_email'])}">{esc(SITE['contact_email'])}</a></dd>
+</dl>
+<h2>Objeto del sitio</h2><p>Clicivo ofrece calculadoras, conversores y herramientas informativas para resolver tareas concretas. El acceso es gratuito y, salvo que se indique lo contrario, no exige registro.</p><h2>Uso responsable y limitación de responsabilidad</h2><p>Los resultados dependen de los datos introducidos y de los supuestos visibles en cada herramienta. Las transformaciones de archivos pueden variar según navegador, formato, memoria y recursos del dispositivo. Las calculadoras financieras, laborales, fiscales o empresariales son estimaciones y no constituyen asesoramiento profesional ni una resolución oficial.</p><h2>Propiedad intelectual</h2><p>El diseño, el código, la estructura y los textos propios de Clicivo están protegidos por la normativa aplicable. Las marcas, bibliotecas y fuentes externas pertenecen a sus respectivos titulares y se identifican cuando procede.</p><h2>Enlaces externos, publicidad y afiliación</h2><p>Clicivo puede financiarse mediante publicidad y enlaces de afiliación. Los enlaces patrocinados se identifican y utilizan atributos adecuados. La existencia de una relación comercial no modifica la metodología de las herramientas.</p><h2>Comunicación de errores</h2><p>Los errores funcionales o de cálculo verificables pueden comunicarse mediante el correo de contacto. Consulta también la <a href="/metodologia/">metodología y política de correcciones</a>.</p>'''
     privacy_body=f'''
 <p>Última revisión: {esc(SITE['site_review_date'])}.</p>
 <h2>Responsable y contacto</h2>
-<p>Clicivo está gestionado por {esc(SITE['operator_name'])}. Para consultas sobre privacidad y ejercicio de derechos, escribe a <a href="mailto:{esc(SITE['contact_email'])}">{esc(SITE['contact_email'])}</a>.</p>
+<p>Clicivo está gestionado por {esc(SITE['operator_name'])}. Para consultas sobre privacidad y ejercicio de derechos, escribe a <a href="mailto:{esc(SITE['contact_email'])}">{esc(SITE['contact_email'])}</a>. Los datos del titular están en el <a href="/aviso-legal/">aviso legal</a>.</p>
 <h2>Archivos y datos de las herramientas</h2>
 <p>Los cálculos y las transformaciones se realizan en tu navegador. Clicivo no recibe los archivos que seleccionas ni los valores que introduces. Los favoritos, el historial y los escenarios que guardas permanecen en el almacenamiento de ese navegador. Puedes borrarlos desde los ajustes del navegador.</p>
 <h2>Alojamiento y bibliotecas de las herramientas</h2>
@@ -1122,7 +1131,7 @@ def main():
     routes=sorted(set(routes))
     sitemap=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for route in routes:
-        lastmod=tool_dates.get(route,guide_dates.get(route,SITE['site_review_date'] if route in {'/', '/cookies/', '/privacidad/', '/publicidad-y-afiliacion/'} else UPDATED))
+        lastmod=tool_dates.get(route,guide_dates.get(route,SITE['site_review_date'] if route in {'/', '/aviso-legal/', '/cookies/', '/privacidad/', '/publicidad-y-afiliacion/'} else UPDATED))
         sitemap.append(f'<url><loc>{esc(canonical(route))}</loc><lastmod>{esc(lastmod)}</lastmod></url>')
     sitemap.append('</urlset>')
     (PUBLIC/'sitemap.xml').write_text('\n'.join(sitemap),encoding='utf-8')
