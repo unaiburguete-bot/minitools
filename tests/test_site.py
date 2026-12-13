@@ -390,7 +390,7 @@ def test_homepage_exact_five_priority_quick_links_and_no_fake_dashboard():
 def test_priority_titles_and_canonical_urls():
     expected={
         "instagram-growth":"Calculadora de crecimiento de seguidores de Instagram | Proyección gratis",
-        "youtube-rpm-revenue":"Calculadora RPM YouTube: calcula tu ingreso real por 1.000 visitas",
+        "youtube-rpm-revenue":"Calculadora RPM YouTube y comparador de ingresos",
         "youtube-shorts-income":"YouTube Shorts: cuánto paga por visitas | Calculadora",
         "youtube-income":"Cuánto paga YouTube por visitas | Calculadora de ingresos",
         "youtube-watch-hours":"Calculadora de horas de YouTube y meta de 4.000 horas",
@@ -589,6 +589,27 @@ def test_instagram_growth_keeps_the_calculator_and_adds_a_separate_history_form(
     assert page.select_one("#historial [data-growth-export]")
     assert page.select_one('a[href="#historial"]')
     assert page.select_one('link[rel="canonical"]')["href"] == "https://clicivo.com" + tool["path"]
+
+
+def test_youtube_rpm_keeps_the_calculator_and_adds_period_comparison():
+    path = PUBLIC / "es/youtube/monetizacion/calcular-rpm-youtube/index.html"
+    page = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
+    assert page.select_one('.tool-form[data-tool="youtube-rpm-revenue"]')
+    form = page.select_one("#comparar-periodos form[data-youtube-comparison]")
+    assert {control["name"] for control in form.select("input, select")} == {
+        "baseViews", "baseRevenue", "currentViews", "currentRevenue", "currency",
+    }
+    assert form.select_one("[data-comparison-export]")
+    assert page.select_one('a[href="#comparar-periodos"]')
+
+
+def test_pdf_split_does_not_preselect_invalid_pages_for_short_documents():
+    path = PUBLIC / "es/pdf/unir-dividir/dividir-pdf/index.html"
+    page = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
+    form = page.select_one('.tool-form[data-tool="pdf-split"]')
+    assert form.select_one('[name="ranges"]')["value"] == ""
+    assert form.select_one('[data-pdf-example][type="button"]')
+    assert form.select_one('[data-pdf-file-status][role="status"]')
 
 
 def test_every_tool_has_a_distinct_practical_check():

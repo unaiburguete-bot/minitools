@@ -744,15 +744,73 @@ main {
   min-width: 590px;
 }
 
-.growth-history-notes {
+.growth-history-notes, .comparison-notes {
   margin-top: 14px;
   padding-top: 14px;
   border-top: 1px solid var(--line);
 }
 
-.growth-history-notes summary {
+.growth-history-notes summary, .comparison-notes summary {
   cursor: pointer;
   font-weight: 800;
+}
+
+.period-comparison {
+  min-width: 0;
+  scroll-margin-top: calc(var(--header-height) + 12px);
+}
+
+.comparison-currency {
+  max-width: 320px;
+}
+
+.comparison-periods {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.comparison-periods fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #f7f9fd;
+}
+
+.comparison-periods legend {
+  padding: 0 6px;
+  font-weight: 800;
+}
+
+.comparison-periods input {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 380px) and (max-width: 760px) {
+  .comparison-periods .fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.period-comparison :is([data-comparison-status], [data-comparison-error]):empty {
+  margin: 0;
+}
+
+.period-comparison [data-comparison-result] {
+  margin-top: 16px;
+  overflow-wrap: anywhere;
+}
+
+.period-comparison .data-table {
+  min-width: 0;
+}
+
+@media (max-width: 760px) {
+  .comparison-periods {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 960px) {

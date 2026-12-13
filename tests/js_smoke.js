@@ -26,6 +26,17 @@ const youtubeHoursNoRetention = t.calculate('youtube-watch-hours',{views:10000,d
 if (!youtubeHoursNoRetention.includes('<span>Vistas adicionales estimadas</span><b>—</b>')) throw new Error('YouTube hours should not estimate a views target when no time is watched.');
 const youtubeRpm = t.calculate('youtube-rpm-revenue',{revenue:425,views:100000,targetViews:250000,targetIncome:1000});
 if (!youtubeRpm.includes('RPM calculado') || !youtubeRpm.includes('RPM necesario')) throw new Error('YouTube RPM smoke test failed.');
+const comparison = t.compareYoutubePeriods({baseViews:'20000',baseRevenue:'80,00',currentViews:'30000',currentRevenue:'90.00'});
+assert.deepEqual([comparison.base.rpm, comparison.current.rpm], [4, 3]);
+assert.deepEqual([comparison.changeCents, comparison.viewEffect, comparison.rpmEffect, comparison.percent], [1000n, 4000n, -3000n, 12.5]);
+const roundedComparison = t.compareYoutubePeriods({baseViews:'2',baseRevenue:'0,01',currentViews:'1',currentRevenue:'0'});
+assert.equal(roundedComparison.base.revenueCents + roundedComparison.viewEffect + roundedComparison.rpmEffect, 0n);
+assert.equal(roundedComparison.viewEffect, 0n);
+const noBaseIncome = t.compareYoutubePeriods({baseViews:'20',baseRevenue:'0',currentViews:'24',currentRevenue:'30'});
+assert.equal(noBaseIncome.percent, null);
+assert.equal(noBaseIncome.rpmEffect, 3000n);
+assert.throws(() => t.compareYoutubePeriods({baseViews:'0',baseRevenue:'1',currentViews:'30',currentRevenue:'2'}), /mayor que cero/);
+assert.throws(() => t.compareYoutubePeriods({baseViews:'20',baseRevenue:'1',currentViews:'30',currentRevenue:'2,123'}), /dos decimales/);
 const severance = t.calculate('severance',{monthly:2200,salaryDays:15,vacationDays:8,extraPay:500,other:0,includeCompensation:true,compensation:3000,deductions:0});
 if (!severance.includes('Total bruto orientativo') || !severance.includes('Indemnización añadida')) throw new Error('Finiquito smoke test failed.');
 

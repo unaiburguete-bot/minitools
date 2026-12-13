@@ -942,6 +942,111 @@
     const url = URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),500);
   }
 
+  function compareYoutubePeriods(values) {
+    const readPeriod = (viewsText, revenueText, label) => {
+      const views = viewsText.trim();
+      const revenue = revenueText.trim().match(/^(\d+)(?:[,.](\d{1,2}))?$/);
+      if (!/^\d+$/.test(views) || BigInt(views) === 0n) {
+        throw new Error(`Introduce un número entero de visualizaciones mayor que cero en el periodo ${label}.`);
+      }
+      if (!revenue) {
+        throw new Error(`Introduce ingresos de cero o más con hasta dos decimales en el periodo ${label}.`);
+      }
+      const viewCount = BigInt(views);
+      const revenueCents = BigInt(revenue[1] + (revenue[2] || '').padEnd(2, '0'));
+      const rpm = Number(revenueCents) / Number(viewCount) * 10;
+      return {views: viewCount, revenueCents, rpm};
+    };
+    const base = readPeriod(values.baseViews, values.baseRevenue, 'inicial');
+    const current = readPeriod(values.currentViews, values.currentRevenue, 'reciente');
+    // Round the counterfactual revenue to the nearest cent before assigning the remainder to RPM.
+    const atBaseRpm = (base.revenueCents * current.views + base.views / 2n) / base.views;
+    const changeCents = current.revenueCents - base.revenueCents;
+    return {
+      base, current, changeCents,
+      viewEffect: atBaseRpm - base.revenueCents,
+      rpmEffect: current.revenueCents - atBaseRpm,
+      percent: base.revenueCents ? Number(changeCents) / Number(base.revenueCents) * 100 : null,
+    };
+  }
+
+  function initYoutubeComparison() {
+    const form = document.querySelector('[data-youtube-comparison]');
+    if (!form) return;
+    const output = form.querySelector('[data-comparison-result]');
+    const summary = form.querySelector('[data-comparison-summary]');
+    const status = form.querySelector('[data-comparison-status]');
+    const error = form.querySelector('[data-comparison-error]');
+    let rows = [];
+
+    const clear = () => {
+      output.hidden = true;
+      rows = [];
+      error.textContent = '';
+      status.textContent = '';
+    };
+    const render = example => {
+      clear();
+      try {
+        const values = Object.fromEntries(new FormData(form));
+        const {base, current, changeCents, viewEffect, rpmEffect, percent} = compareYoutubePeriods(values);
+        const currency = values.currency;
+        const format = new Intl.NumberFormat('es-ES', {style: 'currency', currency, minimumFractionDigits: 2, maximumFractionDigits: 2});
+        const rpmFormat = new Intl.NumberFormat('es-ES', {maximumFractionDigits: 6});
+        const moneyFromCents = (cents, signed = false) => {
+          const whole = cents / 100n;
+          const fraction = ((cents < 0n ? -cents : cents) % 100n).toString().padStart(2, '0');
+          const parts = format.formatToParts(cents < 0n && whole === 0n ? -0 : whole);
+          const amount = parts.map(part => part.type === 'fraction' ? fraction : part.value).join('');
+          return signed && cents > 0n ? `+${amount}` : amount;
+        };
+        const decimalCents = cents => {
+          const digits = (cents < 0n ? -cents : cents).toString().padStart(3, '0');
+          return `${cents < 0n ? '-' : ''}${digits.slice(0, -2)}.${digits.slice(-2)}`;
+        };
+        const change = moneyFromCents(changeCents, true);
+        const percentMessage = percent === null
+          ? 'El periodo inicial tiene cero ingresos. El cambio se expresa en dinero.'
+          : `Variación porcentual de ingresos: ${percent > 0 ? '+' : ''}${pct(percent)}.`;
+        const metrics = table(['Métrica', 'Periodo inicial', 'Periodo reciente'], [
+          ['Vistas', n0.format(base.views), n0.format(current.views)],
+          ['Ingresos', moneyFromCents(base.revenueCents), moneyFromCents(current.revenueCents)],
+          [`RPM (${currency})`, rpmFormat.format(base.rpm), rpmFormat.format(current.rpm)],
+        ]);
+        summary.innerHTML = result('Cambio de ingresos', change, [
+          item('Por la variación de vistas', moneyFromCents(viewEffect, true)),
+          item('Por la variación del RPM', moneyFromCents(rpmEffect, true)),
+        ], percentMessage, metrics);
+        rows = [
+          ['Métrica', 'Periodo inicial', 'Periodo reciente', 'Cambio', 'Unidad'],
+          ['Visualizaciones', base.views, current.views, current.views - base.views, 'vistas'],
+          ['Ingresos', decimalCents(base.revenueCents), decimalCents(current.revenueCents), decimalCents(changeCents), currency],
+          ['RPM', base.rpm.toFixed(6), current.rpm.toFixed(6), (current.rpm - base.rpm).toFixed(6), currency],
+          ['Cambio por vistas', '', '', decimalCents(viewEffect), currency],
+          ['Cambio por RPM', '', '', decimalCents(rpmEffect), currency],
+          ['Cambio porcentual de ingresos', '', '', percent === null ? '' : percent.toFixed(2), '%'],
+        ];
+        output.hidden = false;
+        status.textContent = example ? 'Ejemplo ficticio cargado.' : `Cambio de ingresos: ${change}.`;
+        if (!example) track('tool_complete', {tool_id: 'youtube-rpm-revenue', result_type: 'period_comparison'});
+      } catch (problem) {
+        error.textContent = problem.message;
+      }
+    };
+
+    form.addEventListener('input', clear);
+    form.addEventListener('submit', event => { event.preventDefault(); render(false); });
+    form.querySelector('[data-comparison-example]').addEventListener('click', () => {
+      const example = {currency: 'EUR', baseViews: '20000', baseRevenue: '80', currentViews: '30000', currentRevenue: '90'};
+      Object.entries(example).forEach(([name, value]) => { form.elements.namedItem(name).value = value; });
+      render(true);
+    });
+    form.querySelector('[data-comparison-export]').addEventListener('click', () => {
+      if (rows.length) downloadCsv('comparacion-rpm-youtube.csv', rows);
+    });
+    form.hidden = false;
+  }
+
   function parseGrowthHistory(text) {
     const records = [];
     const seen = new Set();
@@ -1275,7 +1380,7 @@
   }
 
   if (typeof window !== 'undefined' && typeof location !== 'undefined' && ['localhost','127.0.0.1'].includes(location.hostname)) {
-    window.ClicivoDebug = { calculate, loanPayment, loanSchedule, simulateCompound, formatInstagramText, renderFonts, renderCounter, parseGrowthHistory, growthHistoryPeriods, UNIT_GROUPS };
+    window.ClicivoDebug = { calculate, loanPayment, loanSchedule, simulateCompound, formatInstagramText, renderFonts, renderCounter, parseGrowthHistory, growthHistoryPeriods, compareYoutubePeriods, UNIT_GROUPS };
   }
 
   initPrivacy();
@@ -1289,4 +1394,5 @@
   initResultActions();
   initTool();
   initGrowthHistory();
+  initYoutubeComparison();
 })();
