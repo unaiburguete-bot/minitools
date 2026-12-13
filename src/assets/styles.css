@@ -708,6 +708,53 @@ main {
   font-weight: 800;
 }
 
+.tool-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.tool-header-actions .tool-favorite {
+  width: auto;
+  margin-top: 0;
+}
+
+.growth-history {
+  min-width: 0;
+  border-color: #dfdcf0;
+  scroll-margin-top: calc(var(--header-height) + 12px);
+}
+
+.growth-history textarea {
+  max-width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+.growth-history :is([data-growth-status], [data-growth-error]):empty {
+  margin: 0;
+}
+
+.growth-history [data-growth-error] {
+  color: #b42318;
+}
+
+.growth-history [data-growth-result] .data-table {
+  min-width: 590px;
+}
+
+.growth-history-notes {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.growth-history-notes summary {
+  cursor: pointer;
+  font-weight: 800;
+}
+
 @media (max-width: 960px) {
   .saas-home-hero .hero-grid {
     grid-template-columns: minmax(0, 1fr);

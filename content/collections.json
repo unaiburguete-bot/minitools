@@ -96,8 +96,11 @@
     "guide": "metricas-tiktok"
   },
   "/es/youtube/": {
-    "title": "Herramientas para YouTube: horas, RPM e ingresos",
-    "description": "Calcula el tiempo de visualización, revisa el RPM real de tu canal y simula ingresos de vídeos largos o Shorts.",
+    "catalog": ["youtube-watch-hours", "youtube-views-goal", "youtube-rpm-revenue"],
+    "related_collection": "/es/youtube/monetizacion/",
+    "reviewed": "2026-12-13",
+    "title": "Planifica tu canal de YouTube: horas y objetivos",
+    "description": "Calcula cuántas horas de visualización puedes sumar y cuántas vistas necesitas para llegar a tu próximo objetivo en YouTube.",
     "heading": "Por dónde empezar según tu objetivo",
     "choices": [
       {"tool": "youtube-watch-hours", "goal": "Planificar horas de visualización", "detail": "Añade las horas que ya tienes y simula qué pasa si cambian las vistas, la duración de los vídeos o la retención."},
@@ -110,6 +113,9 @@
     "guide": "rpm-cpm-youtube"
   },
   "/es/youtube/monetizacion/": {
+    "catalog": ["youtube-income", "youtube-shorts-income", "youtube-rpm-revenue", "youtube-cpm"],
+    "related_collection": "/es/youtube/",
+    "reviewed": "2026-12-13",
     "title": "Calculadoras de monetización de YouTube y Shorts",
     "description": "Distingue el RPM que recibe el creador del CPM publicitario y calcula ingresos de YouTube con escenarios separados por formato.",
     "heading": "Elige el cálculo según los datos que tengas",

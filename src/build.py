@@ -19,6 +19,8 @@ SITE = json.loads((ROOT / "config" / "site.json").read_text(encoding="utf-8"))
 ORIGIN = SITE["site_origin"].rstrip("/")
 UPDATED = SITE["updated"]
 ASSET_VERSION = SITE["quality_version"]
+INSTAGRAM_GROWTH_PATH = "/es/instagram/analitica/crecimiento-seguidores-instagram/"
+GROWTH_HISTORY_VERSION = "2026.12.13-historial"
 
 CATEGORY_META = {
     "PDF y documentos": {"path": "/es/pdf/", "icon": "▤", "description": "Une, divide, organiza y convierte documentos PDF sin subirlos a Clicivo."},
@@ -417,6 +419,8 @@ def head(title: str, description: str, route: str, ld=None, image: str = "/asset
     url = canonical(route)
     robots_value = "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" if indexable else "noindex,follow"
     style_version = f"{ASSET_VERSION}-categorias" if route in COLLECTIONS else ASSET_VERSION
+    if route == INSTAGRAM_GROWTH_PATH:
+        style_version = GROWTH_HISTORY_VERSION
     blocks = [
         "<!doctype html><html lang=\"es\"><head>",
         '<meta charset="utf-8">',
@@ -451,7 +455,7 @@ def header() -> str:
 </nav></div></header>'''
 
 
-def footer(extra_scripts: str = "") -> str:
+def footer(extra_scripts: str = "", site_script_version: str = ASSET_VERSION) -> str:
     contact_link = '<a href="/contacto/">Contacto</a>' if SITE.get('contact_email') else ''
     return f'''\
 <footer class="site-footer"><div class="container">
@@ -470,7 +474,7 @@ def footer(extra_scripts: str = "") -> str:
     <button class="btn btn-secondary" type="button" data-analytics-choice="allow">Aceptar analítica</button>
   </div>
 </section>
-<script src="/assets/site.js?v={esc(ASSET_VERSION)}" defer></script>{extra_scripts}</body></html>'''
+<script src="/assets/site.js?v={esc(site_script_version)}" defer></script>{extra_scripts}</body></html>'''
 
 
 ADVANCED_TOOL_IDS = {
@@ -759,6 +763,40 @@ def usage_block(tool):
         return '''<section class="content-card"><h2>Cómo utilizar esta herramienta</h2><div class="steps"><div class="step"><strong>Introduce el contenido</strong><p>Escribe o pega el texto, la URL o los datos necesarios.</p></div><div class="step"><strong>Revisa el resultado</strong><p>La herramienta analiza o transforma el contenido directamente en el navegador.</p></div><div class="step"><strong>Copia o descarga</strong><p>Comprueba el resultado final antes de utilizarlo o compartirlo.</p></div></div></section>'''
     return '''<section class="content-card"><h2>Cómo utilizar esta herramienta</h2><div class="steps"><div class="step"><strong>Introduce datos comparables</strong><p>Completa los campos con cifras del mismo periodo y revisa unidades, porcentajes y fechas.</p></div><div class="step"><strong>Calcula y comprueba</strong><p>Obtén el resultado principal y revisa el desglose antes de tomar decisiones.</p></div><div class="step"><strong>Prueba escenarios</strong><p>Cambia una variable cada vez para entender qué factor produce cada diferencia.</p></div></div></section>'''
 
+def instagram_history_block():
+    return '''<section class="content-card growth-history" id="historial" aria-labelledby="growth-history-title">
+<h2 id="growth-history-title">Historial de seguidores por fechas</h2>
+<p>Compara varios periodos, aunque tengan distinta duración. El historial calcula la variación neta y el ritmo medio diario entre cada par de fechas.</p>
+<form class="growth-history-form" data-growth-history hidden>
+  <div class="field">
+    <label for="growth-history-data">Fechas y seguidores</label>
+    <textarea id="growth-history-data" name="history" rows="6" maxlength="16000" required
+      placeholder="01/12/2026;2840&#10;08/12/2026;2905&#10;13/12/2026;2885" aria-describedby="growth-history-format"></textarea>
+    <small id="growth-history-format">Pega dos columnas desde Excel o escribe una línea por fecha. Usa AAAA-MM-DD o DD/MM/AAAA. Puedes separar los datos con un tabulador, una coma o un punto y coma. Escribe los seguidores como un número entero.</small>
+  </div>
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">Analizar historial</button>
+    <button class="btn btn-secondary" type="button" data-growth-example>Cargar ejemplo</button>
+  </div>
+  <p data-growth-status role="status"></p>
+  <p class="growth-history-error" data-growth-error role="alert"></p>
+  <div data-growth-result hidden></div>
+  <div class="form-actions">
+    <button class="btn btn-secondary" type="button" data-growth-export disabled>Descargar historial CSV</button>
+    <button class="btn btn-secondary" type="button" data-growth-save disabled>Guardar en este navegador</button>
+    <button class="btn btn-ghost" type="button" data-growth-delete hidden>Borrar copia guardada</button>
+  </div>
+  <p class="privacy-line">Los datos se procesan en tu navegador. Solo se guardan si usas el botón de guardar.</p>
+</form>
+<noscript><p>Activa JavaScript para calcular y descargar el historial en tu navegador.</p></noscript>
+<details class="growth-history-notes">
+  <summary>Cómo comparar fechas que no están a la misma distancia</summary>
+  <p>Ejemplo ficticio. Una cuenta tiene 2.840 seguidores el 1 de diciembre, 2.905 el día 8 y 2.885 el día 13. Gana 65 en siete días y pierde 20 en los cinco siguientes. El ritmo pasa de +9,29 a −4 seguidores por día. El saldo del periodo completo sigue siendo de +45.</p>
+  <p>Registra cada dato a la misma hora y usa siempre el total de la misma cuenta. Las cifras muestran el cambio neto entre dos registros. Para conocer las altas y bajas por separado, consulta las estadísticas de Instagram.</p>
+</details>
+</section>'''
+
+
 def tool_page(tool):
     crumbs, crumb_ld=breadcrumb(path_breadcrumbs(tool))
     app_ld={
@@ -791,12 +829,16 @@ def tool_page(tool):
     method_heading = "Método y ejemplo" if tool['id'] in ADVANCED_TOOL_IDS else "Fórmula y ejemplo"
     feedback = '<p class="editorial-note">Si detectas un error reproducible, <a href="/contacto/">comunícalo aquí</a>.</p>' if SITE.get('contact_email') else ''
     favorite=f'<button class="tool-favorite js-favorite-tool" type="button" data-favorite-tool="{esc(tool["id"])}" data-favorite-title="{esc(tool["short_title"])}" data-favorite-path="{esc(tool["path"])}" aria-pressed="false">☆ Guardar</button>'
+    has_growth_history = tool["path"] == INSTAGRAM_GROWTH_PATH
+    if has_growth_history:
+        favorite = f'<div class="tool-header-actions">{favorite}<a class="btn btn-secondary" href="#historial">Ver historial por fechas</a></div>'
+    growth_history = instagram_history_block() if has_growth_history else ""
     return head(tool.get('seo_title',tool['title']),tool['description'],tool['path'],[app_ld,faq_ld,crumb_ld])+header()+f'''
 <main id="contenido" class="tool-app accent-{accent}" data-tool-page="{esc(tool['id'])}" data-tool-title="{esc(tool['short_title'])}" data-tool-path="{esc(tool['path'])}"><div class="container">{crumbs}</div>
 <section class="tool-hero saas-hero"><div class="container saas-hero-grid"><div class="saas-hero-copy"><h1>{esc(tool['title'])}</h1><p class="hero-benefit">{esc(tool['description'])}</p>{favorite}</div><aside class="hero-outcome-card"><h2>{benefit_heading}</h2><p>{benefit_copy}</p><ul>{feature_html}</ul></aside></div></section>
 <section class="container app-workspace"><div class="tool-layout">{form_html(tool)}<aside class="result-panel app-card" aria-live="polite" data-report-title="{esc(tool['title'])}" data-report-path="{esc(tool['path'])}"><div class="app-card-head result-head"><span class="app-step">02</span><div><p class="result-kicker">Tu resultado</p><h2>{result_heading}</h2></div></div>{export_badge}<div id="result-body" class="result-placeholder">Completa los campos y pulsa calcular. Aquí verás el resultado, el desglose y los escenarios.</div><div class="result-actions">{result_actions}</div></aside></div>{notes}
 <div class="content-stack">
-{usage_block(tool)}
+{growth_history}{usage_block(tool)}
 {interpretation_block(tool)}
 {practical_examples_block(tool)}
 {affiliate_block(tool)}
@@ -807,7 +849,7 @@ def tool_page(tool):
 <section class="content-card"><span class="section-badge">Confianza</span><h2>Fuentes, actualización y correcciones</h2><p>Última revisión: <strong>{esc(review_date)}</strong> · Referencias enlazadas: <strong>{len(tool['sources'])}</strong>. Las plataformas, normas y productos pueden cambiar, por eso mostramos las referencias y los límites de cada cálculo.</p><ul class="source-list">{sources}</ul><p><a href="/metodologia/">Consulta la metodología editorial y la política de correcciones de Clicivo.</a></p></section>
 <section class="content-card"><span class="section-badge">Siguiente paso</span><h2>Continúa con una herramienta relacionada</h2><div class="related-grid">{rel}</div></section>
 {feedback}
-</div></section></main>'''+footer(tool_scripts(tool))
+</div></section></main>'''+footer(tool_scripts(tool), GROWTH_HISTORY_VERSION if has_growth_history else ASSET_VERSION)
 
 def page_schema(title,desc,route):
     return {"@context":"https://schema.org","@type":"CollectionPage","name":title,"description":desc,"url":canonical(route),"inLanguage":"es","isPartOf":{"@type":"WebSite","name":"Clicivo","url":ORIGIN}}
@@ -827,6 +869,9 @@ def collection_guide(editorial, tools):
     if "guide" in editorial:
         guide = next(g for g in GUIDES if g["id"] == editorial["guide"])
         guide_link = f'<p class="collection-guide-link"><a href="{esc(guide["path"])}" data-guide-click="{esc(guide["id"])}">{esc(guide["title"])} <span aria-hidden="true">→</span></a></p>'
+    other_collection = editorial.get("related_collection")
+    if other_collection:
+        guide_link += f'<p class="collection-guide-link"><a href="{esc(other_collection)}">{esc(COLLECTIONS[other_collection]["title"])} <span aria-hidden="true">→</span></a></p>'
     return f'''<section class="section section-tight collection-guide" aria-labelledby="collection-guide-title">
 <div class="container">
   <h2 id="collection-guide-title">{esc(editorial["heading"])}</h2>
@@ -842,9 +887,13 @@ def collection_guide(editorial, tools):
 
 def collection_page(title,desc,route,tools,eyebrow="Colección de herramientas", indexable=True):
     crumbs,crumb_ld=breadcrumb([("Inicio","/"),(title,None)])
+    editorial = COLLECTIONS.get(route)
+    if editorial and "catalog" in editorial:
+        by_id = {tool["id"]: tool for tool in tools}
+        tools = [by_id[tool_id] for tool_id in editorial["catalog"]]
     cards=''.join(tool_card(t) for t in tools)
-    if route in COLLECTIONS:
-        intro = collection_guide(COLLECTIONS[route], tools)
+    if editorial:
+        intro = collection_guide(editorial, tools)
         intro_kicker = ""
         quality = ""
     else:
@@ -1171,7 +1220,8 @@ def main():
     sitemap=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for route in routes:
         revised = route in COLLECTIONS or route in {'/', '/aviso-legal/', '/cookies/', '/privacidad/', '/publicidad-y-afiliacion/'}
-        lastmod=tool_dates.get(route,guide_dates.get(route,SITE['site_review_date'] if revised else UPDATED))
+        default_lastmod = SITE['site_review_date'] if revised else UPDATED
+        lastmod = tool_dates.get(route, guide_dates.get(route, COLLECTIONS.get(route, {}).get("reviewed", default_lastmod)))
         sitemap.append(f'<url><loc>{esc(canonical(route))}</loc><lastmod>{esc(lastmod)}</lastmod></url>')
     sitemap.append('</urlset>')
     (PUBLIC/'sitemap.xml').write_text('\n'.join(sitemap),encoding='utf-8')

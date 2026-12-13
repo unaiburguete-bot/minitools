@@ -1,4 +1,5 @@
 'use strict';
+const assert = require('node:assert/strict');
 global.window = global;
 global.document = {querySelector:()=>null,querySelectorAll:()=>[],addEventListener:()=>{},head:{appendChild:()=>{}},body:{appendChild:()=>{}}};
 global.localStorage = {getItem:()=>null,setItem:()=>{},removeItem:()=>{}};
@@ -51,4 +52,16 @@ if (!dates.includes('Días entre fechas') || !dates.includes('29')) throw new Er
 
 const units = t.calculate('unit-converter',{dimension:'length',from:'km',to:'m',value:2.5});
 if (!units.includes('2,5') || !units.includes('2500')) throw new Error('Unit converter smoke test failed.');
+
+const history = t.parseGrowthHistory('Fecha;Seguidores\n13/12/2026;2885\n2026-12-01;2840\n8/12/2026;2905');
+assert.deepEqual(history.map(entry => entry.date), ['2026-12-01', '2026-12-08', '2026-12-13']);
+const stats = t.growthHistoryPeriods(history);
+assert.equal(stats.total.net, 45);
+assert.equal(stats.total.daily, 3.75);
+assert.equal(stats.intervals[1].daily, -4);
+const exported = t.parseGrowthHistory('\uFEFF"Fecha","Seguidores","Cambio neto"\r\n"2026-12-01","0",""\r\n"2026-12-02","10","10"');
+assert.equal(t.growthHistoryPeriods(exported).total.percent, null);
+assert.throws(() => t.parseGrowthHistory('2026-12-01\t200\n1/12/2026\t210'), /Ya hay un dato/);
+assert.throws(() => t.parseGrowthHistory('31/11/2026;200\n01/12/2026;220'), /fecha válida/);
+assert.throws(() => t.parseGrowthHistory('2026-12-01;200\n2026-12-02;-10'), /número entero/);
 console.log('JavaScript smoke tests passed.');
