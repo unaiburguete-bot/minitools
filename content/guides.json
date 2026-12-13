@@ -81,7 +81,7 @@
     "title": "Cómo medir el crecimiento de seguidores de Instagram sin engañarte con la cifra total",
     "description": "Aprende a medir crecimiento neto y porcentual, normalizar periodos, proyectar objetivos y combinar seguidores con engagement para evaluar una cuenta de Instagram.",
     "eyebrow": "Analítica de Instagram",
-    "reviewed": "2026-09-02",
+    "reviewed": "2026-12-13",
     "tool_ids": [
       "instagram-growth",
       "instagram-engagement-followers",
@@ -130,8 +130,8 @@
       {
         "heading": "Un cuadro de mando mínimo para revisar cada mes",
         "paragraphs": [
-          "Para un seguimiento sencillo guarda cuatro cifras: seguidores iniciales y finales, ritmo diario y engagement medio de una muestra comparable. Añade una nota con campañas o contenidos extraordinarios.",
-          "Con esos datos puedes utilizar Clicivo para crear un histórico local y exportar escenarios. La meta es detectar tendencias, no perseguir variaciones de un solo día."
+          "Anota el total de seguidores una vez por semana, el mismo día y a la misma hora. Si hay una promoción, un sorteo o un cambio en el calendario de publicaciones, apúntalo junto a la fecha para poder interpretar el resultado más adelante.",
+          "Pega las columnas de fecha y seguidores en el Historial de la calculadora. Clicivo ordena las fechas y compara la variación neta y el ritmo diario de cada intervalo. Guarda una copia en el navegador o descarga el CSV para recuperar los registros en otra sesión."
         ],
         "bullets": [
           "Seguidores netos ganados o perdidos.",

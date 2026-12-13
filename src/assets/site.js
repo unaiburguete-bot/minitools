@@ -942,6 +942,143 @@
     const url = URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),500);
   }
 
+  function parseGrowthHistory(text) {
+    const records = [];
+    const seen = new Set();
+    let hasHeader = false;
+    for (const [index, rawLine] of text.replace(/^\uFEFF/, '').split(/\r?\n/).entries()) {
+      const line = rawLine.trim();
+      if (!line) continue;
+      const separator = line.includes('\t') ? '\t' : line.includes(';') ? ';' : ',';
+      const cells = line.split(separator).map(value => value.trim().replace(/^"([^"]*)"$/, '$1'));
+      if (!records.length && !hasHeader && cells[0]?.toLowerCase() === 'fecha' && cells[1]?.toLowerCase() === 'seguidores') {
+        hasHeader = true;
+        continue;
+      }
+      const dayFirst = cells[0]?.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+      const date = dayFirst ? `${dayFirst[3]}-${dayFirst[2].padStart(2, '0')}-${dayFirst[1].padStart(2, '0')}` : cells[0];
+      const time = Date.parse(`${date}T00:00:00Z`);
+      const invalid = (message) => new Error(`Línea ${index + 1}. ${message}`);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(time) || new Date(time).toISOString().slice(0, 10) !== date) {
+        throw invalid('Introduce una fecha válida en formato DD/MM/AAAA o AAAA-MM-DD.');
+      }
+      const followersText = cells[1] || '';
+      const followers = Number(followersText);
+      if ((!hasHeader && cells.length !== 2) || !/^\d+$/.test(followersText) || !Number.isSafeInteger(followers)) {
+        throw invalid('Introduce la fecha y un número entero de seguidores sin separadores de miles.');
+      }
+      if (seen.has(date)) throw invalid('Ya hay un dato para esa fecha. Conserva un solo registro por día.');
+      seen.add(date);
+      records.push({date, time, followers});
+      if (records.length > 120) throw new Error('El historial admite hasta 120 fechas por análisis.');
+    }
+    if (records.length < 2) throw new Error('Introduce al menos dos fechas distintas para comparar el historial.');
+    return records.sort((a, b) => a.time - b.time);
+  }
+
+  function growthHistoryPeriods(records) {
+    const period = (start, end) => {
+      const days = (end.time - start.time) / 86400000;
+      const net = end.followers - start.followers;
+      return {days, net, daily: net / days, percent: start.followers ? net / start.followers * 100 : null};
+    };
+    return {
+      total: period(records[0], records.at(-1)),
+      intervals: records.slice(1).map((end, index) => period(records[index], end))
+    };
+  }
+
+  function initGrowthHistory() {
+    const form = document.querySelector('[data-growth-history]');
+    if (!form) return;
+    const key = 'clicivo:instagram-history:v1';
+    const input = form.elements.namedItem('history');
+    const status = form.querySelector('[data-growth-status]');
+    const error = form.querySelector('[data-growth-error]');
+    const output = form.querySelector('[data-growth-result]');
+    const saveButton = form.querySelector('[data-growth-save]');
+    const exportButton = form.querySelector('[data-growth-export]');
+    const deleteButton = form.querySelector('[data-growth-delete]');
+    const example = 'Fecha;Seguidores\n01/12/2026;2840\n08/12/2026;2905\n13/12/2026;2885';
+    let records = [];
+    const signed = value => `${value > 0 ? '+' : ''}${number(value)}`;
+    const displayedDate = value => value.split('-').reverse().join('/');
+    const hideResult = () => {
+      records = [];
+      output.hidden = true;
+      saveButton.disabled = true;
+      exportButton.disabled = true;
+    };
+    const render = exampleMode => {
+      hideResult();
+      error.textContent = '';
+      status.textContent = '';
+      try {
+        records = parseGrowthHistory(input.value);
+        const {total, intervals} = growthHistoryPeriods(records);
+        const rows = records.map((record, index) => {
+          const previous = intervals[index - 1];
+          return [displayedDate(record.date), integer(record.followers),
+            previous ? integer(previous.days) : '—',
+            previous ? signed(previous.net) : '—',
+            previous ? signed(previous.daily) : '—'];
+        });
+        output.innerHTML = `<h3>Resumen de ${integer(total.days)} días</h3><div class="result-grid">
+          ${item('Variación neta', `${signed(total.net)} seguidores`)}
+          ${item('Cambio porcentual', total.percent === null ? 'Sin base inicial' : `${signed(total.percent)} %`)}
+          ${item('Ritmo medio diario', `${signed(total.daily)} seguidores/día`)}
+          ${item('Seguidores en la última fecha', integer(records.at(-1).followers))}
+        </div>${table(['Fecha', 'Seguidores', 'Días desde el dato anterior', 'Cambio neto', 'Cambio diario'], rows)}`;
+        output.hidden = false;
+        saveButton.disabled = exampleMode;
+        exportButton.disabled = false;
+        status.textContent = exampleMode ? 'Ejemplo ficticio cargado.' : `Historial calculado con ${records.length} fechas.`;
+      } catch (problem) {
+        error.textContent = problem.message;
+      }
+    };
+    form.addEventListener('submit', event => { event.preventDefault(); render(false); });
+    input.addEventListener('input', () => { hideResult(); error.textContent = ''; status.textContent = ''; });
+    form.querySelector('[data-growth-example]').addEventListener('click', () => {
+      input.value = example;
+      render(true);
+    });
+    exportButton.addEventListener('click', () => {
+      const {intervals} = growthHistoryPeriods(records);
+      const rows = records.map((record, index) => {
+        const previous = intervals[index - 1];
+        return [record.date, record.followers, previous?.days, previous?.net, previous?.daily.toFixed(2)];
+      });
+      downloadCsv('historial-seguidores-instagram.csv', [['Fecha', 'Seguidores', 'Días desde el dato anterior', 'Cambio neto', 'Cambio diario'], ...rows]);
+    });
+    saveButton.addEventListener('click', () => {
+      try {
+        const rows = records.map(record => `${record.date};${record.followers}`);
+        localStorage.setItem(key, JSON.stringify(rows.join('\n')));
+        deleteButton.hidden = false;
+        status.textContent = 'Historial guardado en este navegador.';
+      } catch {
+        status.textContent = 'El navegador no permitió guardar el historial. Puedes descargar el CSV.';
+      }
+    });
+    deleteButton.addEventListener('click', () => {
+      try {
+        localStorage.removeItem(key);
+        deleteButton.hidden = true;
+        status.textContent = 'Copia guardada borrada. Puedes seguir utilizando los datos del formulario.';
+      } catch {
+        status.textContent = 'El navegador no permitió borrar el historial.';
+      }
+    });
+    const saved = safeJsonRead(key, '');
+    if (typeof saved === 'string' && saved) {
+      input.value = saved;
+      deleteButton.hidden = false;
+      render(false);
+    }
+    form.hidden = false;
+  }
+
   function scenarioData(form) {
     const values = {};
     Array.from(form?.elements || []).forEach(el => {
@@ -1138,7 +1275,7 @@
   }
 
   if (typeof window !== 'undefined' && typeof location !== 'undefined' && ['localhost','127.0.0.1'].includes(location.hostname)) {
-    window.ClicivoDebug = { calculate, loanPayment, loanSchedule, simulateCompound, formatInstagramText, renderFonts, renderCounter, UNIT_GROUPS };
+    window.ClicivoDebug = { calculate, loanPayment, loanSchedule, simulateCompound, formatInstagramText, renderFonts, renderCounter, parseGrowthHistory, growthHistoryPeriods, UNIT_GROUPS };
   }
 
   initPrivacy();
@@ -1151,4 +1288,5 @@
   initWebVitals();
   initResultActions();
   initTool();
+  initGrowthHistory();
 })();

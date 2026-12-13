@@ -6,7 +6,7 @@
     "short_title": "Crecimiento de seguidores",
     "category": "Redes sociales",
     "cluster": "Instagram",
-    "description": "Calcula el crecimiento de seguidores de Instagram, compara ritmos diarios y mensuales y proyecta cuándo podrías alcanzar tu próximo objetivo.",
+    "description": "Calcula el crecimiento de seguidores de Instagram, compara el ritmo entre fechas y descarga tu historial en CSV. Gratis y sin conectar tu cuenta.",
     "formula": "Crecimiento (%) = (seguidores finales − seguidores iniciales) ÷ seguidores iniciales × 100. Ritmo necesario = seguidores pendientes ÷ días objetivo.",
     "example": "Si una cuenta pasa de 8.000 a 8.640 seguidores en 30 días, crece un 8 %, suma 21,3 seguidores diarios y proyecta 640 nuevos seguidores cada 30 días.",
     "faqs": [
@@ -56,9 +56,10 @@
       "Crecimiento porcentual y neto",
       "Ritmo diario, semanal y mensual",
       "Proyección a 7, 30 y 90 días",
-      "Ritmo necesario para llegar a la meta"
+      "Ritmo necesario para llegar a la meta",
+      "Historial de seguidores por fechas y exportación CSV"
     ],
-    "reviewed": "2026-12-05",
+    "reviewed": "2026-12-13",
     "usage_steps": [
       {
         "title": "Define un periodo comparable",

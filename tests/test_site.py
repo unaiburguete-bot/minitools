@@ -553,6 +553,7 @@ def test_curated_collections_offer_distinct_examples_and_link_to_their_tools():
     tools_by_id = {tool["id"]: tool for tool in TOOLS}
     guides_by_id = {guide["id"]: guide for guide in GUIDES}
     sitemap = (PUBLIC / "sitemap.xml").read_text(encoding="utf-8")
+    site_date = json.loads((ROOT / "config/site.json").read_text(encoding="utf-8"))["site_review_date"]
     examples = set()
     assert len(collections) == 9
     for route, editorial in collections.items():
@@ -560,7 +561,8 @@ def test_curated_collections_offer_distinct_examples_and_link_to_their_tools():
         overview = page.select_one(".collection-guide")
         assert page.select_one('link[rel="canonical"]')["href"] == "https://clicivo.com" + route
         assert page.select_one('meta[name="robots"]')["content"].startswith("index,follow")
-        assert f"<loc>https://clicivo.com{route}</loc><lastmod>2026-12-05</lastmod>" in sitemap
+        reviewed = editorial.get("reviewed", site_date)
+        assert f"<loc>https://clicivo.com{route}</loc><lastmod>{reviewed}</lastmod>" in sitemap
         assert overview.select_one("h2").get_text(strip=True) == editorial["heading"]
         links = overview.select(".collection-choice a[data-related-tool]")
         assert len(links) == len(editorial["choices"])
@@ -570,10 +572,23 @@ def test_curated_collections_offer_distinct_examples_and_link_to_their_tools():
             assert tool["path"].startswith(route)
         if "guide" in editorial:
             assert overview.select_one("a[data-guide-click]")["href"] == guides_by_id[editorial["guide"]]["path"]
+        if "catalog" in editorial:
+            assert [card["data-tool-card"] for card in page.select('#tool-grid [data-tool-card]')] == editorial["catalog"]
+            assert overview.select_one(f'a[href="{editorial["related_collection"]}"]')
         example = overview.select_one(".collection-example p").get_text(strip=True)
         assert example == editorial["example"]
         assert example not in examples
         examples.add(example)
+
+
+def test_instagram_growth_keeps_the_calculator_and_adds_a_separate_history_form():
+    tool = next(item for item in TOOLS if item["id"] == "instagram-growth")
+    page = BeautifulSoup((PUBLIC / tool["path"].strip("/") / "index.html").read_text(encoding="utf-8"), "html.parser")
+    assert page.select_one('.tool-form[data-tool="instagram-growth"]')
+    assert page.select_one('#historial form[data-growth-history] textarea[aria-describedby="growth-history-format"]')
+    assert page.select_one("#historial [data-growth-export]")
+    assert page.select_one('a[href="#historial"]')
+    assert page.select_one('link[rel="canonical"]')["href"] == "https://clicivo.com" + tool["path"]
 
 
 def test_every_tool_has_a_distinct_practical_check():
