@@ -21,6 +21,9 @@ UPDATED = SITE["updated"]
 ASSET_VERSION = SITE["quality_version"]
 INSTAGRAM_GROWTH_PATH = "/es/instagram/analitica/crecimiento-seguidores-instagram/"
 GROWTH_HISTORY_VERSION = "2026.12.13-historial"
+YOUTUBE_RPM_PATH = "/es/youtube/monetizacion/calcular-rpm-youtube/"
+YOUTUBE_COMPARISON_VERSION = "2026.12.13-comparar-rpm"
+PDF_SPLIT_VERSION = "2026.12.13-dividir-pdf"
 
 CATEGORY_META = {
     "PDF y documentos": {"path": "/es/pdf/", "icon": "▤", "description": "Une, divide, organiza y convierte documentos PDF sin subirlos a Clicivo."},
@@ -254,7 +257,7 @@ FORM_SCHEMAS = {
 "pdf-split": [
     ("file", "file", "Selecciona un PDF", ".pdf,application/pdf", False, None, None, "El archivo se procesa en tu navegador."),
     ("select", "mode", "Modo de división", "ranges", None, None, None, [("ranges", "Un archivo por rango (ZIP)"), ("single", "Todas las páginas elegidas en un PDF"), ("each", "Una página por archivo (ZIP)")]),
-    ("text", "ranges", "Rangos", "1-3, 4-6, 9", None, None, None, "Usa comas entre páginas o rangos. En modo de una página por archivo se separa todo el PDF."),
+    ("text", "ranges", "Páginas o rangos", "", None, None, None, "Por ejemplo, 1-3, 5, 8-10. Escribe «todas» para seleccionar el PDF entero. Si eliges una página por archivo, puedes dejar este campo vacío."),
 ],
 "pdf-organize": [
     ("file", "file", "Selecciona un PDF", ".pdf,application/pdf", False, None, None, "Después podrás arrastrar, girar y eliminar páginas."),
@@ -421,6 +424,8 @@ def head(title: str, description: str, route: str, ld=None, image: str = "/asset
     style_version = f"{ASSET_VERSION}-categorias" if route in COLLECTIONS else ASSET_VERSION
     if route == INSTAGRAM_GROWTH_PATH:
         style_version = GROWTH_HISTORY_VERSION
+    elif route == YOUTUBE_RPM_PATH:
+        style_version = YOUTUBE_COMPARISON_VERSION
     blocks = [
         "<!doctype html><html lang=\"es\"><head>",
         '<meta charset="utf-8">',
@@ -533,7 +538,8 @@ def tool_scripts(tool) -> str:
             tags.append('<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer crossorigin="anonymous" referrerpolicy="no-referrer"></script>')
         if tool_id in QR_TOOLS:
             tags.append('<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer crossorigin="anonymous" referrerpolicy="no-referrer"></script>')
-        tags.append(f'<script src="/assets/advanced-tools.js?v={esc(ASSET_VERSION)}" defer></script>')
+        version = PDF_SPLIT_VERSION if tool_id == "pdf-split" else ASSET_VERSION
+        tags.append(f'<script src="/assets/advanced-tools.js?v={esc(version)}" defer></script>')
     return "".join(tags)
 
 def breadcrumb(items):
@@ -560,7 +566,7 @@ def tool_card(tool):
     promise = tool.get('benefit_heading', tool['description'])
     return f'''<a class="tool-card accent-{esc(tool.get('accent','blue'))}" href="{esc(tool['path'])}" data-tool-card="{esc(tool['id'])}" data-category="{esc(tool['category'])}" data-search="{esc((tool['title']+' '+tool['short_title']+' '+tool['cluster']+' '+tool['description']+' '+' '.join(tool['keywords'])).lower())}"><div class="top"><span class="tool-icon" aria-hidden="true">{esc(tool_icon(tool))}</span><span class="card-category">{esc(tool['cluster'])}</span></div><h3>{esc(tool['short_title'])}</h3><p>{esc(promise)}</p><span class="link">Abrir <span aria-hidden="true">→</span></span></a>'''
 
-def field_html(field):
+def field_html(field, file_extra=""):
     kind,name,label,value,minv,maxv,step,hint = field
     full = kind in {"textarea", "file"} or name in {"text", "original", "revised", "content"}
     cls = "field full" if full else "field"
@@ -576,7 +582,7 @@ def field_html(field):
         control=f'<textarea id="{esc(name)}" name="{esc(name)}" spellcheck="true">{esc(value)}</textarea>'
     elif kind == "file":
         multiple=' multiple' if minv else ''
-        control=f'<label class="file-drop" for="{esc(name)}"><input type="file" id="{esc(name)}" name="{esc(name)}" accept="{esc(value)}"{multiple}><span><b>Seleccionar archivos</b><small>También puedes arrastrarlos aquí</small></span></label><div class="file-selection" data-file-selection="{esc(name)}">Ningún archivo seleccionado.</div>'
+        control=f'<label class="file-drop" for="{esc(name)}"><input type="file" id="{esc(name)}" name="{esc(name)}" accept="{esc(value)}"{multiple}><span><b>Seleccionar archivo{"s" if multiple else ""}</b><small>También puedes arrastrar {"los archivos" if multiple else "el archivo"} aquí</small></span></label><div class="file-selection" data-file-selection="{esc(name)}">Ningún archivo seleccionado.</div>{file_extra}'
     elif kind == "checkbox":
         checked=' checked' if value else ''
         control=f'<label class="checkbox-row" for="{esc(name)}"><input type="checkbox" id="{esc(name)}" name="{esc(name)}"{checked}><span>{esc(label)}</span></label>'
@@ -621,6 +627,13 @@ def form_html(tool):
         title='Configura tu escenario'
         subtitle='Usa datos del mismo periodo. Puedes cambiar cualquier variable para comparar alternativas.'
         privacy='🔒 El cálculo se realiza localmente. Clicivo no recibe los datos introducidos.'
+    file_extra = ""
+    if tool['id'] == 'pdf-split':
+        title = 'Selecciona y divide tu PDF'
+        subtitle = 'Elige qué páginas conservar y si quieres descargarlas juntas o en varios archivos.'
+        file_extra = '''<button class="btn btn-secondary" type="button" data-pdf-example hidden>Usar PDF de ejemplo</button>
+<small data-pdf-file-status role="status" hidden></small>'''
+    rendered_fields = "".join(field_html(field, file_extra) for field in fields)
     presets = ''
     if tool.get('view_presets'):
         options = ''.join(
@@ -628,7 +641,7 @@ def form_html(tool):
             for views in tool['view_presets']
         )
         presets = f'<div class="view-presets" data-view-presets role="group" aria-label="Ejemplos de visualizaciones" hidden>{options}</div>'
-    return f'''<section class="calculator app-card" aria-labelledby="calc-title"><div class="app-card-head"><span class="app-step">01</span><div><h2 id="calc-title">{esc(title)}</h2><p>{esc(subtitle)}</p></div></div><form class="tool-form" data-tool="{esc(tool['id'])}" data-tool-title="{esc(tool['title'])}" data-category="{esc(tool['category'])}" novalidate>{presets}<div class="fields">{"".join(field_html(f) for f in fields)}</div><div class="form-actions">{button}</div><div class="error-message" role="alert" aria-live="polite"></div></form><p class="privacy-line">{privacy}</p></section>'''
+    return f'''<section class="calculator app-card" aria-labelledby="calc-title"><div class="app-card-head"><span class="app-step">01</span><div><h2 id="calc-title">{esc(title)}</h2><p>{esc(subtitle)}</p></div></div><form class="tool-form" data-tool="{esc(tool['id'])}" data-tool-title="{esc(tool['title'])}" data-category="{esc(tool['category'])}" novalidate>{presets}<div class="fields">{rendered_fields}</div><div class="form-actions">{button}</div><div class="error-message" role="alert" aria-live="polite"></div></form><p class="privacy-line">{privacy}</p></section>'''
 
 def path_breadcrumbs(tool):
     items=[("Inicio","/")]
@@ -732,7 +745,13 @@ def practical_examples_block(tool):
 def affiliate_block(tool):
     if not SITE.get('affiliate_enabled') or tool['id'] not in AFFILIATE_TOOL_IDS:
         return ''
-    return f'''<aside class="affiliate-card"><span class="sponsor-badge">Enlace de afiliación</span><h2>Consulta tus métricas de Instagram en Metricool</h2><p>Metricool permite seguir el rendimiento de tu perfil y planificar publicaciones. Si contratas un plan de pago desde este enlace, Clicivo puede recibir una comisión.</p><a class="btn" href="{esc(SITE['affiliate_url'])}" target="_blank" rel="sponsored nofollow noopener" data-affiliate="metricool">Ver Metricool <span aria-hidden="true">→</span></a></aside>'''
+    if tool['id'] == 'instagram-growth':
+        title = 'Prepara informes periódicos de Instagram'
+        use_case = 'Si recopilas las cifras de tu perfil cada mes, Metricool puede reunirlas en un informe exportable en PDF o PPT después de conectar la cuenta.'
+    else:
+        title = 'Prepara un informe del rendimiento de tus publicaciones'
+        use_case = 'Si preparas informes para un cliente, Metricool puede agrupar las estadísticas de las publicaciones de la cuenta que conectes y exportarlas en PDF o PPT.'
+    return f'''<aside class="affiliate-card"><span class="sponsor-badge">Enlace de afiliación</span><h2>{esc(title)}</h2><p>{esc(use_case)} Los informes requieren un plan de pago. Si contratas desde este enlace, Clicivo puede recibir una comisión.</p><a class="btn" href="{esc(SITE['affiliate_url'])}" target="_blank" rel="sponsored nofollow noopener" data-affiliate="metricool">Conocer Metricool para Instagram <span aria-hidden="true">→</span></a></aside>'''
 
 def guide_block(tool):
     guide = GUIDE_BY_TOOL.get(tool['id'])
@@ -797,6 +816,53 @@ def instagram_history_block():
 </section>'''
 
 
+def youtube_comparison_block():
+    fields = []
+    for period, label in (("base", "Periodo inicial"), ("current", "Periodo reciente")):
+        fields.append(f'''<fieldset>
+  <legend>{label}</legend>
+  <div class="fields">
+    <div class="field"><label for="comparison-{period}-views">Visualizaciones</label>
+      <input id="comparison-{period}-views" name="{period}Views" inputmode="numeric" maxlength="17" required aria-describedby="comparison-input-help"></div>
+    <div class="field"><label for="comparison-{period}-revenue">Ingresos</label>
+      <input id="comparison-{period}-revenue" name="{period}Revenue" inputmode="decimal" maxlength="17" required aria-describedby="comparison-input-help"></div>
+  </div>
+</fieldset>''')
+    return f'''<section class="content-card period-comparison" id="comparar-periodos" aria-labelledby="comparison-title">
+<h2 id="comparison-title">Compara los ingresos y el RPM de dos periodos</h2>
+<p>Usa dos rangos de la misma duración en YouTube Studio. El comparador calcula cuánto del cambio en ingresos corresponde a la diferencia de vistas y cuánto al RPM.</p>
+<form data-youtube-comparison hidden>
+  <div class="field comparison-currency"><label for="comparison-currency">Moneda de ambos periodos</label>
+    <select id="comparison-currency" name="currency">
+      <option value="EUR">EUR · euro</option><option value="USD">USD · dólar estadounidense</option>
+      <option value="MXN">MXN · peso mexicano</option><option value="COP">COP · peso colombiano</option>
+      <option value="ARS">ARS · peso argentino</option><option value="CLP">CLP · peso chileno</option>
+      <option value="PEN">PEN · sol peruano</option><option value="GBP">GBP · libra esterlina</option>
+    </select>
+  </div>
+  <p id="comparison-input-help">Introduce las vistas sin separadores de miles. Para los ingresos puedes usar una coma o un punto y hasta dos decimales.</p>
+  <div class="comparison-periods">{"".join(fields)}</div>
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">Comparar periodos</button>
+    <button class="btn btn-secondary" type="button" data-comparison-example>Cargar ejemplo</button>
+  </div>
+  <p class="sr-only" data-comparison-status role="status"></p>
+  <p class="error-message" data-comparison-error role="alert"></p>
+  <div data-comparison-result hidden>
+    <div data-comparison-summary></div>
+    <div class="form-actions"><button class="btn btn-secondary" type="button" data-comparison-export>Descargar comparación CSV</button></div>
+  </div>
+  <p class="privacy-line">El cálculo se realiza en tu navegador. No necesitas conectar tu cuenta de YouTube.</p>
+</form>
+<noscript><p>Activa JavaScript para calcular y descargar la comparación en tu navegador.</p></noscript>
+<details class="comparison-notes">
+  <summary>Cómo se calcula el cambio de ingresos</summary>
+  <p>Ejemplo ficticio. En el periodo inicial, 20.000 vistas generaron 80 € (4 € de RPM). En el reciente, 30.000 vistas generaron 90 € (3 € de RPM). Las 10.000 vistas adicionales habrían aportado 40 € al RPM inicial. Al aplicar el RPM reciente, se restan 30 €. El cambio total es de +10 €.</p>
+  <p>Primero se ajustan las vistas manteniendo el RPM inicial. Después se aplica el RPM reciente al nuevo volumen. El desglose explica cómo cuadran las cifras y te ayuda a decidir qué investigar. Compara el mismo tipo de contenido. En Shorts, usa las visualizaciones interesadas que YouTube utiliza para el RPM.</p>
+</details>
+</section>'''
+
+
 def tool_page(tool):
     crumbs, crumb_ld=breadcrumb(path_breadcrumbs(tool))
     app_ld={
@@ -830,15 +896,23 @@ def tool_page(tool):
     feedback = '<p class="editorial-note">Si detectas un error reproducible, <a href="/contacto/">comunícalo aquí</a>.</p>' if SITE.get('contact_email') else ''
     favorite=f'<button class="tool-favorite js-favorite-tool" type="button" data-favorite-tool="{esc(tool["id"])}" data-favorite-title="{esc(tool["short_title"])}" data-favorite-path="{esc(tool["path"])}" aria-pressed="false">☆ Guardar</button>'
     has_growth_history = tool["path"] == INSTAGRAM_GROWTH_PATH
+    has_youtube_comparison = tool["path"] == YOUTUBE_RPM_PATH
+    extra_tool = ""
+    script_version = ASSET_VERSION
     if has_growth_history:
         favorite = f'<div class="tool-header-actions">{favorite}<a class="btn btn-secondary" href="#historial">Ver historial por fechas</a></div>'
-    growth_history = instagram_history_block() if has_growth_history else ""
+        extra_tool = instagram_history_block()
+        script_version = GROWTH_HISTORY_VERSION
+    elif has_youtube_comparison:
+        favorite = f'<div class="tool-header-actions">{favorite}<a class="btn btn-secondary" href="#comparar-periodos">Comparar dos periodos</a></div>'
+        extra_tool = youtube_comparison_block()
+        script_version = YOUTUBE_COMPARISON_VERSION
     return head(tool.get('seo_title',tool['title']),tool['description'],tool['path'],[app_ld,faq_ld,crumb_ld])+header()+f'''
 <main id="contenido" class="tool-app accent-{accent}" data-tool-page="{esc(tool['id'])}" data-tool-title="{esc(tool['short_title'])}" data-tool-path="{esc(tool['path'])}"><div class="container">{crumbs}</div>
 <section class="tool-hero saas-hero"><div class="container saas-hero-grid"><div class="saas-hero-copy"><h1>{esc(tool['title'])}</h1><p class="hero-benefit">{esc(tool['description'])}</p>{favorite}</div><aside class="hero-outcome-card"><h2>{benefit_heading}</h2><p>{benefit_copy}</p><ul>{feature_html}</ul></aside></div></section>
 <section class="container app-workspace"><div class="tool-layout">{form_html(tool)}<aside class="result-panel app-card" aria-live="polite" data-report-title="{esc(tool['title'])}" data-report-path="{esc(tool['path'])}"><div class="app-card-head result-head"><span class="app-step">02</span><div><p class="result-kicker">Tu resultado</p><h2>{result_heading}</h2></div></div>{export_badge}<div id="result-body" class="result-placeholder">Completa los campos y pulsa calcular. Aquí verás el resultado, el desglose y los escenarios.</div><div class="result-actions">{result_actions}</div></aside></div>{notes}
 <div class="content-stack">
-{growth_history}{usage_block(tool)}
+{extra_tool}{usage_block(tool)}
 {interpretation_block(tool)}
 {practical_examples_block(tool)}
 {affiliate_block(tool)}
@@ -849,7 +923,7 @@ def tool_page(tool):
 <section class="content-card"><span class="section-badge">Confianza</span><h2>Fuentes, actualización y correcciones</h2><p>Última revisión: <strong>{esc(review_date)}</strong> · Referencias enlazadas: <strong>{len(tool['sources'])}</strong>. Las plataformas, normas y productos pueden cambiar, por eso mostramos las referencias y los límites de cada cálculo.</p><ul class="source-list">{sources}</ul><p><a href="/metodologia/">Consulta la metodología editorial y la política de correcciones de Clicivo.</a></p></section>
 <section class="content-card"><span class="section-badge">Siguiente paso</span><h2>Continúa con una herramienta relacionada</h2><div class="related-grid">{rel}</div></section>
 {feedback}
-</div></section></main>'''+footer(tool_scripts(tool), GROWTH_HISTORY_VERSION if has_growth_history else ASSET_VERSION)
+</div></section></main>'''+footer(tool_scripts(tool), script_version)
 
 def page_schema(title,desc,route):
     return {"@context":"https://schema.org","@type":"CollectionPage","name":title,"description":desc,"url":canonical(route),"inLanguage":"es","isPartOf":{"@type":"WebSite","name":"Clicivo","url":ORIGIN}}
@@ -1176,12 +1250,15 @@ def main():
     about_body=f'''<p>Clicivo es una plataforma independiente de herramientas online gratuitas para resolver tareas concretas con rapidez, claridad y el mínimo tratamiento de datos posible.</p><h2>Equipo editorial</h2><p>El equipo de Clicivo desarrolla y revisa las herramientas. Puedes enviarle consultas o correcciones desde la <a href="/contacto/">página de contacto</a>.</p><h2>Qué ofrecemos</h2><p>Utilidades para PDF, imágenes, texto, códigos QR, finanzas, empleo, negocios y creadores. Cada herramienta tiene una función definida, explica su método, muestra ejemplos y enlaza con alternativas relacionadas.</p><h2>Cómo se construyen las herramientas</h2><p>Las calculadoras se basan en fórmulas visibles y valores editables. Las herramientas de archivos se diseñan para procesar localmente cuando se indica. Antes de publicar se comprueban rutas, enlaces, metadatos, formularios y cálculos principales mediante pruebas automáticas y revisión manual.</p><h2>Privacidad desde el diseño</h2><p>Cuando una herramienta trabaja con archivos o textos, el procesamiento se realiza en el navegador siempre que se indica expresamente. Clicivo no recibe ni almacena esos contenidos.</p><h2>Modelo de financiación</h2><p>Clicivo puede financiarse mediante publicidad, afiliación y futuras funciones profesionales. Estas vías se identifican y no cambian las fórmulas ni los resultados.</p><h2>Compromiso editorial</h2><p>Priorizamos utilidad, lenguaje claro, accesibilidad, fuentes reconocibles y advertencias en materias financieras, laborales o sensibles. No publicamos diagnósticos ni presentamos estimaciones como resultados oficiales.</p><h2>Qué consideramos una página útil</h2><p>Una URL debe resolver una tarea por sí misma: herramienta funcional o guía editorial con una intención clara. Las páginas de navegación con una sola utilidad se redirigen y las colecciones pequeñas se mantienen fuera del índice hasta que tengan entidad suficiente.</p>'''
     methodology_body=f'''<p>Esta página explica cómo Clicivo selecciona, crea, prueba y corrige sus herramientas. Última revisión: {esc(UPDATED)}.</p><h2>Selección de herramientas</h2><p>Se priorizan tareas con una intención clara, utilidad repetible y posibilidad de resolver el problema de principio a fin. Se evita crear páginas separadas cuando la función es prácticamente idéntica.</p><h2>Fórmulas y fuentes</h2><p>Cada calculadora muestra su fórmula o método. En empleo, finanzas y otras áreas sensibles se incluyen fuentes oficiales o documentación primaria cuando es posible, además de límites y supuestos.</p><h2>Pruebas de calidad</h2><ul><li>Validación de campos, valores mínimos y máximos.</li><li>Pruebas automáticas de rutas, enlaces, SEO básico y cálculos principales.</li><li>Comprobación de funcionamiento en móvil y escritorio.</li><li>Revisión de descargas, archivos y mensajes de error.</li><li>Verificación de que no aparezcan resultados como NaN, undefined o valores imposibles.</li></ul><h2>Actualizaciones</h2><p>Las páginas muestran una fecha de revisión. Las normas, plataformas y productos pueden cambiar, por lo que los resultados deben contrastarse cuando afecten a decisiones relevantes.</p><h2>Correcciones</h2><p>Para comunicar un error, usa la <a href="/contacto/">página de contacto</a> indicando herramienta, dispositivo, navegador, datos de ejemplo y resultado esperado. Los errores reproducibles se revisan con prioridad y se corrigen sin ocultar las limitaciones de la herramienta.</p><h2>Uso de automatización e inteligencia artificial</h2><p>Clicivo puede utilizar automatización como apoyo de producción y pruebas, pero la responsabilidad editorial se mantiene en el proyecto. El objetivo es reducir trabajo repetitivo, no publicar páginas sin utilidad propia.</p><h2>Criterio de indexación</h2><p>No todas las rutas de navegación merecen aparecer en Google. Las colecciones con una sola herramienta redirigen a esa utilidad; las colecciones pequeñas pueden permanecer accesibles con <code>noindex</code>. El sitemap se reserva para páginas que funcionan como destino independiente.</p>'''
     terms_body=f'''<p>Estas condiciones regulan el uso de Clicivo. Última revisión: {esc(UPDATED)}.</p><h2>Aceptación y uso permitido</h2><p>Al utilizar el sitio aceptas emplear las herramientas de forma lícita y responsable. No debes intentar dañar, saturar, desactivar o utilizar el servicio para vulnerar derechos de terceros.</p><h2>Resultados y decisiones</h2><p>Los resultados son informativos y dependen de los datos introducidos. Clicivo no garantiza que una estimación coincida con una liquidación oficial, oferta contractual, resolución administrativa, rendimiento futuro o resultado de una plataforma externa.</p><h2>Archivos y contenido del usuario</h2><p>Cuando se indica procesamiento local, los archivos se manipulan en el navegador. El usuario es responsable de disponer de derechos y permisos sobre los documentos, imágenes y textos utilizados.</p><h2>Disponibilidad</h2><p>Las herramientas pueden cambiar, interrumpirse o dejar de ser compatibles con determinados navegadores o formatos. Clicivo puede corregir, actualizar o retirar funciones para mantener seguridad y calidad.</p><h2>Propiedad intelectual y enlaces</h2><p>No se permite copiar de forma sustancial el diseño, los textos o el código propio para explotar un servicio equivalente. Los enlaces externos se ofrecen como referencia y se rigen por las condiciones de sus titulares.</p><h2>Contacto</h2><p>Para consultas sobre estas condiciones, visita la <a href="/contacto/">página de contacto</a>.</p>'''
-    ads_body='''
+    ads_body=f'''
 <p>Las herramientas de Clicivo son gratuitas. Esta versión no muestra anuncios.</p>
 <h2>Enlaces de afiliación</h2>
 <p>Algunas herramientas de Instagram incluyen un enlace identificado a Metricool. Si contratas un plan desde ese enlace, Clicivo puede recibir una comisión. El proveedor es responsable de las condiciones del servicio que contrates.</p>
 <h2>Independencia de los cálculos</h2>
 <p>La afiliación no altera las fórmulas, los resultados ni el acceso a las herramientas. Las páginas enlazan las fuentes que sustentan el cálculo y explican cómo interpretar sus resultados.</p>
+<h2>Patrocinar una guía práctica</h2>
+<p>Si tu producto ayuda a creadores a analizar sus métricas o facilita el trabajo con documentos, puedes proponer el patrocinio de una guía. Identificaremos cualquier colaboración remunerada junto al contenido. El patrocinio no dará al anunciante control sobre las fórmulas ni las conclusiones de Clicivo.</p>
+<p>Para plantear una colaboración, indica qué producto ofreces, a quién ayuda y qué guía te interesa. <a href="mailto:{esc(SITE['contact_email'])}?subject=Propuesta%20de%20patrocinio%20para%20Clicivo">Escribir a Clicivo</a>.</p>
 <p>Consulta la <a href="/privacidad/">política de privacidad</a> para conocer cómo se mide el uso del sitio.</p>'''
     contact_body=f'''<p>Para comunicar un error, proponer una mejora o plantear una consulta sobre Clicivo, escribe a <a href="mailto:{esc(SITE['contact_email'])}">{esc(SITE['contact_email'])}</a>.</p><h2>Qué información ayuda</h2><p>Indica la URL de la herramienta, el navegador, el dispositivo, los pasos realizados, los valores de ejemplo y el resultado esperado. No envíes documentos privados, contraseñas ni datos personales innecesarios.</p><h2>Prioridad de respuesta</h2><p>Las incidencias funcionales, problemas de accesibilidad, enlaces rotos y errores de cálculo reproducibles se revisan con prioridad.</p><h2>Privacidad</h2><p>Los mensajes se utilizan para gestionar la consulta. Consulta la <a href="/privacidad/">política de privacidad</a> para más información.</p>'''
     write_route('/sobre-clicivo/',legal_page('Quiénes somos','/sobre-clicivo/',about_body))
@@ -1219,8 +1296,10 @@ def main():
     routes=sorted(set(routes))
     sitemap=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for route in routes:
-        revised = route in COLLECTIONS or route in {'/', '/aviso-legal/', '/cookies/', '/privacidad/', '/publicidad-y-afiliacion/'}
+        revised = route in COLLECTIONS or route in {'/', '/aviso-legal/', '/cookies/', '/privacidad/'}
         default_lastmod = SITE['site_review_date'] if revised else UPDATED
+        if route == '/publicidad-y-afiliacion/':
+            default_lastmod = '2026-12-13'
         lastmod = tool_dates.get(route, guide_dates.get(route, COLLECTIONS.get(route, {}).get("reviewed", default_lastmod)))
         sitemap.append(f'<url><loc>{esc(canonical(route))}</loc><lastmod>{esc(lastmod)}</lastmod></url>')
     sitemap.append('</urlset>')

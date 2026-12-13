@@ -771,7 +771,7 @@
     "short_title": "Calcular RPM de YouTube",
     "category": "Redes sociales",
     "cluster": "YouTube",
-    "description": "Calcula tu RPM real de YouTube con ingresos y visualizaciones del mismo periodo, proyecta ingresos y estima el RPM necesario para una meta.",
+    "description": "Calcula tu RPM de YouTube por cada 1.000 vistas, proyecta ingresos y compara dos periodos para ver cuánto cambia por las vistas y por el RPM.",
     "formula": "RPM = ingresos ÷ visualizaciones × 1.000. Ingreso proyectado = vistas objetivo ÷ 1.000 × RPM. RPM necesario = objetivo de ingresos ÷ vistas objetivo × 1.000.",
     "example": "425 € con 100.000 visualizaciones equivalen a un RPM de 4,25 €. Con 250.000 vistas serían 1.062,50 €. Para ganar 1.000 € con 250.000 vistas haría falta un RPM de 4 €.",
     "faqs": [
@@ -785,7 +785,7 @@
       ],
       [
         "¿Puedo mezclar Shorts y vídeos largos?",
-        "Es preferible analizarlos por separado porque el modelo de reparto, la audiencia y el RPM suelen ser distintos."
+        "Analiza cada formato por separado. YouTube usa las visualizaciones interesadas para calcular el RPM de los Shorts y las visualizaciones para el RPM de los vídeos largos."
       ],
       [
         "¿Para qué sirve el campo de visualizaciones objetivo?",
@@ -807,14 +807,14 @@
     "new": false,
     "accent": "red",
     "notes": [],
-    "seo_title": "Calculadora RPM YouTube: calcula tu ingreso real por 1.000 visitas",
+    "seo_title": "Calculadora RPM YouTube y comparador de ingresos",
     "features": [
       "RPM real del periodo",
       "Proyección a vistas objetivo",
       "RPM necesario para una meta",
-      "Comparación clara con CPM"
+      "Comparación de dos periodos con CSV"
     ],
-    "reviewed": "2026-12-05",
+    "reviewed": "2026-12-13",
     "usage_steps": [
       {
         "title": "Usa datos del mismo periodo",
@@ -858,7 +858,7 @@
         "text": "Si el RPM pasa de 4 € a 2 € con 100.000 vistas, los ingresos estimados pasan de 400 € a 200 €. Más visitas no siempre significan más ingresos."
       }
     ],
-    "usage_tip": "Para saber si la caída del ingreso se debe a las vistas o a una menor monetización, calcula el RPM de dos periodos comparables del mismo formato y después compara las visualizaciones."
+    "usage_tip": "Si los ingresos cambian de un mes a otro, abre el comparador y usa dos periodos de la misma duración. Si pesa más el cambio de vistas, empieza por revisar el alcance. Si pesa más el cambio de RPM, revisa la mezcla de audiencia y fuentes de ingresos."
   },
   {
     "id": "youtube-cpm",
@@ -2414,9 +2414,9 @@
     "short_title": "Dividir PDF",
     "category": "PDF y documentos",
     "cluster": "PDF",
-    "description": "Extrae páginas concretas de un PDF o sepáralo por rangos. Descarga un PDF con las páginas elegidas o un ZIP con varios archivos.",
+    "description": "Extrae páginas de un PDF o sepáralo por rangos en tu navegador. Prueba con un documento de ejemplo y descarga un PDF o varios en un ZIP.",
     "formula": "Cada archivo nuevo copia únicamente las páginas seleccionadas del PDF original y conserva su contenido vectorial.",
-    "example": "Escribe 1-3, 4-7, 10 para generar tres PDF: páginas 1 a 3, páginas 4 a 7 y página 10.",
+    "example": "Pulsa «Usar PDF de ejemplo». Con los rangos 2, 4-5, el modo por rangos descarga un ZIP con dos archivos. El primero contiene el resumen, en la página 2. El segundo reúne las conclusiones y el anexo, en las páginas 4 y 5.",
     "faqs": [
       [
         "¿Qué formato tienen los rangos?",
@@ -2428,7 +2428,7 @@
       ],
       [
         "¿El resultado se descarga junto?",
-        "Cuando hay varios archivos se agrupan en un ZIP."
+        "Elige «Todas las páginas elegidas en un PDF» para obtener un solo archivo. Los otros dos modos descargan los PDF individuales agrupados en un ZIP."
       ],
       [
         "¿Se envía mi documento a un servidor?",
@@ -2452,12 +2452,17 @@
     "notes": [
       "Los PDF protegidos con contraseña pueden requerir desbloqueo legítimo previo."
     ],
-    "reviewed": "2026-12-05",
-    "features": [],
+    "reviewed": "2026-12-13",
+    "features": [
+      "Prueba con un PDF de cinco páginas",
+      "Recuento de páginas al seleccionar el archivo",
+      "Descarga de un PDF o un ZIP por rangos",
+      "Procesamiento en tu navegador"
+    ],
     "usage_steps": [
       {
         "title": "Carga un PDF",
-        "text": "El documento se procesa localmente en el navegador."
+        "text": "Selecciona un documento y comprueba cuántas páginas tiene. También puedes empezar con el PDF de ejemplo."
       },
       {
         "title": "Elige páginas o rangos",

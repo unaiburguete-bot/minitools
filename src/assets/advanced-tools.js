@@ -13,6 +13,11 @@
   const id = form.dataset.tool;
   const errorBox = form.querySelector('.error-message');
   const fileState = new Map();
+  const splitExampleButton = form.querySelector('[data-pdf-example]');
+  const splitFileStatus = form.querySelector('[data-pdf-file-status]');
+  const splitExampleRanges = '2, 4-5';
+  let splitExample = null;
+  let splitSource = null;
   let organizeState = null;
   let cropState = null;
   let previewUrls = [];
@@ -38,6 +43,7 @@
   const defaultSubmitLabel = submitLabel?.textContent;
   const setBusy = (busy, label = 'Procesando…') => {
     form.querySelectorAll('button').forEach(button => { button.disabled = busy; });
+    if (id === 'pdf-split') form.querySelectorAll('input, select').forEach(input => { input.disabled = busy; });
     if (submitLabel) submitLabel.textContent = busy ? label : defaultSubmitLabel;
     form.classList.toggle('is-busy', busy);
   };
@@ -85,6 +91,7 @@
     const files = getFiles(name);
     const box = form.querySelector(`[data-file-selection="${CSS.escape(name)}"]`);
     if (!box) return;
+    if (splitFileStatus) updateSplitSource(files[0]);
     if (!files.length) { box.innerHTML = 'Ningún archivo seleccionado.'; return; }
     const reorder = input.multiple && ['pdf-merge','images-to-pdf'].includes(id);
     box.innerHTML = `<div class="selected-files">${files.map((file, index) => `
@@ -121,6 +128,7 @@
         ['dragenter','dragover'].forEach(type => drop.addEventListener(type, event => { event.preventDefault(); drop.classList.add('dragging'); }));
         ['dragleave','drop'].forEach(type => drop.addEventListener(type, event => { event.preventDefault(); drop.classList.remove('dragging'); }));
         drop.addEventListener('drop', event => {
+          if (input.disabled) return;
           setFiles(input, event.dataTransfer.files);
           if (id === 'pdf-organize') loadOrganizerPreview().catch(showError);
           if (id === 'image-crop') loadCropPreview().catch(showError);
@@ -197,10 +205,78 @@
     track('tool_complete');
   }
 
+  async function readSplitPdf(file) {
+    if (!window.PDFLib) throw new Error('No se ha podido cargar el componente PDF. Recarga la página.');
+    try {
+      return await PDFLib.PDFDocument.load(await file.arrayBuffer());
+    } catch {
+      throw new Error('No se ha podido abrir este PDF. Comprueba que el archivo se abre y que no está protegido por contraseña.');
+    }
+  }
+
+  function updateSplitSource(file) {
+    if (splitExample && splitSource?.file === splitExample && file !== splitExample) {
+      if (form.elements.ranges.value === splitExampleRanges) form.elements.ranges.value = '';
+      splitExample = null;
+    }
+    splitExampleButton.hidden = Boolean(file);
+    splitFileStatus.hidden = !file;
+    splitFileStatus.textContent = file ? 'Leyendo el PDF…' : '';
+    setError('');
+    placeholder('Selecciona un PDF y elige qué páginas quieres extraer.');
+    splitSource = file ? {file, document: readSplitPdf(file)} : null;
+    if (!splitSource) return;
+    const selection = splitSource;
+    selection.document.then(doc => {
+      if (splitSource !== selection) return;
+      const count = doc.getPageCount();
+      const pageCount = `${n0.format(count)} ${count === 1 ? 'página' : 'páginas'}`;
+      splitFileStatus.textContent = file === splitExample
+        ? `Ejemplo listo con ${pageCount}. Prueba a extraer las páginas 2, 4 y 5.`
+        : `El PDF tiene ${pageCount}.`;
+    }, error => {
+      if (splitSource === selection) splitFileStatus.textContent = error.message;
+    });
+  }
+
+  async function loadSplitExample() {
+    const input = form.elements.file;
+    if (getFiles(input.name).length) return;
+    setError('');
+    setBusy(true, 'Preparando el ejemplo…');
+    try {
+      if (!window.PDFLib) throw new Error('No se ha podido cargar el componente PDF. Recarga la página.');
+      const {PDFDocument, StandardFonts, rgb} = PDFLib;
+      const document = await PDFDocument.create();
+      const font = await document.embedFont(StandardFonts.Helvetica);
+      const titles = ['Portada', 'Resumen', 'Análisis', 'Conclusiones', 'Anexo'];
+      document.setTitle('PDF de ejemplo de Clicivo');
+      document.setCreator('Clicivo');
+      for (const [index, title] of titles.entries()) {
+        const page = document.addPage([595, 842]);
+        page.drawText('Clicivo · documento de ejemplo', {x: 48, y: 765, size: 14, font, color: rgb(0.13, 0.33, 0.77)});
+        page.drawText(title, {x: 48, y: 705, size: 32, font});
+        page.drawText(`Página ${index + 1} de ${titles.length} del PDF original`, {x: 48, y: 670, size: 14, font});
+      }
+      splitExample = new File([await document.save()], 'ejemplo-clicivo.pdf', {type: 'application/pdf'});
+      form.elements.ranges.value = splitExampleRanges;
+      fileState.set(input.name, [splitExample]);
+      renderFileSelection(input);
+    } catch (error) {
+      showError(error);
+    } finally {
+      setBusy(false);
+    }
+    if (splitExample) form.elements.mode.focus();
+  }
+
   async function splitPdf() {
     const file=requireFiles('file')[0]; const v=formValues();
-    if (!window.PDFLib) throw new Error('No se ha podido cargar el componente PDF. Recarga la página.');
-    const source=await PDFLib.PDFDocument.load(await file.arrayBuffer()); const count=source.getPageCount();
+    if (v.mode !== 'each' && !v.ranges.trim()) {
+      throw new Error('Indica las páginas que quieres extraer. Por ejemplo, 2, 4-5.');
+    }
+    const source = await (splitSource?.file === file ? splitSource.document : readSplitPdf(file));
+    const count = source.getPageCount();
     if (v.mode === 'single') {
       const selected = uniquePageSelection(v.ranges, count);
       const output = await PDFLib.PDFDocument.create();
@@ -219,10 +295,14 @@
     const groups=v.mode==='each' ? Array.from({length:count},(_,i)=>[i]) : parsePageGroups(v.ranges,count);
     if (groups.length > 250) throw new Error('Este PDF generaría más de 250 archivos. Divide la operación en varios lotes.');
     const generated=[];
+    const labelCounts = new Map();
     for (let i=0;i<groups.length;i++) {
       const doc=await PDFLib.PDFDocument.create(); const copied=await doc.copyPages(source,groups[i]); copied.forEach(p=>doc.addPage(p));
       const data=await doc.save(); const label=groups[i].length===1 ? `pagina-${groups[i][0]+1}` : `paginas-${groups[i][0]+1}-${groups[i][groups[i].length-1]+1}`;
-      generated.push({name:`${cleanBase(file.name)}-${label}.pdf`,blob:new Blob([data],{type:'application/pdf'})});
+      const occurrence = (labelCounts.get(label) || 0) + 1;
+      labelCounts.set(label, occurrence);
+      const suffix = occurrence === 1 ? '' : `-${occurrence}`;
+      generated.push({name:`${cleanBase(file.name)}-${label}${suffix}.pdf`,blob:new Blob([data],{type:'application/pdf'})});
     }
     await downloadFiles(generated,`${cleanBase(file.name)}-dividido.zip`,true);
     setOutput(result('PDF dividido',`${n0.format(generated.length)} archivos`,[item('Páginas originales',n0.format(count)),item('Modo',v.mode==='each'?'Una por archivo':'Rangos'),item('Descarga','ZIP'),item('Procesamiento','Local')],'La descarga incluye todos los PDF generados.'));
@@ -469,7 +549,9 @@
   function escapeWifi(value){return String(value||'').replace(/([\\;,:"])/g,'\\$1');}
 
   async function runTool(event) {
-    event?.preventDefault(); setError(''); setBusy(true);
+    event?.preventDefault();
+    if (form.classList.contains('is-busy')) return;
+    setError(''); setBusy(true);
     try {
       if(id==='pdf-merge')await mergePdf();
       else if(id==='pdf-split')await splitPdf();
@@ -488,6 +570,7 @@
   }
 
   initFileInputs(); initOrganizerEvents();
+  splitExampleButton?.addEventListener('click', loadSplitExample);
   form.addEventListener('submit',runTool);
   form.addEventListener('reset',()=>setTimeout(()=>{
     fileState.clear(); organizeState=null; cropState?.image?.close?.(); cropState=null; previewUrls.forEach(url=>URL.revokeObjectURL(url)); previewUrls=[]; setError('');

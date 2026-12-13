@@ -5,7 +5,7 @@
     "title": "RPM y CPM de YouTube: qué significa cada métrica y cómo usarlas",
     "description": "Guía práctica para entender RPM, CPM y CPM basado en reproducciones de YouTube, interpretar cambios y conectar las métricas con ingresos y visualizaciones.",
     "eyebrow": "Monetización para creadores",
-    "reviewed": "2026-09-02",
+    "reviewed": "2026-12-13",
     "tool_ids": [
       "youtube-rpm-revenue",
       "youtube-income",
@@ -45,6 +45,13 @@
           "Compara periodos de duración similar.",
           "No mezcles datos estimados de distintas fuentes.",
           "Anota cambios de formato, país o temática cuando expliques una variación."
+        ]
+      },
+      {
+        "heading": "Comprueba cuánto pesaron las vistas y el RPM",
+        "paragraphs": [
+          "Imagina que pasas de 20.000 vistas y 80 € a 30.000 vistas y 90 €. El RPM baja de 4 € a 3 €. Con el RPM inicial, el nuevo volumen habría generado 120 €. Las vistas aportan 40 € a la comparación y el descenso del RPM resta 30 €. El saldo final es de +10 €.",
+          "Introduce ambos periodos en el comparador de Clicivo para repetir el cálculo con tus cifras y descargar el CSV. Si baja el RPM, revisa el desglose de ingresos y la composición de tu audiencia en YouTube Studio. Para Shorts, usa las visualizaciones interesadas al calcular el RPM."
         ]
       },
       {
@@ -404,7 +411,7 @@
     "title": "Cómo organizar, dividir y extraer páginas de un PDF sin subir el archivo",
     "description": "Guía para elegir entre unir, dividir, extraer, ordenar, girar o convertir páginas PDF con procesamiento local en el navegador.",
     "eyebrow": "PDF y privacidad",
-    "reviewed": "2026-09-02",
+    "reviewed": "2026-12-13",
     "tool_ids": [
       "pdf-merge",
       "pdf-split",
@@ -433,8 +440,8 @@
       {
         "heading": "Dividir y extraer páginas",
         "paragraphs": [
-          "Un rango como 1-3, 5, 8-10 permite crear varios documentos a partir de un solo PDF. Si solo quieres una selección, utiliza un único grupo de páginas; si quieres varios archivos, separa los grupos con comas.",
-          "Antes de descargar, comprueba el número total de páginas y que los rangos no estén invertidos."
+          "En la herramienta Dividir PDF, pulsa «Usar PDF de ejemplo». Con cinco páginas y la selección 2, 4-5, el modo «Un archivo por rango» descarga dos PDF en un ZIP. Contienen el resumen y, en un archivo aparte, las conclusiones y el anexo.",
+          "Mantén los rangos y cambia el modo a «Todas las páginas elegidas en un PDF» para reunir esas tres páginas. Con tu propio archivo, comprueba el recuento de páginas al seleccionarlo. Si el documento lleva números impresos, usa la posición de cada hoja dentro del PDF para hacer la selección."
         ]
       },
       {
