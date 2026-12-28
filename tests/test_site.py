@@ -1,633 +1,512 @@
+"""Comprueba la web generada en public/. Antes hay que ejecutar: python src/build.py"""
 from __future__ import annotations
 
 import json
 import re
+import sys
 import xml.etree.ElementTree as ET
+from functools import lru_cache
 from pathlib import Path
 from urllib.parse import urlparse
 
+import pytest
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public"
-TOOLS = json.loads((ROOT / "content" / "tools.json").read_text(encoding="utf-8"))
-GUIDES = json.loads((ROOT / "content" / "guides.json").read_text(encoding="utf-8"))
-HTML_FILES = sorted(PUBLIC.rglob("index.html"))
-LEGACY_REDIRECT_ROUTES = {
-    "/es/herramientas/": "/",
-    "/es/youtube/monetizacion/rpm-youtube/": "/es/youtube/monetizacion/calcular-rpm-youtube/",
-    "/es/finanzas-personales/": "/es/finanzas/",
-    "/es/negocios-y-autonomos/": "/es/negocios/",
-    "/politica-cookies/": "/cookies/",
-}
+sys.path.insert(0, str(ROOT / "src"))
+from build import PAIR, REDIRECTS, euros, section_redirects  # noqa: E402
 
 
-def route_for_file(path: Path) -> str:
-    rel = path.relative_to(PUBLIC)
-    return "/" if rel.as_posix() == "index.html" else "/" + rel.parent.as_posix().strip("/") + "/"
+def load(name):
+    return json.loads((ROOT / name).read_text(encoding="utf-8"))
 
 
-def page_is_indexable(path: Path) -> bool:
-    soup = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
-    robots = soup.select_one('meta[name="robots"]')
-    return not robots or "noindex" not in robots.get("content", "").lower()
+TOOLS, GUIDES, HUBS, TABLES, RATES, SITE = (load(name) for name in ("content/tools.json", "content/guides.json", "content/collections.json", "content/tablas.json", "content/tarifas.json", "config/site.json"))
+TOOL = {tool["id"]: tool for tool in TOOLS}
+MAIN_TOOLS = [tool for tool in TOOLS if tool.get("indexable", True)]
+MAIN_GUIDES = [guide for guide in GUIDES if guide.get("indexable", True)]
+HTML_FILES = sorted(PUBLIC.rglob("*.html"))
+CREATORS = {tool["id"] for tool in TOOLS if tool["category"] == "Redes sociales"}
 
 
-INDEXABLE_HTML_FILES = [path for path in HTML_FILES if page_is_indexable(path)]
+def file_for(route: str) -> Path:
+    return PUBLIC / route.strip("/") / "index.html"
 
 
-def local_target(url: str) -> Path | None:
-    if not url or url.startswith(("mailto:", "tel:", "javascript:", "#")):
-        return None
-    parsed = urlparse(url)
-    if parsed.scheme and parsed.netloc and parsed.netloc != "clicivo.com":
-        return None
-    path = parsed.path
-    if path == "/":
-        return PUBLIC / "index.html"
-    if path.endswith("/"):
-        return PUBLIC / path.strip("/") / "index.html"
-    return PUBLIC / path.lstrip("/")
+@lru_cache(maxsize=None)
+def html(route: str) -> str:
+    return file_for(route).read_text(encoding="utf-8")
 
 
-def test_expected_tool_count_and_unique_urls():
-    assert len(TOOLS) == 50
-    assert len({tool["id"] for tool in TOOLS}) == 50
-    assert len({tool["path"] for tool in TOOLS}) == 50
-    assert sum(bool(tool.get("new")) for tool in TOOLS) == 33
+@lru_cache(maxsize=None)
+def soup(route: str) -> BeautifulSoup:
+    return BeautifulSoup(html(route), "html.parser")
 
 
-def test_every_tool_route_exists_and_has_form():
-    for tool in TOOLS:
-        path = PUBLIC / tool["path"].strip("/") / "index.html"
-        assert path.exists(), tool["path"]
-        soup = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
-        form = soup.select_one(f'form[data-tool="{tool["id"]}"]')
-        assert form is not None, tool["id"]
-        assert soup.select_one("#result-body") is not None
-        assert soup.select_one("h1")
+def route_of(path: Path) -> str:
+    folder = path.parent.relative_to(PUBLIC).as_posix()
+    return "/" if folder == "." else f"/{folder}/"
 
 
-def test_all_pages_have_core_seo_tags():
-    canonicals = set()
-    for path in INDEXABLE_HTML_FILES:
-        soup = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
-        assert soup.title and soup.title.get_text(strip=True)
-        desc = soup.select_one('meta[name="description"]')
-        canonical = soup.select_one('link[rel="canonical"]')
-        assert desc and 50 <= len(desc.get("content", "")) <= 160, path
-        assert canonical and canonical.get("href", "").startswith("https://clicivo.com/"), path
-        assert canonical["href"] not in canonicals, canonical["href"]
-        canonicals.add(canonical["href"])
-        assert soup.select_one('meta[property="og:title"]')
-        assert soup.select_one('meta[property="og:image"]')
-        assert soup.select_one('script[type="application/ld+json"]')
+def plain(text) -> str:
+    """La web une cada cifra con su símbolo; para comparar textos se deshace esa unión."""
+    return str(text).replace("\u00a0", " ").strip()
 
 
-def test_internal_links_are_valid():
+ROUTES = [route_of(path) for path in HTML_FILES if path.name == "index.html"]
+INDEXED = [route for route in ROUTES if "noindex" not in soup(route).select_one('meta[name="robots"]')["content"]]
+
+
+# --- Direcciones y buscadores ------------------------------------------------
+
+def test_tools_and_routes_are_unique():
+    assert len(TOOLS) == 50 and len(TOOL) == 50
+    assert len({item["path"] for item in TOOLS + GUIDES}) == len(TOOLS) + len(GUIDES)
+
+
+def test_no_published_address_is_lost():
+    published = (ROOT / "tests/urls_publicadas.txt").read_text(encoding="utf-8").split()
+    assert len(published) > 100
+    assert not [route for route in published if not file_for(route).exists()]
+
+
+def test_redirects_point_to_real_pages():
+    redirects = section_redirects() | REDIRECTS
+    assert redirects["/es/instagram/analitica/"] == "/es/instagram/" and redirects["/es/empleo/salarios/"] == TOOL["net-salary"]["path"]
+    for route, target in redirects.items():
+        page = soup(route)
+        assert "noindex" in page.select_one('meta[name="robots"]')["content"], route
+        assert page.select_one('link[rel="canonical"]')["href"] == "https://clicivo.com" + target
+        assert page.select_one('meta[http-equiv="refresh"]')["content"] == f"0;url={target}"
+        assert file_for(target).exists() and target not in redirects, (route, target)
+
+
+def test_sitemap_lists_exactly_the_indexable_pages():
+    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    entries = {node.find("s:loc", ns).text: node.find("s:lastmod", ns).text for node in ET.parse(PUBLIC / "sitemap.xml").findall("s:url", ns)}
+    assert set(entries) == {"https://clicivo.com" + route for route in INDEXED}
+    assert entries["https://clicivo.com/metodologia/"] == SITE["updated"] and entries["https://clicivo.com/condiciones-de-uso/"] == "2026-09-13"
+    for item in TOOLS + GUIDES:
+        assert (item["path"] in INDEXED) == item.get("indexable", True), item["id"]
+    assert len(MAIN_TOOLS) == 30 and len(MAIN_GUIDES) == 14
+    for route in ("/es/pdf/", "/es/imagenes/", "/es/productividad/"):
+        assert route not in INDEXED
+
+
+def test_indexable_pages_have_complete_and_unique_metadata():
+    titles, descriptions = set(), set()
+    for route in INDEXED:
+        page = soup(route)
+        title, description = page.title.get_text(), page.select_one('meta[name="description"]')["content"]
+        assert 15 <= len(title) <= 66, (route, len(title), title)
+        assert 50 <= len(description) <= 160 and not description.endswith("…"), (route, description)
+        assert title not in titles and description not in descriptions, route
+        titles.add(title), descriptions.add(description)
+        assert page.select_one('link[rel="canonical"]')["href"] == "https://clicivo.com" + route
+        assert len(page.select("h1")) == 1, route
+        image = page.select_one('meta[property="og:image"]')["content"].replace("https://clicivo.com", "")
+        assert (PUBLIC / image.lstrip("/")).read_bytes().startswith(b"\xff\xd8\xff"), route
+        for block in page.select('script[type="application/ld+json"]'):
+            json.loads(block.string)
+
+
+def test_priority_titles_match_what_people_search():
+    expected = {
+        "instagram-growth": "Evolución de seguidores de Instagram", "youtube-income": "Cuánto paga YouTube por 1.000, 100.000 y 1 millón de visitas",
+        "youtube-shorts-income": "Cuánto paga YouTube Shorts por 1 millón de visitas", "youtube-rpm-revenue": "RPM de YouTube: cómo saber el tuyo",
+        "tiktok-income": "Cuánto paga TikTok por 1.000 visitas", "instagram-fonts": "Negrita y letras para Instagram", "net-salary": "sueldo neto 2027",
+    }
+    for tool_id, text in expected.items():
+        assert text in soup(TOOL[tool_id]["path"]).title.get_text(), tool_id
+
+
+def test_internal_links_and_anchors_work():
     broken = []
-    for page in HTML_FILES:
-        soup = BeautifulSoup(page.read_text(encoding="utf-8"), "html.parser")
-        for tag, attr in [("a", "href"), ("link", "href"), ("script", "src"), ("img", "src")]:
-            for node in soup.find_all(tag):
-                target = local_target(node.get(attr, ""))
-                if target is not None and not target.exists():
-                    broken.append((str(page.relative_to(PUBLIC)), node.get(attr), str(target.relative_to(PUBLIC))))
+    for path in HTML_FILES:
+        page = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
+        ids = {node["id"] for node in page.select("[id]")}
+        for tag, attribute in (("a", "href"), ("link", "href"), ("script", "src"), ("img", "src")):
+            for node in page.find_all(tag):
+                url = urlparse(node.get(attribute, ""))
+                if node.get(attribute, "").startswith("#"):
+                    if url.fragment not in ids:
+                        broken.append((path.name, node.get(attribute)))
+                elif not url.scheme and url.path or url.netloc == "clicivo.com":
+                    target = PUBLIC / url.path.lstrip("/")
+                    if not (target / "index.html" if url.path.endswith("/") else target).exists():
+                        broken.append((path.relative_to(PUBLIC).as_posix(), node.get(attribute)))
     assert not broken, broken[:20]
 
 
-def test_sitemap_matches_indexable_pages():
-    tree = ET.parse(PUBLIC / "sitemap.xml")
-    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
-    locs = {node.text for node in tree.findall("s:url/s:loc", ns)}
-    expected = {"https://clicivo.com" + route_for_file(path) for path in INDEXABLE_HTML_FILES}
-    assert locs == expected
-    assert not any("finanzas-personales" in loc or "negocios-y-autonomos" in loc or "politica-cookies" in loc for loc in locs)
+def test_content_never_links_to_a_redirect():
+    redirects = section_redirects() | REDIRECTS
+    for route in ROUTES:
+        if route not in redirects:
+            links = {link["href"].split("#")[0] for link in soup(route).select("a[href^='/']")}
+            assert not links & set(redirects), (route, links & set(redirects))
 
 
-def test_brand_assets_and_operational_files_exist():
-    expected = [
-        "assets/logo-mark.svg", "assets/logo-clicivo.svg", "assets/favicon.svg",
-        "assets/favicon-48.png", "assets/apple-touch-icon.png", "assets/og-clicivo.png",
-        "assets/styles.css", "assets/site.js", "assets/advanced-tools.js", "assets/suites.js", "robots.txt", "manifest.webmanifest", "CNAME", ".nojekyll",
-    ]
-    for item in expected:
-        assert (PUBLIC / item).exists(), item
+# --- Calculadoras ------------------------------------------------------------
+
+def test_every_tool_page_is_complete():
+    for tool in TOOLS:
+        page = soup(tool["path"])
+        assert page.select_one(f'form.tool-form[data-tool="{tool["id"]}"]') and page.select_one("#result-body"), tool["id"]
+        assert plain(page.select_one("h1").get_text()) == euros(tool["title"])
+        assert len(page.select(".faq details")) >= 3 and len(page.select(".grupo [data-tool-row]")) >= 3, tool["id"]
+        assert page.select_one(".temas .tema[open]") and page.select_one(".banda-dibujo img"), tool["id"]
+        assert page.select_one(".sources a[href^='http']") and page.select_one('.byline a[href="/metodologia/"]'), tool["id"]
+        controls = {node.get("name") for node in page.select(".tool-form input, .tool-form select, .tool-form textarea")}
+        labels = {node["for"] for node in page.select(".tool-form label[for]")}
+        assert controls <= labels, (tool["id"], controls - labels)
+
+
+def test_forms_contain_the_fields_their_calculation_uses():
+    expected = {
+        "instagram-growth": {"initial", "final", "days", "target"}, "instagram-engagement-followers": {"followers", "likes", "comments", "saves", "shares", "reach"},
+        "tiktok-income": {"country", "views", "rpmLow", "rpmHigh", "currency", "targetIncome"}, "tiktok-rpm": {"rewards", "qualifiedViews", "targetViews", "currency"},
+        "youtube-income": {"country", "views", "rpmLow", "rpmHigh", "currency", "targetIncome"}, "youtube-shorts-income": {"views", "rpmLow", "rpmHigh", "currency", "targetIncome"},
+        "youtube-rpm-revenue": {"revenue", "currency", "views", "targetViews", "targetIncome"}, "youtube-cpm": {"cost", "currency", "adImpressions", "monetizedPlaybacks", "targetImpressions"},
+        "net-salary": {"direction", "gross", "territory", "payments", "contract", "children", "family", "childrenShare", "childrenUnder3", "age", "manualRate", "other"},
+        "severance": {"start", "end", "salary", "payments", "takenVacation", "cause", "annualVacation", "accrual", "notice", "other"},
+        "employer-cost": {"gross", "contract", "activity", "bonus", "other", "customActivity"}, "dismissal-compensation": {"start", "end", "salary", "type"},
+        "vat-calculator": {"direction", "amount", "ratePreset", "customRate"}, "unit-converter": {"dimension", "value", "from", "to"},
+    }
+    for tool_id, names in expected.items():
+        assert {node["name"] for node in soup(TOOL[tool_id]["path"]).select(".tool-form [name]")} == names, tool_id
+
+
+def test_conditional_fields_depend_on_a_real_option():
+    found = 0
+    for tool in TOOLS:
+        page = soup(tool["path"])
+        for field in page.select("[data-solo-si]"):
+            name, value = field["data-solo-si"].split("=")
+            assert page.select_one(f'select[name="{name}"] option[value="{value}"]'), tool["id"]
+            found += 1
+    assert found == 5
+
+
+def test_country_options_match_the_published_table():
+    options = {option.get_text(): option["value"] for option in soup(TOOL["youtube-income"]["path"]).select('select[name="country"] option')}
+    for country, by_thousand, *_ in TABLES["yt-pais"]["rows"]:
+        # «país:bajo:alto» en euros y, detrás, en dólares.
+        values = [float(value) for value in options[country].split(":")[1:]]
+        published = []
+        for version in PAIR.fullmatch(by_thousand).groups():
+            figures = [float(figure.replace(",", ".")) for figure in re.findall(r"[\d,]+", version)]
+            published += [figures[0], figures[-1]]
+        assert values == published, country
+
+
+def test_euros_come_from_the_dollar_estimates_and_the_central_bank_rate():
+    rate = RATES["cambio"]["dolares_por_euro"]
+    assert 0.8 < rate < 1.6 and RATES["cambio"]["fuente"].startswith("https://www.ecb.europa.eu/")
+    options = {option.get_text(): option["value"] for option in soup(TOOL["youtube-income"]["path"]).select('select[name="country"] option')}
+    for country, (low, high) in RATES["youtube"].items():
+        values = [float(value) for value in options[country].split(":")[1:]]
+        assert values[2:] == [low, high] and all(abs(euro * rate / dollar - 1) < 0.03 for euro, dollar in zip(values, values[2:])), country
+    for key, tool_id in (("shorts", "youtube-shorts-income"), ("tiktok", "tiktok-income")):
+        fields = soup(TOOL[tool_id]["path"]).select("[data-pareja]")
+        assert [float(field["data-pareja"].split("|")[1]) for field in fields] == [RATES[key][0], RATES[key][-1]], key
+        assert all(field["value"] == field["data-pareja"].split("|")[0] and abs(float(field["value"]) * rate / float(field["data-pareja"].split("|")[1]) - 1) < 0.03 for field in fields), key
+    method = plain(soup("/metodologia/").get_text(" ", strip=True))
+    assert f"1 € = {str(rate).replace('.', ',')} dólares" in method and soup("/metodologia/").select_one(f'a[href="{RATES["cambio"]["fuente"]}"]')
+
+
+def test_figures_in_texts_follow_the_exchange_rate():
+    """Una cifra escrita a mano en las dos monedas es la misma, o la convertida (dinero hacia abajo, visitas hacia arriba)."""
+    rate, checked = RATES["cambio"]["dolares_por_euro"], 0
+
+    def numbers(text):
+        # En «entre 1 y 4 millones», el 1 también son millones.
+        text = re.sub(r"(?<![\d.,])(\d{1,3}(?:,\d+)?) (?=[ay] [\d,]+ millones)", r"\1 millones ", text)
+        return [float(figure.replace(".", "").replace(",", ".")) * (1e6 if unit else 1) for figure, unit in re.findall(r"(\d[\d.]*(?:,\d+)?)( mill)?", text)]
+
+    def walk(node, where):
+        nonlocal checked
+        for key, value in node.items() if isinstance(node, dict) else enumerate(node) if isinstance(node, list) else ():
+            walk(value, f"{where}/{key}")
+        for in_euros, in_dollars in PAIR.findall(node) if isinstance(node, str) else ():
+            euro, dollar = numbers(in_euros), numbers(in_dollars)
+            if len(euro) != len(dollar) or "céntimo" in in_euros and "US$" in in_dollars:
+                continue
+            for a, b in zip(euro, dollar):
+                assert a == b or abs(a * rate / b - 1) < 0.06 or abs(a / rate / b - 1) < 0.06 or abs(a * rate - b) < 0.6, (where, in_euros, in_dollars, a, b)
+                checked += 1
+
+    for item in TOOLS + GUIDES:
+        walk(item, item["id"])
+    walk(HUBS, "secciones")
+    assert checked > 120
+
+
+def test_pages_arrive_in_euros_and_carry_the_dollar_version():
+    # Lo único que se queda en dólares es lo que otra empresa fija o publica en dólares, y siempre dicho con palabras.
+    official = {"1 dólar", "0,01 dólares", "25 dólares", "100 dólares", "1,10 dólares", f"{str(RATES['cambio']['dolares_por_euro']).replace('.', ',')} dólares"}
+    versions = 0
+    for path in HTML_FILES:
+        text = path.read_text(encoding="utf-8")
+        assert not PAIR.search(text), (path, PAIR.search(text).group(0))
+        page = BeautifulSoup(text, "html.parser")
+        for node in page.select("[data-usd]"):
+            versions += 1
+            assert node.get_text() != node["data-usd"] and "€" not in node["data-usd"] and "euro" not in node["data-usd"], (path, node)
+        for node in page.select("select, script, footer"):
+            node.extract()
+        visible = plain(page.get_text(" "))
+        assert "US$" not in visible, path
+        assert set(re.findall(r"[\d.,]*\d dólar(?:es)?", visible)) <= official, (path, re.findall(r"[\d.,]*\d dólar(?:es)?", visible))
+    assert versions > 300
+
+
+def test_result_actions_and_libraries():
+    for tool in TOOLS:
+        page = soup(tool["path"])
+        if tool["category"] in {"Redes sociales", "Finanzas", "Negocios", "Empleo"} and tool["id"] not in {"instagram-fonts", "instagram-counter", "instagram-spaces"}:
+            for action in ("js-whatsapp", "js-copy-result", "js-download-pdf", "js-download-csv"):
+                assert page.select_one(f".result-actions .{action}"), (tool["id"], action)
+        assert "jspdf" not in html(tool["path"]), "jsPDF se descarga solo al pedir el PDF"
+
+
+def test_growth_page_has_history_and_youtube_rpm_has_comparison():
+    history = soup(TOOL["instagram-growth"]["path"]).select_one("#historial form[data-growth-history]")
+    assert {node["name"] for node in history.select("[name]")} == {"date", "followers", "history"}
+    for hook in ("import", "export", "reminder", "delete", "sheet", "result", "status", "error"):
+        assert history.select_one(f"[data-growth-{hook}]"), hook
+    comparison = soup(TOOL["youtube-rpm-revenue"]["path"]).select_one("#comparar-periodos form[data-youtube-comparison]")
+    assert {node["name"] for node in comparison.select("input, select")} == {"baseViews", "baseRevenue", "currentViews", "currentRevenue", "currency"}
+    assert comparison.select_one("[data-comparison-export]") and comparison.select_one("[data-comparison-example]")
+
+
+def test_pages_arrive_with_their_first_result():
+    results = load("content/resultados.json")
+    for tool in TOOLS:
+        body = soup(tool["path"]).select_one("#result-body")
+        assert ("result-placeholder" in body.get("class", [])) != (tool["id"] in results), tool["id"]
+    assert set(CREATORS) <= set(results) and len(results) == 35
+    assert "140 a 360 €" in plain(soup(TOOL["youtube-income"]["path"]).select_one("#result-body").get_text())
+
+
+def test_view_presets_match_the_content():
+    presets = [tool for tool in TOOLS if tool.get("view_presets")]
+    assert {tool["id"] for tool in presets} == {"youtube-income", "youtube-shorts-income", "tiktok-income"}
+    for tool in presets:
+        page = soup(tool["path"])
+        assert page.select_one("[data-view-presets]").has_attr("hidden") and page.select_one('input[name="views"]')
+        assert [int(button["data-view-preset"]) for button in page.select("[data-view-preset]")] == tool["view_presets"]
+
+
+def test_pdf_split_does_not_preselect_pages():
+    form = soup(TOOL["pdf-split"]["path"]).select_one(".tool-form")
+    assert form.select_one('[name="ranges"]')["value"] == ""
+    assert form.select_one("[data-pdf-example]") and form.select_one('[data-pdf-file-status][role="status"]')
+
+
+def test_payroll_pages_load_the_engine_before_the_interface():
+    for route in [tool["path"] for tool in TOOLS if tool["category"] == "Empleo"] + ["/es/suites/laboral-espana/"]:
+        assert 0 < html(route).index("/assets/nomina.js") < html(route).index("/assets/site.js"), route
+    panel = soup("/es/suites/laboral-espana/").select_one('[data-suite="laboral"] [data-suite-form]')
+    assert {"gross", "annualVacation", "terminationType"} <= {node["name"] for node in panel.select("[name]")}
+
+
+# --- Contenido ---------------------------------------------------------------
+
+def test_tables_come_from_the_generator():
+    used = 0
+    for item in TOOLS + GUIDES:
+        for section in item.get("article", []) + item.get("sections", []):
+            if not section.get("table"):
+                continue
+            table = TABLES[section["table"]] if isinstance(section["table"], str) else section["table"]
+            rendered = [[plain(cell.get_text()) for cell in row.select("th,td")] for caption in soup(item["path"]).select("figcaption") if plain(caption.get_text()) == euros(section["caption"]) for row in caption.parent.select("tbody tr")]
+            assert rendered == [[plain(euros(cell)) for cell in row] for row in table["rows"]], (item["id"], section["caption"])
+            used += 1
+    assert used >= 65
+
+
+def test_main_pages_have_enough_original_text():
+    def words(route):
+        page = BeautifulSoup(html(route), "html.parser").select_one("main")
+        for node in page.select("nav, form, .result-panel, .sources, .grupo"):
+            node.decompose()
+        return len(page.get_text(" ", strip=True).split())
+    for guide in MAIN_GUIDES:
+        assert words(guide["path"]) >= 380, (guide["id"], words(guide["path"]))
+    for tool in MAIN_TOOLS:
+        assert words(tool["path"]) >= 300, (tool["id"], words(tool["path"]))
+
+
+def test_no_paragraph_is_repeated_between_main_pages():
+    seen = {}
+    for route in INDEXED:
+        for node in BeautifulSoup(html(route), "html.parser").select("main .article p"):
+            text = " ".join(node.get_text(" ", strip=True).split())
+            if len(text) > 90 and not node.find_parent(class_="affiliate-card"):
+                assert text not in seen or seen[text] == route, (route, seen.get(text), text[:80])
+                seen[text] = route
+
+
+def test_guides_are_complete_articles():
+    for guide in GUIDES:
+        page = soup(guide["path"])
+        kinds = [json.loads(block.string)["@type"] for block in page.select('script[type="application/ld+json"]')]
+        assert "Article" in kinds and "BreadcrumbList" in kinds, guide["id"]
+        assert len(page.select(".tema")) >= 4 and page.select("[data-tool-row]") and page.select_one(".sources a"), guide["id"]
+        if guide in MAIN_GUIDES:
+            assert 3 <= len(page.select(".cifras div")) <= 4, guide["id"]
+
+
+def test_sections_list_their_tools_and_guides():
+    for route, hub in HUBS.items():
+        page = soup(route)
+        assert [row["data-tool-row"] for row in page.select("[data-tool-row]")] == hub["tools"]
+        assert all(TOOL[tool_id]["path"].startswith(route) for tool_id in hub["tools"])
+        assert [row["data-guide-click"] for row in page.select(".tapas [data-guide-click]")] == hub.get("guides", [])
+    listed = {tool_id for hub in HUBS.values() for tool_id in hub["tools"]} | {tool["id"] for tool in TOOLS if tool["category"] == "Empleo"}
+    assert listed == set(TOOL)
+
+
+def test_home_is_visual_and_short():
+    page = soup("/")
+    main = page.select_one("main")
+    assert page.select_one("h1").get_text() == "¿Cuánto valen tus visitas?" and "Calculadoras" in page.title.get_text()
+    assert {"instagram-growth", "youtube-income", "youtube-shorts-income", "tiktok-income", "net-salary"} <= {row["data-tool-row"] for row in main.select("[data-tool-row]")}
+    assert main.select_one("[data-recent-tools]") and "8.000 horas" in plain(main.get_text())
+    # La portada se mira, no se lee: cada cuadro lleva dibujo y pocas palabras.
+    for tile in main.select(".cuadro, .tapa"):
+        assert tile.select_one("img[alt='']") and len(tile.get_text(" ", strip=True).split()) <= 14, tile.get_text()
+    for node in main.select("select"):
+        node.extract()
+    assert len(main.get_text(" ", strip=True).split()) <= 260
+    soup.cache_clear()
+
+
+def test_home_wheel_uses_the_same_figures_as_the_calculators():
+    wheel = soup("/").select_one("[data-mando]")
+    networks = json.loads(wheel["data-mando"])
+    assert set(networks) == {button["data-red"] for button in wheel.select("[data-red]")} == {"youtube", "shorts", "tiktok", "instagram"}
+    countries = {option.get_text(): option["value"] for option in wheel.select("option")}
+    form = {option.get_text(): option["value"].split(":", 1)[1] for option in soup(TOOL["youtube-income"]["path"]).select('select[name="country"] option')}
+    assert countries == {name: value for name, value in form.items() if name in {row[0] for row in TABLES["yt-pais"]["rows"]}}
+    assert plain(wheel.select_one("[data-mando-salida]").get_text()) == euros(next(row[2] for row in TABLES["yt-pais"]["rows"] if row[0] == "España"))
+    assert wheel.select_one("[data-mando-unidad]").get_text() == "euros"
+    for key, tool_id in (("shorts", "youtube-shorts-income"), ("tiktok", "tiktok-income")):
+        fields = [[float(value) for value in node["data-pareja"].split("|")] for node in soup(TOOL[tool_id]["path"]).select('[name="rpmLow"], [name="rpmHigh"]')]
+        assert [networks[key]["rpm"][code] for code in ("EUR", "USD")] == [list(values) for values in zip(*fields)], key
+    assert [f"{text} €" for _, text in networks["instagram"]["tramos"]] == [plain(row[1]) for row in TABLES["ig-tarifas"]["rows"] if " a " in row[0]]
+    for network in networks.values():
+        assert network["pasos"] == sorted(network["pasos"]) and 0 <= network["inicio"] < len(network["pasos"])
+        assert file_for(network["enlace"]).exists() and ("no publica" in network["nota"] or "no lo publica" in network["nota"] or "marcas" in network["nota"])
+    assert not set(networks["tiktok"]["pagan"]) - set(countries)
+
+
+def test_estimates_are_never_presented_as_official():
+    for tool_id in ("youtube-income", "youtube-shorts-income", "tiktok-income", "youtube-rpm-revenue"):
+        text = plain(soup(TOOL[tool_id]["path"]).select_one("main").get_text(" ", strip=True))
+        assert "no publica" in text or "No son datos oficiales" in text, tool_id
+    tiktok = plain(soup(TOOL["tiktok-income"]["path"]).get_text(" ", strip=True))
+    assert "No paga por visitas en España, Argentina, Colombia, Chile, Perú" in tiktok
+
+
+# --- Titular, publicidad y privacidad ----------------------------------------
+
+def test_owner_identity_is_only_on_legal_and_privacy_pages():
+    pattern = re.compile("|".join(re.escape(SITE[key]) for key in ("operator_name", "operator_tax_id", "operator_address")), re.I)
+    kinds = {".html", ".js", ".css", ".json", ".svg", ".txt", ".webmanifest", ".xml"}
+    hits = {path.relative_to(PUBLIC).as_posix() for path in PUBLIC.rglob("*") if path.suffix in kinds and pattern.search(path.read_text(encoding="utf-8"))}
+    assert hits == {"aviso-legal/index.html", "privacidad/index.html"}
+    values = [field.get_text(strip=True) for field in soup("/aviso-legal/").select("dd")]
+    assert values == [SITE[key] for key in ("operator_name", "operator_trade_name", "operator_tax_id", "operator_address", "contact_email")]
+
+
+def test_author_is_shown_only_when_the_owner_sets_it():
+    page = html(GUIDES[0]["path"])
+    if SITE.get("author_name"):
+        assert SITE["author_name"] in page
+    else:
+        assert '"@type":"Person"' not in page and "Por <a" not in page
+
+
+def test_trust_pages_exist_and_are_linked_from_every_footer():
+    routes = ["/sobre-clicivo/", "/metodologia/", "/condiciones-de-uso/", "/publicidad-y-afiliacion/", "/privacidad/", "/cookies/", "/aviso-legal/", "/contacto/"]
+    for route in routes:
+        assert len(soup(route).select_one("main").get_text(" ", strip=True)) > 600, route
+    for route in INDEXED:
+        assert set(routes) <= {link["href"] for link in soup(route).select("footer a")}, route
+
+
+def test_adsense_code_is_ready_but_no_ads_are_served():
+    assert f'google-adsense-account" content="{SITE["adsense_account_id"]}"' in html("/")
+    assert (PUBLIC / "ads.txt").read_text(encoding="utf-8").strip() == f'google.com, {SITE["adsense_publisher_id"]}, DIRECT, f08c47fec0942fa0'
+    for path in HTML_FILES:
+        text = path.read_text(encoding="utf-8")
+        assert "adsbygoogle.js" not in text and "googletagmanager.com/gtag/js" not in text, path
+    assert soup("/privacidad/").select_one('a[href="https://policies.google.com/technologies/partner-sites?hl=es"]')
+
+
+def test_analytics_needs_permission():
+    panel = soup("/").select_one("#cookie-preferences[hidden][data-analytics-id]")
+    assert [button["data-analytics-choice"] for button in panel.select("[data-analytics-choice]")] == ["deny", "allow"]
+    assert soup("/").select_one('footer button[data-cookie-settings][aria-controls="cookie-preferences"]')
+
+
+def test_affiliate_link_is_disclosed_and_limited():
+    found = set()
+    for tool in TOOLS:
+        card = soup(tool["path"]).select_one("aside.affiliate-card")
+        if card:
+            found.add(tool["id"])
+            link = card.select_one('a[data-affiliate="metricool"]')
+            assert link["href"] == SITE["affiliate_url"] and {"sponsored", "noopener"} <= set(link["rel"])
+            assert "puede recibir una comisión" in card.get_text(" ", strip=True) and "Enlace de afiliación" in card.get_text()
+    assert found == {"instagram-growth", "instagram-engagement-followers"}
+
+
+# --- Archivos ----------------------------------------------------------------
+
+def test_assets_are_published_with_one_version():
+    for name in ("logo-mark.svg", "logo-clicivo.svg", "favicon.svg", "favicon-48.png", "apple-touch-icon.png", "styles.css", "site.js", "advanced-tools.js", "suites.js", "nomina.js"):
+        assert (PUBLIC / "assets" / name).exists(), name
+    assert (PUBLIC / "assets/manrope-latin.woff2").read_bytes().startswith(b"wOF2") and (PUBLIC / "assets/manrope-OFL.txt").is_file()
+    assert 'url("manrope-latin.woff2")' in (PUBLIC / "assets/styles.css").read_text(encoding="utf-8")
+    versions = {match for route in INDEXED for match in re.findall(r'/assets/[a-z-]+\.(?:css|js)\?v=([^"]+)"', html(route))}
+    assert versions == {SITE["quality_version"]}
     assert (PUBLIC / "CNAME").read_text().strip() == "clicivo.com"
     assert "Sitemap: https://clicivo.com/sitemap.xml" in (PUBLIC / "robots.txt").read_text()
 
 
-def test_personal_identity_is_only_published_on_legal_and_privacy_pages():
-    settings = json.loads((ROOT / "config/site.json").read_text(encoding="utf-8"))
-    identity = re.compile(re.escape(settings["operator_name"]), re.I)
-    text_types = {".html", ".js", ".css", ".json", ".svg", ".txt", ".webmanifest", ".xml"}
-    hits = {
-        path.relative_to(PUBLIC).as_posix()
-        for path in PUBLIC.rglob("*")
-        if path.is_file() and path.suffix in text_types
-        and identity.search(path.read_text(encoding="utf-8"))
-    }
-    assert hits == {"aviso-legal/index.html", "privacidad/index.html"}
-
-
-def test_new_priority_routes_exist():
-    expansion_routes = {
-        "/es/pdf/unir-dividir/unir-pdf/",
-        "/es/pdf/unir-dividir/dividir-pdf/",
-        "/es/pdf/organizar/organizar-paginas-pdf/",
-        "/es/pdf/convertir/imagenes-a-pdf/",
-        "/es/pdf/convertir/pdf-a-jpg/",
-        "/es/imagenes/optimizar/comprimir-imagenes/",
-        "/es/imagenes/redimensionar/cambiar-tamano-imagen/",
-        "/es/imagenes/convertir/convertir-jpg-png-webp/",
-        "/es/imagenes/editar/recortar-imagen/",
-        "/es/imagenes/privacidad/eliminar-metadatos-exif/",
-        "/es/productividad/texto/contador-palabras-caracteres/",
-        "/es/productividad/texto/conversor-mayusculas-minusculas/",
-        "/es/productividad/texto/comparar-textos/",
-        "/es/productividad/qr/generador-codigo-qr/",
-        "/es/productividad/qr/generador-qr-wifi/",
-    }
-    all_routes = {t["path"] for t in TOOLS}
-    assert expansion_routes <= all_routes
-    assert expansion_routes <= {t["path"] for t in TOOLS if t.get("new")}
-
-
-def test_new_category_routes_exist():
-    for route in ["es/pdf", "es/imagenes", "es/productividad"]:
-        assert (PUBLIC / route / "index.html").exists(), route
-
-
-def test_tool_pages_have_substantial_unique_content():
-    titles = set()
-    for tool in TOOLS:
-        path = PUBLIC / tool["path"].strip("/") / "index.html"
-        soup = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
-        text = " ".join(soup.get_text(" ", strip=True).split())
-        assert len(text) > 1700, (tool["id"], len(text))
-        title = soup.select_one("h1").get_text(" ", strip=True)
-        assert title not in titles
-        titles.add(title)
-        assert len(soup.select(".faq details")) >= 3
-        assert len(soup.select(".related-link")) >= 3
-
-
-def test_legacy_routes_redirect_without_indexing():
-    for route, target in LEGACY_REDIRECT_ROUTES.items():
-        path = PUBLIC / route.strip("/") / "index.html"
-        assert path.exists(), route
-        soup = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
-        robots = soup.select_one('meta[name="robots"]')
-        canonical = soup.select_one('link[rel="canonical"]')
-        assert robots and "noindex" in robots.get("content", "")
-        assert canonical and canonical["href"] == "https://clicivo.com" + target
-        assert soup.select_one('meta[http-equiv="refresh"]')
-
-
-def test_no_internal_seo_notes_or_keyword_lists_are_public():
-    forbidden = ["Prioridad SEO:", "Consultas relacionadas:"]
-    hits = []
-    for path in INDEXABLE_HTML_FILES:
-        text = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser").get_text(" ", strip=True)
-        for phrase in forbidden:
-            if phrase in text:
-                hits.append((str(path.relative_to(PUBLIC)), phrase))
-    assert not hits, hits[:20]
-
-
-def test_trust_and_monetization_pages_exist():
-    routes = [
-        "/sobre-clicivo/", "/metodologia/", "/condiciones-de-uso/",
-        "/publicidad-y-afiliacion/", "/privacidad/", "/cookies/",
-        "/aviso-legal/", "/contacto/",
-    ]
-    for route in routes:
-        path = PUBLIC / route.strip("/") / "index.html"
-        assert path.exists(), route
-        text = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser").get_text(" ", strip=True)
-        assert len(text) > 700, (route, len(text))
-
-
-def test_adsense_verification_and_analytics_preference_in_home():
-    home = (PUBLIC / "index.html").read_text(encoding="utf-8")
-    assert 'google-adsense-account" content="ca-pub-2391387240778857"' in home
-    assert "googletagmanager.com/gtag/js" not in home
-    soup = BeautifulSoup(home, "html.parser")
-    panel = soup.select_one("#cookie-preferences[hidden][data-analytics-id]")
-    assert panel and len(panel.select("[data-analytics-choice]")) == 2
-    assert soup.select_one('button[data-cookie-settings][aria-controls="cookie-preferences"]')
-    assert (PUBLIC / "ads.txt").read_text(encoding="utf-8").strip() == "google.com, pub-2391387240778857, DIRECT, f08c47fec0942fa0"
-
-
-def test_priority_tool_forms_contain_new_fields():
-    expected_fields = {
-        "tiktok-income": {"totalViews", "views", "rpmLow", "rpm", "rpmHigh", "months", "targetIncome"},
-        "tiktok-rpm": {"rewards", "qualifiedViews", "targetViews"},
-        "youtube-income": {"views", "rpmLow", "rpm", "rpmHigh", "months", "targetIncome"},
-        "youtube-rpm-revenue": {"revenue", "views", "targetViews", "targetIncome"},
-        "youtube-cpm": {"cost", "adImpressions", "monetizedPlaybacks", "targetImpressions"},
-        "youtube-shorts-income": {"views", "rpmLow", "rpm", "rpmHigh", "months", "targetIncome"},
-        "net-salary": {"direction", "gross", "payments", "irpf", "ss", "other"},
-        "severance": {"monthly", "salaryDays", "vacationDays", "extraPay", "other", "includeCompensation", "compensation", "deductions"},
-        "marketing-roas-cac": {"spend", "revenue", "customers", "grossMargin", "otherCosts"},
-        "customer-profitability": {"revenue", "customers", "directCosts", "acquisition", "otherCosts"},
-        "vat-calculator": {"direction", "amount", "ratePreset", "customRate"},
-        "percentage-calculator": {"mode", "a", "b"},
-        "date-difference": {"start", "end", "inclusive", "holidays"},
-        "unit-converter": {"dimension", "value", "from", "to"},
-    }
-    for tool_id, names in expected_fields.items():
-        tool = next(t for t in TOOLS if t["id"] == tool_id)
-        soup = BeautifulSoup((PUBLIC / tool["path"].strip("/") / "index.html").read_text(encoding="utf-8"), "html.parser")
-        found = {el.get("name") for el in soup.select("form input[name], form select[name], form textarea[name]")}
-        assert names <= found, (tool_id, names - found)
-
-
-def test_result_actions_and_quality_signals_present():
-    report_categories = {"Redes sociales", "Finanzas", "Negocios", "Empleo"}
-    for tool in TOOLS:
-        soup = BeautifulSoup((PUBLIC / tool["path"].strip("/") / "index.html").read_text(encoding="utf-8"), "html.parser")
-        assert soup.select_one(".js-copy-result")
-        if tool["category"] in report_categories:
-            assert soup.select_one(".js-download-pdf"), tool["id"]
-            assert soup.select_one(".js-download-csv"), tool["id"]
-            assert soup.select_one(".js-copy-client"), tool["id"]
-            assert soup.select_one(".js-save-scenario"), tool["id"]
-            assert soup.select_one(".js-load-scenario"), tool["id"]
-            assert soup.select_one(".js-share-result"), tool["id"]
-            assert "jspdf" in str(soup).lower(), tool["id"]
-        else:
-            assert soup.select_one(".js-print-result"), tool["id"]
-        assert soup.select_one(".editorial-note")
-        assert soup.select_one(".hero-outcome-card")
-        assert not soup.select_one(".benefit-ribbon")
-        assert "Última revisión" in soup.get_text(" ", strip=True)
-
-
-def test_every_tool_has_persuasive_unique_copy_fields():
-    hooks=set()
-    benefits=set()
-    for tool in TOOLS:
-        assert 25 <= len(tool.get("hook", "")) <= 120, tool["id"]
-        assert 25 <= len(tool.get("benefit_heading", "")) <= 100, tool["id"]
-        assert len(tool.get("benefit_copy", "")) >= 70, tool["id"]
-        assert tool["hook"] not in hooks, tool["id"]
-        assert tool["benefit_heading"] not in benefits, tool["id"]
-        hooks.add(tool["hook"])
-        benefits.add(tool["benefit_heading"])
-
-
-def test_homepage_uses_real_task_first_value_proposition():
-    soup=BeautifulSoup((PUBLIC / "index.html").read_text(encoding="utf-8"), "html.parser")
-    text=soup.get_text(" ", strip=True)
-    assert "Herramientas online gratuitas para calcular, convertir y crear" in text
-    assert soup.select_one(".home-search")
-    assert soup.select_one(".home-quick-panel")
-    assert len(soup.select("[data-home-quick]")) >= 5
-    assert "1.248 €" not in text
-    assert "archivos guardados" not in text
-    assert "Resultados que puedes reutilizar" in text
-
-
-def test_september_data_led_routes_and_interpretation():
-    routes={
-        "/es/youtube/monetizacion/calculadora-cpm-youtube/",
-        "/es/tiktok/monetizacion/calculadora-rpm-tiktok/",
-    }
-    all_routes={t["path"] for t in TOOLS}
-    assert routes <= all_routes
-    for route in routes:
-        assert (PUBLIC / route.strip("/") / "index.html").exists()
-    for tool_id in ["instagram-growth","youtube-rpm-revenue","youtube-income","youtube-shorts-income","tiktok-income","youtube-cpm","tiktok-rpm"]:
-        tool=next(t for t in TOOLS if t["id"]==tool_id)
-        soup=BeautifulSoup((PUBLIC / tool["path"].strip("/") / "index.html").read_text(encoding="utf-8"),"html.parser")
-        assert soup.select_one(".interpretation-card"), tool_id
-        assert len(soup.select(".interpretation-item")) >= 3, tool_id
-
-def test_mobile_first_and_measurement_hooks_present():
-    css=(PUBLIC / "assets/styles.css").read_text(encoding="utf-8")
-    js=(PUBLIC / "assets/site.js").read_text(encoding="utf-8")
-    assert "calculator .form-actions{position:sticky" in css
-    assert "time_to_result_ms" in js
-    assert "result_view" in js
-    assert "home_search_submit" in js
-    assert "scroll_depth" in js
-
-
-def test_september_complete_routes_exist():
-    routes={
-        "/es/negocios/marketing/calculadora-roas-cac/",
-        "/es/negocios/clientes/calculadora-beneficio-por-cliente/",
-        "/es/negocios/fiscalidad/calculadora-iva/",
-        "/es/productividad/calculos-rapidos/calculadora-porcentajes/",
-        "/es/productividad/calculos-rapidos/dias-entre-fechas/",
-        "/es/productividad/calculos-rapidos/conversor-unidades/",
-    }
-    assert routes <= {t["path"] for t in TOOLS}
-    for route in routes:
-        assert (PUBLIC / route.strip("/") / "index.html").exists()
-
-
-def test_editorial_guides_exist_and_are_substantial():
-    assert len(GUIDES) >= 12
-    assert (PUBLIC / "es" / "guias" / "index.html").exists()
-    for guide in GUIDES:
-        path=PUBLIC / guide["path"].strip("/") / "index.html"
-        assert path.exists(), guide["id"]
-        soup=BeautifulSoup(path.read_text(encoding="utf-8"),"html.parser")
-        text=" ".join(soup.get_text(" ",strip=True).split())
-        assert len(text) > 1800, (guide["id"],len(text))
-        ld=" ".join(x.get_text(" ",strip=True) for x in soup.select('script[type="application/ld+json"]'))
-        assert 'Article' in ld, guide["id"]
-        assert len(soup.select('.guide-section')) >= 4, guide["id"]
-        assert soup.select('.tool-card'), guide["id"]
-
-
-def test_homepage_has_guides_and_local_retention_area():
-    soup=BeautifulSoup((PUBLIC / "index.html").read_text(encoding="utf-8"),"html.parser")
-    assert soup.select_one('[data-recent-section]')
-    assert soup.select_one('[data-recent-tools]')
-    assert len(soup.select('.guide-card')) >= 4
-    assert soup.select_one('a[href="/es/guias/"]')
-
-
-def test_retention_and_measurement_javascript_present():
-    js=(PUBLIC / "assets/site.js").read_text(encoding="utf-8")
-    for token in [
-        "clicivo:favorites:v1", "clicivo:recent:v1", "clicivo:scenario:v1:",
-        "result_csv_download", "scenario_save", "scenario_load", "result_share",
-        "favorite_tool", "guide_click", "web_vitals"
-    ]:
-        assert token in js
-    for tool_id in ["marketing-roas-cac","customer-profitability","vat-calculator","percentage-calculator","date-difference","unit-converter"]:
-        assert f"case '{tool_id}'" in js
-
-
-def test_affiliate_pilot_is_disclosed_and_limited_to_instagram_analytics():
-    affiliate_tools = set()
-    for tool in TOOLS:
-        page = BeautifulSoup((PUBLIC / tool["path"].strip("/") / "index.html").read_text(encoding="utf-8"), "html.parser")
-        affiliate = page.select_one("aside.affiliate-card")
-        if affiliate:
-            affiliate_tools.add(tool["id"])
-            link = affiliate.select_one('a[data-affiliate="metricool"]')
-            assert link["href"] == "https://i.mtr.cool/clicivo"
-            assert "sponsored" in link["rel"] and "noopener" in link["rel"]
-            assert "puede recibir una comisión" in affiliate.get_text(" ", strip=True)
-    assert affiliate_tools == {"instagram-growth", "instagram-engagement-followers"}
-
-
-def test_homepage_exact_five_priority_quick_links_and_no_fake_dashboard():
-    soup=BeautifulSoup((PUBLIC / "index.html").read_text(encoding="utf-8"),"html.parser")
-    text=soup.get_text(" ",strip=True)
-    assert "Herramientas online gratuitas para calcular, convertir y crear" in text
-    links={x.get("data-home-quick"):x.get("href") for x in soup.select("[data-home-quick]")}
-    assert len(links)==5
-    assert set(links)=={"instagram-growth","youtube-income","severance","image-resize","pdf-organize"}
-    assert "1.248 €" not in text and "0 archivos guardados" not in text
-
-
-def test_priority_titles_and_canonical_urls():
-    expected={
-        "instagram-growth":"Calculadora de crecimiento de seguidores de Instagram | Proyección gratis",
-        "youtube-rpm-revenue":"Calculadora RPM YouTube y comparador de ingresos",
-        "youtube-shorts-income":"YouTube Shorts: cuánto paga por visitas | Calculadora",
-        "youtube-income":"Cuánto paga YouTube por visitas | Calculadora de ingresos",
-        "youtube-watch-hours":"Calculadora de horas de YouTube y meta de 4.000 horas",
-    }
-    for tool_id,title_fragment in expected.items():
-        tool=next(t for t in TOOLS if t["id"]==tool_id)
-        soup=BeautifulSoup((PUBLIC / tool["path"].strip("/") / "index.html").read_text(encoding="utf-8"),"html.parser")
-        assert title_fragment in soup.title.get_text(" ",strip=True)
-        assert soup.select_one("h1")
-        assert soup.select_one('link[rel="canonical"]')["href"]=="https://clicivo.com"+tool["path"]
-
-
-def test_priority_product_upgrades_are_real_functions_not_only_copy():
-    js=(PUBLIC / "assets/site.js").read_text(encoding="utf-8")
-    advanced=(PUBLIC / "assets/advanced-tools.js").read_text(encoding="utf-8")
-    assert "Tabla completa de amortización" in js
-    assert "Sensibilidad de la cotización" in js
-    assert "Escenarios de precio por margen" in js
-    assert "Ritmo mensual orientativo" in js
-    assert "image-compare" in advanced
-    for tool_id in ["image-resize","image-compress","severance","employer-cost","mortgage","personal-loan","vacation-days","profit-margin"]:
-        tool=next(t for t in TOOLS if t["id"]==tool_id)
-        assert len(tool.get("interpretation",[]))>=3, tool_id
-
-
-def test_integrated_suites_exist_and_are_functional_products():
-    routes=["/es/suites/","/es/suites/creadores/","/es/suites/laboral-espana/","/es/suites/pdf-imagenes/"]
-    for route in routes:
-        assert (PUBLIC / route.strip("/") / "index.html").exists(),route
-    creators=BeautifulSoup((PUBLIC/"es/suites/creadores/index.html").read_text(encoding="utf-8"),"html.parser")
-    labor=BeautifulSoup((PUBLIC/"es/suites/laboral-espana/index.html").read_text(encoding="utf-8"),"html.parser")
-    files=BeautifulSoup((PUBLIC/"es/suites/pdf-imagenes/index.html").read_text(encoding="utf-8"),"html.parser")
-    assert creators.select_one('[data-suite-form]') and creators.select_one('[name="ytViews"]') and creators.select_one('[name="ttViews"]') and creators.select_one('[name="igInitial"]')
-    assert labor.select_one('[name="gross"]') and labor.select_one('[name="annualVacation"]') and labor.select_one('[name="terminationType"]')
-    assert files.select_one('[name="pdfFile"]') and files.select_one('[name="imageFiles"]') and len(files.select('[data-pdf-action]'))>=3 and len(files.select('[data-image-action]'))>=3
-    suite_js=(PUBLIC/"assets/suites.js").read_text(encoding="utf-8")
-    for token in ["suite_start","suite_complete","suite_pdf_download","pdfExtract","imageProcess"]:
-        assert token in suite_js
-
-
-def test_shorts_guide_and_editorial_transparency_present():
-    assert any(g["id"]=="ingresos-youtube-shorts" for g in GUIDES)
-    guide=PUBLIC/"es/guias/ingresos-youtube-shorts/index.html"
-    assert guide.exists()
-    for tool in TOOLS:
-        soup=BeautifulSoup((PUBLIC/tool["path"].strip("/")/"index.html").read_text(encoding="utf-8"),"html.parser")
-        assert soup.select_one('.source-list + p a[href="/metodologia/"]'), tool["id"]
-
-
-def test_mobile_390_430_css_and_horizontal_table_protection():
-    css=(PUBLIC/"assets/styles.css").read_text(encoding="utf-8")
-    assert "@media(max-width:430px)" in css
-    assert "@media(max-width:390px)" in css
-    assert ".data-table{min-width:" in css
-    assert ".suite-workspace{grid-template-columns:1fr}" in css
-
-
-def test_unit_converter_has_distinct_intent_and_dynamic_units():
-    tool=next(t for t in TOOLS if t["id"]=="unit-converter")
-    assert tool["path"]=="/es/productividad/calculos-rapidos/conversor-unidades/"
-    js=(PUBLIC/"assets/site.js").read_text(encoding="utf-8")
-    assert "case 'unit-converter'" in js
-    assert "UNIT_GROUPS" in js
-    assert "js-swap-units" in (PUBLIC/tool["path"].strip("/")/"index.html").read_text(encoding="utf-8")
-
-
-def test_recovery_thin_collections_are_not_search_inventory():
-    # One-tool subcategories redirect to the useful tool; two-tool navigation pages are noindex.
-    for path in HTML_FILES:
-        route=route_for_file(path)
-        soup=BeautifulSoup(path.read_text(encoding="utf-8"),"html.parser")
-        if route in {"/es/empleo/vacaciones/","/es/empleo/salarios/","/es/imagenes/redimensionar/"}:
-            robots=soup.select_one('meta[name="robots"]')
-            assert robots and "noindex" in robots.get("content","")
-    tree=ET.parse(PUBLIC/"sitemap.xml")
-    ns={"s":"http://www.sitemaps.org/schemas/sitemap/0.9"}
-    locs={node.text for node in tree.findall("s:url/s:loc",ns)}
-    assert "https://clicivo.com/es/empleo/vacaciones/" not in locs
-    assert "https://clicivo.com/es/imagenes/redimensionar/" not in locs
-
-
-def test_advertising_runtime_stays_off_during_site_review():
-    for path in HTML_FILES:
-        text=path.read_text(encoding="utf-8")
-        assert "adsbygoogle.js" not in text, path
-        assert "mensaje europeo de google" not in text.lower(), path
-        assert "cuando esté publicado" not in text.lower(), path
-
-
-def test_sitemap_uses_route_specific_lastmod():
-    text=(PUBLIC/"sitemap.xml").read_text(encoding="utf-8")
-    assert "<changefreq>" not in text and "<priority>" not in text
-    assert "<loc>https://clicivo.com/metodologia/</loc><lastmod>2026-09-13</lastmod>" in text
-    assert "<loc>https://clicivo.com/cookies/</loc><lastmod>2026-12-05</lastmod>" in text
-
-
-def test_recovery_removes_repeated_tool_boilerplate():
-    for tool in TOOLS:
-        text=(PUBLIC/tool["path"].strip("/")/"index.html").read_text(encoding="utf-8")
-        assert "Responsabilidad editorial de esta herramienta" not in text
-        assert "benefit-ribbon" not in text
-        assert "política de correcciones de Clicivo" in text
-
-
-def test_november_home_catalog_visible_before_secondary_content():
-    soup=BeautifulSoup((PUBLIC/'index.html').read_text(encoding='utf-8'), 'html.parser')
-    sections=soup.select('main > section')
-    catalog=next(i for i,sec in enumerate(sections) if sec.get('id')=='herramientas')
-    suite=next(i for i,sec in enumerate(sections) if 'suite-home-section' in sec.get('class',[]))
-    assert catalog == 1
-    assert catalog < suite
-    assert len(soup.select('.catalog-first [data-tool-card]')) == 50
-    assert soup.select_one('[data-expand-catalog]')
-    assert soup.select_one('[data-catalog-count][aria-live="polite"]')
-    assert soup.select_one('[data-clear-search]')
-
-
-def test_november_quality_changes_without_index_loss():
-    assert len(TOOLS) == 50
-    for tool_id in ('instagram-growth','instagram-engagement-followers','instagram-fonts','youtube-rpm-revenue','youtube-shorts-income','youtube-income'):
-        tool=next(x for x in TOOLS if x['id']==tool_id)
-        soup=BeautifulSoup((PUBLIC/tool['path'].strip('/')/'index.html').read_text(encoding='utf-8'), 'html.parser')
-        assert len(soup.select('.case-study')) == 2
-        assert tool['reviewed'] >= '2026-11-06'
-        assert soup.select_one('link[rel="canonical"]')['href'] == 'https://clicivo.com' + tool['path']
-    sitemap=(PUBLIC/'sitemap.xml').read_text(encoding='utf-8')
-    assert sitemap.count('<url>') == 92
-    assert '<lastmod>2026-12-05</lastmod>' in sitemap
-    assert '<lastmod>2026-09-13</lastmod>' in sitemap
-
-
-def test_november_catalog_search_and_cache_busting():
-    js=(PUBLIC/'assets/site.js').read_text(encoding='utf-8')
-    html=(PUBLIC/'index.html').read_text(encoding='utf-8')
-    assert 'input[name="q"]' in js
-    assert "every(token => searchable.includes(token))" in js
-    assert "card.hidden = !show" in js
-    assert 'href="/assets/styles.css?v=2026.12.05-diseno"' in html
-    assert 'src="/assets/site.js?v=2026.12.05-diseno"' in html
-
-
-def test_legal_data_and_local_font_are_published():
-    settings = json.loads((ROOT / "config/site.json").read_text(encoding="utf-8"))
-    notice = BeautifulSoup((PUBLIC / "aviso-legal/index.html").read_text(encoding="utf-8"), "html.parser")
-    values = [field.get_text(strip=True) for field in notice.select(".operator-details dd")]
-    assert values == [settings[key] for key in ("operator_name", "operator_trade_name", "operator_tax_id", "operator_address", "contact_email")]
-    home = (PUBLIC / "index.html").read_text(encoding="utf-8")
-    assert settings["operator_tax_id"] not in home
-    assert settings["operator_name"] not in home
-    privacy = BeautifulSoup((PUBLIC / "privacidad/index.html").read_text(encoding="utf-8"), "html.parser")
-    assert settings["operator_name"] in privacy.get_text(" ", strip=True)
-    assert settings["operator_trade_name"] in privacy.get_text(" ", strip=True)
-    assert privacy.select_one('a[href="https://policies.google.com/technologies/partner-sites?hl=es"]')
-    assert (PUBLIC / "assets/manrope-latin.woff2").read_bytes().startswith(b"wOF2")
-    assert (PUBLIC / "assets/manrope-OFL.txt").is_file()
-
-
-def test_curated_collections_offer_distinct_examples_and_link_to_their_tools():
-    collections = json.loads((ROOT / "content/collections.json").read_text(encoding="utf-8"))
-    tools_by_id = {tool["id"]: tool for tool in TOOLS}
-    guides_by_id = {guide["id"]: guide for guide in GUIDES}
-    sitemap = (PUBLIC / "sitemap.xml").read_text(encoding="utf-8")
-    site_date = json.loads((ROOT / "config/site.json").read_text(encoding="utf-8"))["site_review_date"]
-    examples = set()
-    assert len(collections) == 9
-    for route, editorial in collections.items():
-        page = BeautifulSoup((PUBLIC / route.strip("/") / "index.html").read_text(encoding="utf-8"), "html.parser")
-        overview = page.select_one(".collection-guide")
-        assert page.select_one('link[rel="canonical"]')["href"] == "https://clicivo.com" + route
-        assert page.select_one('meta[name="robots"]')["content"].startswith("index,follow")
-        reviewed = editorial.get("reviewed", site_date)
-        assert f"<loc>https://clicivo.com{route}</loc><lastmod>{reviewed}</lastmod>" in sitemap
-        assert overview.select_one("h2").get_text(strip=True) == editorial["heading"]
-        links = overview.select(".collection-choice a[data-related-tool]")
-        assert len(links) == len(editorial["choices"])
-        for choice, link in zip(editorial["choices"], links, strict=True):
-            tool = tools_by_id[choice["tool"]]
-            assert link["href"] == tool["path"]
-            assert tool["path"].startswith(route)
-        if "guide" in editorial:
-            assert overview.select_one("a[data-guide-click]")["href"] == guides_by_id[editorial["guide"]]["path"]
-        if "catalog" in editorial:
-            assert [card["data-tool-card"] for card in page.select('#tool-grid [data-tool-card]')] == editorial["catalog"]
-            assert overview.select_one(f'a[href="{editorial["related_collection"]}"]')
-        example = overview.select_one(".collection-example p").get_text(strip=True)
-        assert example == editorial["example"]
-        assert example not in examples
-        examples.add(example)
-
-
-def test_instagram_growth_keeps_the_calculator_and_adds_a_separate_history_form():
-    tool = next(item for item in TOOLS if item["id"] == "instagram-growth")
-    page = BeautifulSoup((PUBLIC / tool["path"].strip("/") / "index.html").read_text(encoding="utf-8"), "html.parser")
-    assert page.select_one('.tool-form[data-tool="instagram-growth"]')
-    assert page.select_one('#historial form[data-growth-history] textarea[aria-describedby="growth-history-format"]')
-    assert page.select_one("#historial [data-growth-export]")
-    assert page.select_one('a[href="#historial"]')
-    assert page.select_one('link[rel="canonical"]')["href"] == "https://clicivo.com" + tool["path"]
-
-
-def test_youtube_rpm_keeps_the_calculator_and_adds_period_comparison():
-    path = PUBLIC / "es/youtube/monetizacion/calcular-rpm-youtube/index.html"
-    page = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
-    assert page.select_one('.tool-form[data-tool="youtube-rpm-revenue"]')
-    form = page.select_one("#comparar-periodos form[data-youtube-comparison]")
-    assert {control["name"] for control in form.select("input, select")} == {
-        "baseViews", "baseRevenue", "currentViews", "currentRevenue", "currency",
-    }
-    assert form.select_one("[data-comparison-export]")
-    assert page.select_one('a[href="#comparar-periodos"]')
-
-
-def test_pdf_split_does_not_preselect_invalid_pages_for_short_documents():
-    path = PUBLIC / "es/pdf/unir-dividir/dividir-pdf/index.html"
-    page = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
-    form = page.select_one('.tool-form[data-tool="pdf-split"]')
-    assert form.select_one('[name="ranges"]')["value"] == ""
-    assert form.select_one('[data-pdf-example][type="button"]')
-    assert form.select_one('[data-pdf-file-status][role="status"]')
-
-
-def test_every_tool_has_a_distinct_practical_check():
-    checks = set()
-    for tool in TOOLS:
-        page = BeautifulSoup((PUBLIC / tool["path"].strip("/") / "index.html").read_text(encoding="utf-8"), "html.parser")
-        rendered = page.select_one("[data-usage-tip]").get_text(strip=True)
-        assert rendered == tool["usage_tip"]
-        assert rendered not in checks
-        assert "Clicivo permite guardar el escenario en este navegador" not in page.get_text()
-        checks.add(rendered)
-
-
-def test_youtube_view_presets_and_existing_canonical_urls():
-    for tool in (tool for tool in TOOLS if tool.get("view_presets")):
-        page = BeautifulSoup((PUBLIC / tool["path"].strip("/") / "index.html").read_text(encoding="utf-8"), "html.parser")
-        assert page.select_one('link[rel="canonical"]')["href"] == "https://clicivo.com" + tool["path"]
-        assert page.select_one("[data-view-presets]").has_attr("hidden")
-        assert [int(button["data-view-preset"]) for button in page.select("[data-view-preset]")] == tool["view_presets"]
-        assert page.select_one('input[name="views"]')
-        assert page.select_one('meta[name="robots"]')["content"].startswith("index,follow")
+def test_logo_is_the_original_one():
+    """El logotipo del titular no se toca: la C con el degradado de azul a turquesa y el nombre al lado."""
+    mark = (PUBLIC / "assets/logo-mark.svg").read_text(encoding="utf-8")
+    assert 'd="M49 16A23 23 0 1 0 49 48"' in mark and 'stop-color="#2657d8"' in mark and 'stop-color="#12b8b0"' in mark and 'stroke-width="11"' in mark
+    assert mark == (PUBLIC / "assets/favicon.svg").read_text(encoding="utf-8")
+    for route in INDEXED:
+        for brand in soup(route).select(".brand"):
+            assert brand.select_one("img")["src"] == "/assets/logo-mark.svg" and brand.get_text(strip=True) == "Clicivo", route
+
+
+def test_every_drawing_exists_and_is_light():
+    used = {image["src"] for route in ROUTES for image in soup(route).select('img[src^="/assets/3d/"]')}
+    assert len(used) > 30
+    for source in used:
+        data = (PUBLIC / source.lstrip("/")).read_bytes()
+        assert data[8:12] == b"WEBP" and len(data) < 45_000, (source, len(data))
+    for route in INDEXED:
+        for image in soup(route).select("main img"):
+            assert image.has_attr("width") and image.has_attr("height") and image.has_attr("alt"), route
+
+
+def test_every_class_in_the_pages_has_a_style():
+    css = (PUBLIC / "assets/styles.css").read_text(encoding="utf-8")
+    known = set(re.findall(r"\.([a-zA-Z][\w-]*)", css))
+    used = {name for route in ROUTES for node in soup(route).select("[class]") for name in node["class"]}
+    # Clases que solo sirven para encontrar el elemento desde el código.
+    hooks = {name for name in used if name.startswith("js-")} | {"tool-form", "calculator", "growth-history", "text", "rango", "fields", "field", "result-subheading", "dato"}
+    assert not used - known - hooks, sorted(used - known - hooks)
+
+
+@pytest.mark.parametrize("event", ["tool_view", "tool_complete", "time_to_result_ms", "result_share", "result_pdf_download", "result_csv_download", "history_add", "history_reminder", "wheel_use", "scroll_depth", "web_vitals"])
+def test_measurement_events_are_present(event):
+    assert event in (PUBLIC / "assets/site.js").read_text(encoding="utf-8")

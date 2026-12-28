@@ -2,3 +2,5 @@ __pycache__/
 .pytest_cache/
 .venv/
 .DS_Store
+scripts/dibujos/out/
+scripts/dibujos/manrope-800.ttf

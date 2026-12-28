@@ -1,11 +1,261 @@
 [
   {
+    "id": "requisitos-youtube-2027",
+    "path": "/es/guias/requisitos-monetizar-youtube-2027/",
+    "group": "creators",
+    "featured": true,
+    "short_title": "Requisitos de YouTube 2027",
+    "title": "Requisitos para monetizar en YouTube en 2027",
+    "seo_title": "Requisitos para monetizar en YouTube en 2027: 8.000 horas",
+    "description": "Desde el 1 de febrero de 2027 YouTube pide 8.000 horas o 20 millones de visitas de Shorts. Qué cambia, qué plazos hay y qué hacer si ya cobras.",
+    "sections": [
+      {
+        "heading": "Los requisitos, antes y después",
+        "table": "yt-requisitos",
+        "caption": "Programa para Partners de YouTube",
+        "after_table": [
+          "Hacen falta los suscriptores y una de las otras dos cosas: horas o Shorts. No se suman. Con 5.000 horas y 12 millones de visitas de Shorts, desde febrero no entras por ninguno de los dos caminos.",
+          "Las horas son de vídeos públicos en los últimos 365 días. Los Shorts no suman horas."
+        ]
+      },
+      {
+        "heading": "El primer nivel no cambia",
+        "paragraphs": [
+          "Con 500 suscriptores y 3.000 horas en un año, o 3 millones de visitas de Shorts en 90 días, puedes activar las membresías, el Super Chat y las compras. Los anuncios no entran en este nivel.",
+          "Si estás lejos de 8.000 horas, es la forma más rápida de empezar a cobrar algo: 50 miembros que pagan 2 € al mes son 100 € antes de la parte de YouTube."
+        ]
+      },
+      {
+        "heading": "Si estás cerca de las 4.000 horas",
+        "paragraphs": [
+          "Tienes hasta el 31 de enero de 2027 para llegar y enviar la solicitud. YouTube no aclara qué pasará con las solicitudes que sigan sin respuesta el 1 de febrero, así que no lo dejes para el último día.",
+          "Haz la cuenta de lo que te falta. Si te quedan 300 horas y cada visita deja 4 minutos, necesitas 4.500 visitas. Un directo de dos horas con 40 personas suma 80 horas de una vez."
+        ]
+      },
+      {
+        "heading": "Si estás lejos",
+        "paragraphs": [
+          "Tu meta son 8.000 horas en un año. La cifra de visitas depende de los minutos que la gente ve."
+        ],
+        "table": "youtube-horas",
+        "caption": "Visitas que hacen falta según los minutos vistos de media",
+        "after_table": [
+          "Pasar de 3 a 4 minutos de media ahorra 40.000 visitas. La [calculadora de horas](/es/youtube/monetizacion/horas-visualizacion-youtube/) te dice cuánto te falta con tus datos."
+        ]
+      },
+      {
+        "heading": "Si tu canal ya cobra",
+        "bullets": [
+          "**Acepta las condiciones nuevas** en YouTube Studio antes del 31 de enero de 2027. Si no lo haces, dejas de ingresar por esas funciones hasta que las aceptes.",
+          "**No te echan por no tener 8.000 horas.** La cifra nueva es para quien pide entrar.",
+          "**Mantén el canal activo.** Vale con una de estas cosas: 1.000 horas en 365 días, 1 millón de visitas de Shorts en 90 días, o publicar 2 vídeos largos o 5 Shorts cada 90 días.",
+          "**Los Shorts cambian.** Para cobrarlos harán falta 10 millones de visitas válidas en 90 días. Si bajas de ahí, sigues cobrando por los vídeos largos."
+        ]
+      },
+      {
+        "heading": "Cuánto vas a ganar cuando entres",
+        "paragraphs": [
+          "Con 8.000 horas repartidas en un año y 4 minutos por visita, tu canal tiene unas 10.000 visitas al mes. Son entre {14 y 36 € al mes con público de España, y entre 2,50 y 10 € con público de México|15 y 39 dólares al mes con público de España, y entre 3 y 11 con público de México}. El programa es el principio, no el sueldo.",
+          "Mira la tabla completa en [cuánto paga YouTube](/es/youtube/monetizacion/ingresos-youtube/)."
+        ]
+      }
+    ],
+    "faqs": [
+      [
+        "¿Me echan del programa si no llego a 8.000 horas?",
+        "No. La cifra nueva es para quien solicite entrar desde el 1 de febrero de 2027. A los canales que ya están dentro les afecta el cambio de los Shorts y tienen que aceptar las condiciones nuevas."
+      ],
+      [
+        "¿Puedo sumar horas y Shorts?",
+        "No. Son dos caminos distintos y tienes que completar uno de los dos."
+      ],
+      [
+        "¿Las horas caducan?",
+        "Sí. Solo cuentan las de los últimos 365 días."
+      ],
+      [
+        "¿Necesito una cuenta de AdSense?",
+        "Sí, para que Google te pague. Se crea o se vincula desde YouTube Studio al pedir la entrada."
+      ],
+      [
+        "¿Valen las visitas compradas?",
+        "No. YouTube las descarta y puede cerrar el canal."
+      ]
+    ],
+    "tool_ids": [
+      "youtube-watch-hours",
+      "youtube-income",
+      "youtube-shorts-income"
+    ],
+    "related": [
+      "ingresos-youtube-shorts",
+      "rpm-cpm-youtube"
+    ],
+    "sources": [
+      [
+        "Ayuda de YouTube: cambios en el Programa para Partners",
+        "https://support.google.com/youtube/answer/12843009?hl=es"
+      ],
+      [
+        "YouTube: novedades del programa para 2027",
+        "https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/"
+      ],
+      [
+        "YouTube: Programa para Partners",
+        "https://support.google.com/youtube/answer/72851?hl=es"
+      ]
+    ],
+    "reviewed": "2026-12-28",
+    "cifras": [
+      [
+        "4.000 horas",
+        "Hasta el 31 de enero, con 1.000 suscriptores. O 10 millones de visitas de Shorts."
+      ],
+      [
+        "8.000 horas",
+        "Desde el 1 de febrero. O 20 millones de visitas de Shorts."
+      ],
+      [
+        "31 de enero",
+        "Último día para aceptar las condiciones nuevas si ya cobras."
+      ]
+    ],
+    "intro": "El 1 de febrero dobla lo que pide para cobrar por anuncios."
+  },
+  {
+    "id": "cuanto-paga-instagram",
+    "path": "/es/guias/cuanto-paga-instagram/",
+    "group": "creators",
+    "featured": true,
+    "short_title": "Cuánto paga Instagram",
+    "title": "¿Cuánto paga Instagram por visitas?",
+    "seo_title": "Cuánto paga Instagram por 1.000 visitas y por seguidores",
+    "description": "Instagram no paga por visitas ni por seguidores. Paga casi un céntimo (0,01 dólares) por cada Estrella de los regalos, y el resto llega de las marcas.",
+    "sections": [
+      {
+        "heading": "Por qué no paga por visitas",
+        "paragraphs": [
+          "YouTube comparte con el canal el dinero de los anuncios. Instagram no lo hace con los que salen entre los Reels. Por eso no hay un RPM de Instagram ni una cifra por 1.000 visitas, aunque muchas webs la inventen.",
+          "Existen bonos que premian a algunas cuentas, pero son por invitación e Instagram no publica cuánto da. Si te llega uno, lo verás en el panel para profesionales."
+        ]
+      },
+      {
+        "heading": "Lo que dejan los regalos en Reels",
+        "paragraphs": [
+          "Tu público compra Estrellas y te las manda en forma de regalo. Instagram te paga 0,01 dólares por cada {una, algo menos de un céntimo de euro|una}."
+        ],
+        "table": "ig-estrellas",
+        "caption": "Lo que cobras por las Estrellas",
+        "after_table": [
+          "Para recibirlos necesitas 18 años, 500 seguidores, una cuenta profesional y cumplir las normas de monetización. Funciona en España, México, Argentina, Chile, Colombia y Perú, entre otros países. En la mayoría de las formas de cobro el dinero llega cuando juntas {25 dólares, unos 23 €|25 dólares}."
+        ]
+      },
+      {
+        "heading": "Lo que pagan las marcas según tus seguidores",
+        "paragraphs": [
+          "Es la fuente principal para casi todos. No hay tarifa oficial; estos son los rangos orientativos que recoge Shopify para 2026."
+        ],
+        "table": "ig-tarifas",
+        "caption": "Precio orientativo de una publicación patrocinada",
+        "after_table": [
+          "Con los mismos seguidores, el tema cambia mucho el precio. Un perfil de 5.000 seguidores puede cobrar 50 € por un Reel y otro que habla de finanzas, 300 €."
+        ]
+      },
+      {
+        "heading": "Cómo poner tu precio",
+        "steps": [
+          "Apunta las visitas de tus diez últimos Reels y quédate con la media. La marca paga por que la vean, no por tu número de seguidores.",
+          "Decide cuánto pides por cada 1.000 visitas. Si son 15 € y tus Reels hacen 8.000, son 120 €.",
+          "Suma aparte lo que da más trabajo o más derechos: repetir el vídeo, usarlo en anuncios de la marca o no trabajar con su competencia.",
+          "Enseña tu [engagement](/es/instagram/analitica/engagement-instagram-seguidores/). Una cuenta pequeña con un 3 % suele convencer más que una grande con un 0,2 %."
+        ]
+      },
+      {
+        "heading": "Instagram, TikTok o YouTube: quién paga por visitas",
+        "table": "pago-redes",
+        "caption": "Lo que paga cada red por 1.000 visitas",
+        "after_table": [
+          "Si quieres cobrar por visitas en español, el camino es YouTube con vídeos largos. Mira los [requisitos de 2027](/es/guias/requisitos-monetizar-youtube-2027/) y [cuánto paga](/es/youtube/monetizacion/ingresos-youtube/)."
+        ]
+      },
+      {
+        "heading": "Suscripciones y afiliación",
+        "bullets": [
+          "**Suscripciones.** Tus seguidores pagan una cuota al mes por contenido solo para ellos. El precio lo pones tú. Con 40 personas a 3 € son 120 € al mes antes de comisiones.",
+          "**Afiliación.** Recomiendas un producto y cobras un porcentaje de cada venta. Tienes que avisar de que es publicidad.",
+          "**Lo tuyo.** Un curso, una consulta o un producto propio deja más por cliente que cualquiera de las anteriores."
+        ]
+      }
+    ],
+    "faqs": [
+      [
+        "¿Cuánto paga Instagram por 1 millón de visitas?",
+        "Nada de forma directa. Un Reel con un millón de visitas puede dejar regalos de tu público o atraer a una marca, pero Instagram no ingresa nada por las visitas."
+      ],
+      [
+        "¿Cuánto se gana con 10.000 seguidores?",
+        "Instagram no paga por tenerlos. Una marca suele pagar alrededor de 100 € por publicación con ese tamaño, según las tablas de 2026."
+      ],
+      [
+        "¿Instagram paga en España o en México?",
+        "Los regalos funcionan en los dos países. El pago por visitas, en ninguno."
+      ],
+      [
+        "¿Qué son los bonos de Instagram?",
+        "Pagos por invitación que premian el rendimiento de Reels, carruseles o fotos durante un tiempo. No se solicitan."
+      ],
+      [
+        "¿Cuántos seguidores hacen falta para ganar dinero?",
+        "500 para los regalos. Con marcas no hay un mínimo oficial; las tablas de precios de 2026 empiezan también en 500."
+      ]
+    ],
+    "tool_ids": [
+      "instagram-engagement-followers",
+      "instagram-growth",
+      "youtube-income",
+      "tiktok-income"
+    ],
+    "related": [
+      "que-engagement-es-bueno",
+      "requisitos-youtube-2027"
+    ],
+    "sources": [
+      [
+        "Instagram: cómo ganar dinero con los regalos",
+        "https://help.instagram.com/738469380549477"
+      ],
+      [
+        "Shopify: precios de influencers en 2026",
+        "https://www.shopify.com/es/blog/precios-de-influencers"
+      ],
+      [
+        "Influee: precios de influencers en Instagram",
+        "https://influee.co/es/blog/instagram-influencer-pricing"
+      ]
+    ],
+    "reviewed": "2026-12-28",
+    "cifras": [
+      [
+        "{0 €|0 US$}",
+        "Por mil visitas o por un millón."
+      ],
+      [
+        "{Casi 1 céntimo|0,01 US$}",
+        "Por cada Estrella que te regalan, desde 500 seguidores."
+      ],
+      [
+        "10 a 100 €",
+        "Por publicación de una marca, con menos de 10.000 seguidores."
+      ]
+    ],
+    "intro": "Nada, ni siquiera en Reels. El dinero llega por otros caminos."
+  },
+  {
     "id": "rpm-cpm-youtube",
     "path": "/es/guias/rpm-cpm-youtube/",
-    "title": "RPM y CPM de YouTube: qué significa cada métrica y cómo usarlas",
-    "description": "Guía práctica para entender RPM, CPM y CPM basado en reproducciones de YouTube, interpretar cambios y conectar las métricas con ingresos y visualizaciones.",
-    "eyebrow": "Monetización para creadores",
-    "reviewed": "2026-12-13",
+    "title": "Qué es el RPM en YouTube y en qué se diferencia del CPM",
+    "description": "El RPM es lo que gana el canal por cada 1.000 visitas. El CPM, lo que paga el anunciante por 1.000 anuncios. Las dos cuentas, paso a paso.",
+    "reviewed": "2026-12-28",
     "tool_ids": [
       "youtube-rpm-revenue",
       "youtube-income",
@@ -14,81 +264,143 @@
     ],
     "sources": [
       [
-        "YouTube Help · estadísticas de ingresos publicitarios",
-        "https://support.google.com/youtube/answer/9314357?hl=es-419"
+        "YouTube: cómo se calcula el RPM",
+        "https://support.google.com/youtube/answer/9314357?hl=es"
       ],
       [
-        "YouTube Help · consultar los ingresos",
+        "YouTube: consultar los ingresos",
         "https://support.google.com/youtube/answer/9314488?hl=es"
+      ],
+      [
+        "YouTube: reparto de ingresos con los creadores",
+        "https://www.youtube.com/intl/ALL_es/howyoutubeworks/creator-economy/"
       ]
     ],
     "sections": [
       {
-        "heading": "RPM y CPM responden a preguntas distintas",
+        "heading": "Un vídeo, las dos cifras",
         "paragraphs": [
-          "El RPM sirve al creador: relaciona los ingresos registrados con el volumen de vistas del mismo periodo. El CPM sirve principalmente para entender cuánto pagan los anunciantes por mil impresiones de anuncios antes del reparto de ingresos de YouTube. Por eso no deben compararse como si fueran dos versiones del mismo indicador.",
-          "Cuando una cifra cambia, la pregunta útil no es solo “¿subió o bajó?”, sino qué componente del negocio cambió: vistas monetizadas, país de la audiencia, formato, estacionalidad publicitaria, ingresos de YouTube Premium u otras fuentes."
+          "Un vídeo tiene 10.000 visitas. En ellas se muestran 6.000 anuncios y los anunciantes pagan {30 €|30 dólares}."
+        ],
+        "table": "rpm-paso",
+        "caption": "Del CPM al RPM en un vídeo largo",
+        "after_table": [
+          "El CPM es de {5 €|5 dólares} y el RPM, de 1,65. No falta dinero por el camino: son dos preguntas distintas. Una es a cuánto se vende cada anuncio y la otra, cuánto te deja cada visita."
+        ]
+      },
+      {
+        "heading": "Un CPM alto puede dejar menos",
+        "paragraphs": [
+          "Si muchas visitas no llevan anuncios, el CPM no se nota en tu cuenta. Compara estos dos canales, los dos con 1.000 visitas."
+        ],
+        "table": "cpm-dos-canales",
+        "caption": "Dos canales con CPM muy distinto",
+        "after_table": [
+          "El canal B cobra más con un CPM que no llega a la mitad. Muestra el triple de anuncios."
+        ]
+      },
+      {
+        "heading": "Qué RPM es normal",
+        "paragraphs": [
+          "Depende sobre todo del país de quien mira. Son estimaciones de webs que recogen datos de canales; YouTube no publica las suyas."
+        ],
+        "table": "yt-rpm",
+        "caption": "RPM estimado de vídeos largos por país del público",
+        "after_table": [
+          "En Shorts el RPM va de {0,019 a 0,094 €|0,02 a 0,10 dólares}. Por eso conviene mirarlos aparte."
+        ]
+      },
+      {
+        "heading": "Qué mueve tu RPM",
+        "bullets": [
+          "**El país de tu público.** Los anunciantes no pagan lo mismo en cada mercado.",
+          "**La época del año.** A finales de año hay más campañas. En enero suele bajar.",
+          "**El tema.** Finanzas o programación atraen anuncios más caros que el humor.",
+          "**La duración.** Un vídeo de ocho minutos o más puede llevar anuncios en medio.",
+          "**El formato.** Los Shorts tienen su propio reparto y un RPM mucho más bajo."
+        ]
+      },
+      {
+        "heading": "Si bajan los ingresos, busca la causa",
+        "paragraphs": [
+          "Pasas de 20.000 visitas y {80 € a 30.000 visitas y 90 €|80 dólares a 30.000 visitas y 90 dólares}. Parece un buen mes, pero el RPM ha bajado de 4 a 3.",
+          "Con el RPM de antes, 30.000 visitas habrían dado {120 €|120 dólares}. Las visitas suman 40 y el RPM resta 30. Quedan los 10 de más que ves en el total.",
+          "El comparador de la [calculadora de RPM](/es/youtube/monetizacion/calcular-rpm-youtube/) hace esta cuenta con tus dos meses."
+        ]
+      },
+      {
+        "heading": "Tres cuentas que puedes hacer hoy",
+        "paragraphs": [
+          "Abre YouTube Studio, apunta los ingresos y las visitas de los últimos 28 días y úsalos en las tres."
         ],
         "bullets": [
-          "RPM: ingresos del creador por cada 1.000 vistas.",
-          "CPM: coste del anunciante por cada 1.000 impresiones de anuncios.",
-          "CPM basado en reproducciones: coste por cada 1.000 reproducciones que muestran uno o más anuncios."
+          "**Tu RPM:** ingresos ÷ visitas × 1.000. Con {425 €|425 dólares} y 100.000 visitas son 4,25.",
+          "**Visitas para una meta:** meta ÷ RPM × 1.000. Para {1.000 €|1.000 dólares} con ese RPM hacen falta unas 235.300 visitas.",
+          "**RPM que necesitas:** meta ÷ visitas × 1.000. Para {1.000 €|1.000 dólares} con 200.000 visitas, 5."
         ]
       },
       {
-        "heading": "Cómo calcular un RPM que puedas comparar",
-        "paragraphs": [
-          "Usa ingresos y visualizaciones del mismo intervalo y, cuando compares periodos, mantén un criterio estable. Mezclar ingresos de 28 días con vistas de 30 días produce un RPM que parece preciso, pero no representa la realidad.",
-          "También conviene separar formatos cuando el objetivo sea tomar decisiones: vídeos largos y Shorts pueden tener lógicas de monetización distintas. La calculadora de Clicivo te permite introducir los datos que ya ves en YouTube Analytics y proyectarlos sin conectarse a tu cuenta."
-        ],
+        "heading": "Errores que cambian el resultado",
         "bullets": [
-          "Compara periodos de duración similar.",
-          "No mezcles datos estimados de distintas fuentes.",
-          "Anota cambios de formato, país o temática cuando expliques una variación."
-        ]
-      },
-      {
-        "heading": "Comprueba cuánto pesaron las vistas y el RPM",
-        "paragraphs": [
-          "Imagina que pasas de 20.000 vistas y 80 € a 30.000 vistas y 90 €. El RPM baja de 4 € a 3 €. Con el RPM inicial, el nuevo volumen habría generado 120 €. Las vistas aportan 40 € a la comparación y el descenso del RPM resta 30 €. El saldo final es de +10 €.",
-          "Introduce ambos periodos en el comparador de Clicivo para repetir el cálculo con tus cifras y descargar el CSV. Si baja el RPM, revisa el desglose de ingresos y la composición de tu audiencia en YouTube Studio. Para Shorts, usa las visualizaciones interesadas al calcular el RPM."
-        ]
-      },
-      {
-        "heading": "Por qué un CPM alto no garantiza ingresos altos",
-        "paragraphs": [
-          "Un CPM elevado significa que determinados anunciantes están pagando más por impresiones, pero no todas las vistas generan una impresión de anuncio y el creador no recibe el CPM íntegro. El RPM incorpora más elementos y se acerca más a la pregunta “¿cuánto produce mi audiencia por cada mil vistas?”.",
-          "Por eso una subida del CPM puede convivir con un RPM plano o incluso menor. Si al mismo tiempo aumenta el porcentaje de vistas no monetizadas, cambia el mix de países o cae la duración de sesión, el efecto final puede ser diferente."
-        ]
-      },
-      {
-        "heading": "Cómo usar estas métricas para tomar decisiones",
-        "paragraphs": [
-          "El RPM es especialmente útil para presupuestar objetivos. Si conoces tu RPM histórico, puedes estimar cuántas vistas necesitarías para aproximarte a un objetivo mensual. El resultado no es una promesa: es un escenario basado en una tasa observada.",
-          "El CPM ayuda más a interpretar el mercado publicitario y a entender por qué ciertas épocas o audiencias tienen mayor valor para los anunciantes. Para optimizar contenido no deberías perseguir únicamente el CPM: retención, satisfacción y utilidad del contenido siguen siendo fundamentales para construir audiencia."
-        ],
-        "bullets": [
-          "Usa RPM para objetivos de ingresos.",
-          "Usa CPM para contexto publicitario.",
-          "Evalúa siempre junto a vistas, retención, formatos y países."
-        ]
-      },
-      {
-        "heading": "Errores habituales al comparar ingresos",
-        "paragraphs": [
-          "El error más frecuente es convertir un dato aislado en una regla universal. Un RPM de otro canal no es una tarifa de YouTube. Los valores dependen de la audiencia, formato, época del año y fuentes de ingresos.",
-          "Otro error es confundir una estimación con un ingreso definitivo. YouTube puede ajustar los ingresos estimados posteriormente. Por eso Clicivo presenta escenarios y permite guardar los datos utilizados, para que puedas comparar lo que estimabas con lo que terminó ocurriendo."
+          "Mezclar ingresos de 28 días con visitas de 30.",
+          "Dar por definitivos los ingresos estimados. YouTube los ajusta al cerrar el mes.",
+          "Copiar el RPM de otro canal. Con otro público y otro tema no te sirve.",
+          "Sumar patrocinios o ventas al RPM. Llévalos aparte para poder comparar."
         ]
       }
-    ]
+    ],
+    "group": "creators",
+    "short_title": "Qué es el RPM y el CPM",
+    "related": [
+      "requisitos-youtube-2027",
+      "ingresos-youtube-shorts"
+    ],
+    "seo_title": "Qué es el RPM y el CPM en YouTube, con ejemplos",
+    "faqs": [
+      [
+        "¿Qué significa RPM?",
+        "Son las siglas en inglés de ingresos por mil. En YouTube es lo que gana el canal por cada 1.000 visitas. En TikTok, por cada 1.000 visitas válidas."
+      ],
+      [
+        "¿Qué significa CPM?",
+        "Coste por mil. Es lo que paga un anunciante por mostrar 1.000 anuncios."
+      ],
+      [
+        "¿El RPM es dinero limpio?",
+        "Es lo que te paga YouTube, antes de impuestos. Después tienes que declararlo en tu país."
+      ],
+      [
+        "¿Por qué YouTube Studio muestra dos CPM?",
+        "Uno se calcula por cada 1.000 anuncios y otro por cada 1.000 reproducciones con anuncios. Si una reproducción muestra dos anuncios, el segundo sale más alto."
+      ],
+      [
+        "¿El RPM incluye YouTube Premium?",
+        "Sí. Suma los anuncios, tu parte de Premium y otras fuentes, como las membresías o el Super Chat."
+      ]
+    ],
+    "featured": true,
+    "cifras": [
+      [
+        "RPM",
+        "Lo que te queda por 1.000 visitas, con la parte de YouTube ya descontada."
+      ],
+      [
+        "CPM",
+        "Lo que paga el anunciante por 1.000 anuncios, antes de repartir."
+      ],
+      [
+        "55 %",
+        "La parte de los anuncios en vídeos largos que recibe el canal."
+      ]
+    ],
+    "intro": "Para saber cuánto ganas, mira siempre el RPM."
   },
   {
     "id": "crecimiento-instagram",
     "path": "/es/guias/crecimiento-seguidores-instagram/",
-    "title": "Cómo medir el crecimiento de seguidores de Instagram sin engañarte con la cifra total",
-    "description": "Aprende a medir crecimiento neto y porcentual, normalizar periodos, proyectar objetivos y combinar seguidores con engagement para evaluar una cuenta de Instagram.",
-    "eyebrow": "Analítica de Instagram",
-    "reviewed": "2026-12-13",
+    "title": "Crecimiento en Instagram: cómo saber si vas bien",
+    "description": "Una cuenta de marca de 1.000 a 5.000 seguidores creció un 22 % en 2025. Cómo compararte, cuándo llegarás a tu meta y el ejercicio de y = 50x + 200.",
+    "reviewed": "2026-12-28",
     "tool_ids": [
       "instagram-growth",
       "instagram-engagement-followers",
@@ -96,446 +408,1473 @@
     ],
     "sources": [
       [
-        "Instagram Help · Insights",
+        "Instagram: estadísticas de la cuenta",
         "https://help.instagram.com/1533933820244654"
+      ],
+      [
+        "Colorlib: datos de Socialinsider sobre crecimiento",
+        "https://colorlib.com/wp/instagram-engagement-rate/"
       ]
     ],
     "sections": [
       {
-        "heading": "El crecimiento absoluto no basta para comparar cuentas",
+        "heading": "Cuánto crece una cuenta normal",
         "paragraphs": [
-          "Sumar 1.000 seguidores puede ser extraordinario para una cuenta pequeña y marginal para una cuenta con millones. Por eso conviene observar el cambio neto y el porcentaje respecto al tamaño inicial.",
-          "La tasa de crecimiento te permite comparar periodos y cuentas con escalas diferentes, siempre que uses datos obtenidos con el mismo criterio."
+          "Según Socialinsider, las cuentas de marcas con entre 1.000 y 5.000 seguidores crecieron un 22 % en todo 2025. Las que tenían entre 100.000 y un millón, un 11,25 %.",
+          "En una cuenta de 3.000 seguidores, un 22 % al año son 660 más: 55 al mes. Si ganas eso, vas como las demás. Si ganas 200 al mes, vas mucho mejor."
+        ]
+      },
+      {
+        "heading": "Los mismos 500 seguidores, dos historias",
+        "paragraphs": [
+          "Dos cuentas suman 500 seguidores en 30 días."
+        ],
+        "table": "instagram-cuentas",
+        "caption": "Dos cuentas que ganan lo mismo en un mes",
+        "after_table": [
+          "Las dos ganan 16,7 al día. Pero la cuenta A ha crecido un 25 % y la B, un 1,25 %. Para comparar cuentas de distinto tamaño usa el porcentaje. Para ver si llegas a una meta, usa los seguidores por día."
+        ]
+      },
+      {
+        "heading": "Una semana buena no es una tendencia",
+        "paragraphs": [
+          "Durante una colaboración ganas 210 seguidores en 7 días, 30 al día. En todo el trimestre has ganado 900, 10 al día.",
+          "Si proyectas la semana buena a un año te salen 10.950 seguidores. Con el ritmo del trimestre son 3.650. La segunda cifra es la que sirve para hacer planes."
+        ]
+      },
+      {
+        "heading": "Cuándo llegarás a tu meta",
+        "paragraphs": [
+          "Tienes 8.640 seguidores, creces 21,3 al día y quieres llegar a 10.000. Faltan 1.360, así que tardarías 64 días.",
+          "Si lo necesitas en 30 días tendrías que ganar 45 al día, más del doble. Con ese dato decides si cambias la fecha, la meta o el presupuesto. La [calculadora de crecimiento](/es/instagram/analitica/crecimiento-seguidores-instagram/) hace la cuenta con tus cifras."
+        ]
+      },
+      {
+        "heading": "El ejercicio de los 200 seguidores: y = 50x + 200",
+        "paragraphs": [
+          "Es un problema clásico de matemáticas: «Una cuenta sigue el modelo y = 50x + 200, donde x son las semanas. ¿Cuántos seguidores tendrá después de 8 semanas?».",
+          "Los 200 son los seguidores del principio y los 50, los que gana cada semana. Para 8 semanas: 50 × 8 + 200 = **600 seguidores**."
+        ],
+        "table": "ig-modelo",
+        "caption": "Seguidores según las semanas",
+        "after_table": [
+          "Es un crecimiento lineal: siempre suma la misma cantidad. Una cuenta real casi nunca crece tan recta, pero la idea sirve para poner una meta."
+        ]
+      },
+      {
+        "heading": "Más seguidores, menos respuesta",
+        "paragraphs": [
+          "Una cuenta de 40.000 seguidores recibe 1.200 interacciones por publicación: un 3 %. Gana 5.000 seguidores y sigue en 1.200. Ahora es un 2,7 %.",
+          "Los nuevos no están respondiendo. Suele pasar con sorteos: llega gente que quería el premio, no lo que publicas. Mira el porcentaje en la [calculadora de engagement](/es/instagram/analitica/engagement-instagram-seguidores/) antes y después de cada campaña."
+        ]
+      },
+      {
+        "heading": "Qué apuntar cada semana",
+        "paragraphs": [
+          "Con cinco datos basta para saber qué ha funcionado."
         ],
         "bullets": [
-          "Cambio neto: seguidores finales menos iniciales.",
-          "Crecimiento porcentual: cambio neto dividido por seguidores iniciales.",
-          "Ritmo diario: cambio neto dividido por los días analizados."
-        ]
-      },
-      {
-        "heading": "Normaliza el tiempo antes de decidir si vas mejor o peor",
-        "paragraphs": [
-          "Comparar una campaña de siete días con un trimestre completo sin normalizar puede generar conclusiones equivocadas. El ritmo diario, semanal y mensual sirve para poner los periodos en una escala común.",
-          "Aun así, normalizar no elimina la estacionalidad. Lanzamientos, sorteos, colaboraciones o publicaciones virales pueden producir picos que no se repiten. Conviene etiquetar esos eventos cuando guardes un escenario."
-        ]
-      },
-      {
-        "heading": "Una proyección es un escenario, no una predicción",
-        "paragraphs": [
-          "Proyectar consiste en prolongar el ritmo observado. Es útil para responder “si siguiera igual, ¿cuándo alcanzaría 10.000 seguidores?”, pero no incorpora cambios futuros de algoritmo, contenido, inversión, competencia o pérdida de seguidores.",
-          "La mejor forma de usar una proyección es compararla con un objetivo operativo. Si tu ritmo actual exige 180 días y tu plan necesita 90, la herramienta puede calcular cuánto tendrías que acelerar el crecimiento diario."
-        ]
-      },
-      {
-        "heading": "Combina crecimiento y engagement",
-        "paragraphs": [
-          "Crecer sin mantener interacción puede indicar que la audiencia nueva no está respondiendo del mismo modo. Por eso la evolución de seguidores debería leerse junto al engagement por seguidores y, cuando tengas el dato, por alcance.",
-          "El engagement por alcance explica mejor el rendimiento de una pieza concreta; el engagement por seguidores facilita comparar el tamaño de la comunidad. No hay un porcentaje universalmente bueno: depende del sector, formato, tamaño de cuenta y objetivo."
-        ]
-      },
-      {
-        "heading": "Un cuadro de mando mínimo para revisar cada mes",
-        "paragraphs": [
-          "Anota el total de seguidores una vez por semana, el mismo día y a la misma hora. Si hay una promoción, un sorteo o un cambio en el calendario de publicaciones, apúntalo junto a la fecha para poder interpretar el resultado más adelante.",
-          "Pega las columnas de fecha y seguidores en el Historial de la calculadora. Clicivo ordena las fechas y compara la variación neta y el ritmo diario de cada intervalo. Guarda una copia en el navegador o descarga el CSV para recuperar los registros en otra sesión."
+          "La fecha, siempre el mismo día de la semana.",
+          "El total de seguidores.",
+          "Las altas y las bajas, si Instagram te las muestra.",
+          "Las interacciones medias de lo que has publicado.",
+          "Lo que se sale de lo normal: un sorteo, una colaboración o un vídeo que se ha movido mucho."
         ],
-        "bullets": [
-          "Seguidores netos ganados o perdidos.",
-          "Tasa de crecimiento del periodo.",
-          "Ritmo diario normalizado.",
-          "Engagement con un criterio constante."
+        "after_table": [
+          "En el [historial de seguidores](/es/instagram/analitica/crecimiento-seguidores-instagram/) puedes apuntar la fecha y el total. Dibuja la gráfica, calcula el ritmo entre fechas y te avisa cada semana si quieres."
         ]
       }
-    ]
+    ],
+    "group": "creators",
+    "short_title": "Cuánto crece una cuenta",
+    "related": [
+      "que-engagement-es-bueno",
+      "cuanto-paga-instagram"
+    ],
+    "seo_title": "Crecimiento de seguidores en Instagram: cuánto es normal",
+    "faqs": [
+      [
+        "¿Qué crecimiento es bueno en Instagram?",
+        "Para una cuenta pequeña de marca, algo más de un 2 % al mes está por encima de la media de 2025. Una cuenta personal que publica a menudo puede ir bastante más rápido."
+      ],
+      [
+        "¿Sirve de algo comprar seguidores?",
+        "No. Sube el total, pero esas cuentas no responden y el porcentaje de interacciones baja."
+      ],
+      [
+        "¿Cada cuánto conviene medir?",
+        "Una vez por semana. Mirarlo a diario mete ruido y una vez al mes llega tarde para corregir."
+      ],
+      [
+        "¿Por qué pierdo seguidores si publico más?",
+        "Parte de las bajas son normales. Mira si coinciden con un cambio de tema o de formato y compara dos semanas parecidas antes de sacar conclusiones."
+      ]
+    ],
+    "featured": true,
+    "cifras": [
+      [
+        "22 %",
+        "Creció en 2025 una cuenta de marca de 1.000 a 5.000 seguidores."
+      ],
+      [
+        "11,25 %",
+        "Creció una de 100.000 a un millón."
+      ],
+      [
+        "1 vez",
+        "Por semana, el mismo día: así se apunta el total."
+      ]
+    ],
+    "intro": "Cómo medir tu cuenta, compararla y saber cuándo llegarás a tu meta.",
+    "respuesta": "No proyectes una semana buena a todo el año."
+  },
+  {
+    "id": "que-engagement-es-bueno",
+    "path": "/es/guias/que-engagement-es-bueno-instagram/",
+    "group": "creators",
+    "featured": false,
+    "short_title": "Qué engagement es bueno",
+    "title": "¿Qué engagement es bueno en Instagram?",
+    "seo_title": "Qué engagement es bueno en Instagram en 2027",
+    "description": "La media de las marcas es del 0,45 %, pero hay fuentes que dan un 4 %. Por qué no coinciden, con cuál compararte y cuántos comentarios son normales.",
+    "sections": [
+      {
+        "heading": "Las medias no coinciden, y es normal",
+        "table": "ig-medias",
+        "caption": "Tres medidas del engagement en Instagram",
+        "after_table": [
+          "Socialinsider y Quid dividen las interacciones entre los seguidores. Buffer las divide entre quienes ven la publicación, que son muchos menos. Por eso su cifra es casi diez veces mayor.",
+          "Además no miran a la misma gente: las dos primeras son cuentas de marcas, que suelen gustar menos que las de personas."
+        ]
+      },
+      {
+        "heading": "Una publicación, dos porcentajes",
+        "paragraphs": [
+          "Tienes 10.000 seguidores. Publicas algo que ven 2.000 personas y consigues 90 interacciones."
+        ],
+        "bullets": [
+          "**Por seguidores:** 90 ÷ 10.000 × 100 = 0,9 %. El doble de la media de las marcas.",
+          "**Por alcance:** 90 ÷ 2.000 × 100 = 4,5 %. Un poco por encima de lo normal."
+        ],
+        "after_table": [
+          "Las dos cifras son correctas. El error es decir «tengo un 4,5 %» y compararse con una media hecha por seguidores."
+        ]
+      },
+      {
+        "heading": "Cómo leer tu porcentaje por seguidores",
+        "bullets": [
+          "**Menos de 0,30 %.** Por debajo de la mitad de las marcas. Mira si tienes muchos seguidores que ya no entran o que llegaron por un sorteo.",
+          "**Entre 0,30 % y 0,45 %.** En la zona normal de una marca.",
+          "**Entre 0,45 % y 1 %.** Por encima de la media.",
+          "**Más de 1 %.** Muy bien. Es habitual en cuentas pequeñas de personas y difícil en las grandes."
+        ],
+        "after_table": [
+          "Cuanto más grande es la cuenta, más baja suele ser la cifra. Un 1 % con 200.000 seguidores tiene más mérito que un 5 % con 800."
+        ]
+      },
+      {
+        "heading": "Cuántos comentarios recibe una cuenta como la tuya",
+        "paragraphs": [
+          "Los comentarios se entienden mejor que un porcentaje. Estas son las medias por publicación en cuentas de marcas."
+        ],
+        "table": "ig-comentarios",
+        "caption": "Comentarios medios según el número de seguidores",
+        "after_table": [
+          "Con 5.000 seguidores, tres o cuatro comentarios es lo que hay. No es que lo estés haciendo mal."
+        ]
+      },
+      {
+        "heading": "Qué formato responde mejor",
+        "paragraphs": [
+          "En 2025 los carruseles tuvieron un 0,55 % de engagement medio, los Reels un 0,52 % y las fotos un 0,37 %. La diferencia entre los dos primeros es mínima.",
+          "Los Reels llegan a más gente que no te sigue. Los carruseles funcionan mejor con quien ya te sigue. Si solo publicas fotos sueltas, prueba a juntar cinco en un carrusel."
+        ]
+      },
+      {
+        "heading": "Si tu engagement baja",
+        "steps": [
+          "Mira si has ganado muchos seguidores de golpe. Con más gente en el divisor, el porcentaje baja aunque recibas lo mismo.",
+          "Compara el mismo formato. Un mes con más fotos que Reels sale peor sin que haya pasado nada.",
+          "Haz la media de las diez últimas publicaciones, no de una.",
+          "Si sigue bajando, vuelve a los tres temas que mejor funcionaron en los últimos seis meses."
+        ],
+        "after_table": [
+          "La [calculadora de engagement](/es/instagram/analitica/engagement-instagram-seguidores/) te da el porcentaje y te dice cómo quedas frente a la media."
+        ]
+      }
+    ],
+    "faqs": [
+      [
+        "¿Un 3 % de engagement es bueno?",
+        "Por seguidores, sí: es más de seis veces la media de las marcas. Por alcance es algo menos de lo normal."
+      ],
+      [
+        "¿Qué engagement piden las marcas?",
+        "Cada una pone el suyo. Suelen pedir la media de las últimas publicaciones y el alcance, así que ten las dos cifras a mano."
+      ],
+      [
+        "¿Las visitas de un Reel cuentan como engagement?",
+        "No. Son alcance. Cuentan los me gusta, comentarios, guardados y compartidos."
+      ],
+      [
+        "¿Y en TikTok?",
+        "La media por seguidores es del 2,50 % en cuentas de marcas, más de cinco veces la de Instagram."
+      ]
+    ],
+    "tool_ids": [
+      "instagram-engagement-followers",
+      "instagram-engagement-reach",
+      "tiktok-engagement"
+    ],
+    "related": [
+      "crecimiento-instagram",
+      "cuanto-paga-instagram"
+    ],
+    "sources": [
+      [
+        "Socialinsider: engagement en Instagram",
+        "https://www.socialinsider.io/blog/instagram-engagement-stats/"
+      ],
+      [
+        "Socialinsider: comentarios medios por tamaño de cuenta",
+        "https://socialinsider.io/social-media-benchmarks/instagram"
+      ],
+      [
+        "Buffer: referencias de Instagram",
+        "https://buffer.com/social-media-benchmarks/instagram"
+      ],
+      [
+        "Colorlib: datos de Rival IQ y Socialinsider",
+        "https://colorlib.com/wp/instagram-engagement-rate/"
+      ]
+    ],
+    "reviewed": "2026-12-28",
+    "cifras": [
+      [
+        "0,45 %",
+        "La media de las marcas, por seguidores."
+      ],
+      [
+        "0,30 %",
+        "La mitad de las marcas no pasa de aquí."
+      ],
+      [
+        "4 %",
+        "Lo normal sobre la gente que lo ve. No mezcles las dos cuentas."
+      ]
+    ],
+    "intro": "Si pasas del 0,45 % por seguidores, ya estás por encima de la media de las marcas."
   },
   {
     "id": "ingresos-youtube-shorts",
     "path": "/es/guias/ingresos-youtube-shorts/",
-    "title": "Ingresos de YouTube Shorts: cómo estimarlos sin convertir el RPM en una promesa",
-    "description": "Guía práctica para entender vistas interesadas, RPM de Shorts, escenarios de ingresos y por qué un millón de vistas no tiene un pago fijo.",
-    "eyebrow": "YouTube Shorts",
-    "reviewed": "2026-09-02",
+    "group": "creators",
+    "featured": false,
+    "short_title": "Cómo se cobran los Shorts",
+    "title": "Cómo se cobra por los Shorts de YouTube",
+    "seo_title": "Cómo se cobra por los Shorts de YouTube en 2027",
+    "description": "De dónde sale el dinero de los Shorts, por qué te quedas el 45 %, qué cambia en febrero de 2027 y tres canales de ejemplo con lo que ganarían.",
+    "sections": [
+      {
+        "heading": "El recorrido del dinero",
+        "steps": [
+          "Los anuncios salen entre un Short y otro. Lo que pagan los anunciantes cada mes en un país va a una bolsa.",
+          "De esa bolsa se aparta lo que cuestan los derechos de la música.",
+          "El resto se reparte según las visitas. Si tienes el 0,1 % de las visitas válidas del país, te toca el 0,1 % de la bolsa.",
+          "De tu parte te quedas el 45 %, uses música o no."
+        ],
+        "after_table": [
+          "En un vídeo largo es distinto: cobras el 55 % de los anuncios que salen en ese vídeo."
+        ]
+      },
+      {
+        "heading": "Una cuenta inventada",
+        "paragraphs": [
+          "En un país la bolsa del mes es de {100.000 €|100.000 dólares}, ya sin la música, para 1.000 millones de visitas válidas. Tú has hecho 1 millón."
+        ],
+        "bullets": [
+          "**Tu parte de las visitas:** 1 millón ÷ 1.000 millones = 0,1 %.",
+          "**Tu parte de la bolsa:** 0,1 % de 100.000 = {100 €|100 dólares}.",
+          "**Lo que cobras:** 45 % de 100 = {45 €|45 dólares}. Es un RPM de 0,045."
+        ]
+      },
+      {
+        "heading": "Lo que cambia el 1 de febrero de 2027",
+        "paragraphs": [
+          "Hasta ahora bastaba con estar en el programa. Desde esa fecha, para recibir el dinero de los Shorts hay que tener 10 millones de visitas válidas en los últimos 90 días.",
+          "Si bajas de ahí no sales del programa: sigues cobrando por los vídeos largos, y los Shorts vuelven a pagarse cuando recuperas la cifra. Para entrar por la vía de los Shorts harán falta 20 millones. Está todo en [los requisitos de 2027](/es/guias/requisitos-monetizar-youtube-2027/)."
+        ]
+      },
+      {
+        "heading": "Tres canales de ejemplo",
+        "table": "shorts-canales",
+        "caption": "Con un RPM de {0,047 €|0,05 dólares}, desde febrero de 2027",
+        "after_table": [
+          "El primer canal cobraba unos {31 €|33 dólares} al mes y pasa a cero. Si hace también vídeos largos, esos los sigue cobrando."
+        ]
+      },
+      {
+        "heading": "Shorts o vídeos largos",
+        "table": "shorts-o-largos",
+        "caption": "Visitas para ganar {100 €|100 dólares}",
+        "after_table": [
+          "Un vídeo largo cuesta más de hacer, pero necesita muchas menos visitas. Una buena combinación es usar el Short como anuncio: un momento bueno y el enlace al vídeo completo."
+        ]
+      },
+      {
+        "heading": "Qué visitas no se pagan",
+        "bullets": [
+          "Las de quien pasa el Short sin verlo. YouTube cuenta aparte las visualizaciones interesadas.",
+          "Las de Shorts copiados o recopilaciones de otros sin nada propio.",
+          "Las compradas o hechas con programas."
+        ]
+      }
+    ],
+    "faqs": [
+      [
+        "¿Los Shorts suman horas de visualización?",
+        "No. Tienen su propio requisito, en visitas."
+      ],
+      [
+        "¿Pierdo dinero si uso una canción?",
+        "No. Tu 45 % es el mismo con música o sin ella."
+      ],
+      [
+        "¿Cuánto tardan en pagar?",
+        "YouTube cierra cada mes y paga al siguiente, cuando superas el mínimo de tu cuenta de AdSense: 70 € o 100 dólares."
+      ],
+      [
+        "¿Puedo cobrar los Shorts si no estoy en el programa?",
+        "No por anuncios. Sí puedes trabajar con marcas o enlazar productos tuyos."
+      ]
+    ],
     "tool_ids": [
       "youtube-shorts-income",
-      "youtube-rpm-revenue",
+      "youtube-watch-hours",
       "youtube-income"
+    ],
+    "related": [
+      "requisitos-youtube-2027",
+      "rpm-cpm-youtube"
     ],
     "sources": [
       [
-        "YouTube Help · Políticas de monetización de Shorts",
+        "YouTube: políticas de monetización de Shorts",
         "https://support.google.com/youtube/answer/12504220?hl=es"
       ],
       [
-        "YouTube Help · Comprender RPM y CPM",
-        "https://support.google.com/youtube/answer/9314357?hl=es"
+        "Ayuda de YouTube: cambios en el Programa para Partners",
+        "https://support.google.com/youtube/answer/12843009?hl=es"
+      ],
+      [
+        "YouTube: reparto de ingresos con los creadores",
+        "https://www.youtube.com/intl/ALL_es/howyoutubeworks/creator-economy/"
       ]
     ],
+    "reviewed": "2026-12-28",
+    "cifras": [
+      [
+        "45 %",
+        "Lo que te quedas de tu parte de la bolsa."
+      ],
+      [
+        "10 millones",
+        "De visitas válidas en 90 días para cobrar desde febrero de 2027."
+      ],
+      [
+        "{19 a 94 €|20 a 100 US$}",
+        "Lo que deja un millón de visitas."
+      ]
+    ],
+    "intro": "El dinero no sale de tu vídeo, sino de una bolsa común."
+  },
+  {
+    "id": "nomina-2027",
+    "path": "/es/guias/nomina-2027-que-cambia/",
+    "group": "employment",
+    "featured": true,
+    "short_title": "Nómina 2027",
+    "title": "Nómina de 2027: qué cambia y cuánto lo notarás",
+    "seo_title": "Nómina 2027: qué cambia y cuánto cobrarás de más o de menos",
+    "description": "Diez sueldos, en 2026 y en 2027. Quien gana entre 17.000 € y 23.000 € cobra más; el resto apenas lo nota y los sueldos altos bajan un poco.",
     "sections": [
       {
-        "heading": "Un número de vistas no equivale a una tarifa fija",
+        "heading": "La misma nómina en 2026 y en 2027",
         "paragraphs": [
-          "No existe una regla universal del tipo “un millón de Shorts paga X euros”. El ingreso depende del rendimiento monetizable del periodo y de métricas que pueden variar entre canales, países y meses.",
-          "Por eso una estimación útil empieza por un RPM observado o por varios escenarios explícitos, no por una tarifa presentada como garantía."
-        ]
-      },
-      {
-        "heading": "Qué dato conviene introducir en la calculadora",
-        "paragraphs": [
-          "Utiliza una métrica de visualizaciones comparable con la que empleas para calcular tu RPM y mantén ingresos y vistas dentro del mismo periodo. Si tu panel ofrece una referencia más específica para monetización de Shorts, utiliza siempre el mismo criterio al comparar meses."
+          "La tabla usa el mismo bruto en los dos años. Así se ve solo el efecto de las normas nuevas, sin mezclarlo con una subida de sueldo."
         ],
-        "bullets": [
-          "No mezcles Shorts y vídeos largos en el mismo RPM.",
-          "No combines ingresos de un mes con vistas de otro.",
-          "Guarda el escenario para comparar después con el dato real."
+        "table": "cambio-2027",
+        "caption": "Neto anual de una persona sin hijos con contrato indefinido",
+        "after_table": [
+          "El mayor aumento está justo en el salario mínimo. A partir de ahí se va reduciendo hasta desaparecer."
         ]
       },
       {
-        "heading": "Por qué Clicivo muestra tres escenarios",
+        "heading": "Seis casos con familia y territorio",
         "paragraphs": [
-          "Un escenario bajo, uno central y uno alto obliga a hacer visible la incertidumbre. Si pequeñas variaciones del RPM cambian mucho el ingreso final, la decisión no debería basarse en una sola cifra.",
-          "Cuando dispongas de tu propio histórico, sustituye los valores genéricos por percentiles o rangos obtenidos de tus meses reales."
-        ]
-      },
-      {
-        "heading": "Cómo calcular las vistas necesarias para una meta",
-        "paragraphs": [
-          "Una meta de ingresos puede traducirse a vistas necesarias dividiendo el objetivo entre el RPM y multiplicando por mil. Ese cálculo sirve para planificación, no para predecir cuánto pagará YouTube en el futuro.",
-          "Si el volumen exigido es muy superior a tu media actual, puede ser más útil trabajar sobre frecuencia, retención, audiencia y diversificación de ingresos que perseguir únicamente más vistas."
-        ]
-      },
-      {
-        "heading": "Qué comparar cada mes",
-        "paragraphs": [
-          "Guarda vistas, RPM, ingreso estimado, ingreso real y cualquier cambio relevante de audiencia o formato. Con varios periodos podrás distinguir mejor una tendencia de una anomalía."
+          "El sueldo no lo es todo. Los hijos y el lugar donde trabajas cambian la retención, y el cambio de año no afecta igual a todos."
         ],
+        "table": "perfiles",
+        "caption": "Nómina de 2027 en seis perfiles",
+        "after_table": [
+          "En Bizkaia la retención no se mueve, porque la tabla foral sigue siendo la de 2026. Solo se nota el MEI."
+        ]
+      },
+      {
+        "heading": "Menos IRPF hasta 23.171,89 €",
+        "paragraphs": [
+          "El Real Decreto-ley 38/2026 crea una rebaja que se resta directamente de la retención. Es de 1.033,58 € hasta 18.004 € brutos al año. Por encima se pierden 20 céntimos por cada euro de más, y a partir de 23.171,89 € no queda nada.",
+          "La cifra no es casual. Es justo la retención que saldría para el salario mínimo de 2027, así que la deja en cero."
+        ]
+      },
+      {
+        "heading": "Por qué el tramo de 18.000 € a 23.000 € engaña",
+        "paragraphs": [
+          "En esa franja cada subida de sueldo se queda en poco. Pasar de 18.004 € a 20.000 € brutos son 1.996 € más, pero limpios solo quedan 459,86 €. El resto se va en Seguridad Social, en IRPF y en la rebaja que pierdes.",
+          "Si negocias una subida dentro de ese tramo, mira el neto antes de aceptar. Puedes hacerlo en la [calculadora de sueldo neto](/es/empleo/salarios/calculadora-sueldo-neto/), que muestra qué pasa con 1.000 €, 2.000 € y 3.000 € más."
+        ]
+      },
+      {
+        "heading": "Cuánto te quedas de cada subida",
+        "paragraphs": [
+          "Hemos calculado qué queda limpio de una subida de 1.000 € brutos según lo que ganas ahora."
+        ],
+        "table": "subida-mil",
+        "caption": "Lo que queda limpio de una subida de 1.000 € brutos en 2027",
+        "after_table": [
+          "Entre 18.004 € y 20.000 € te quedas con una cuarta parte, o menos. Hasta los 23.000 € ronda la mitad. Es la franja donde peor sale cada euro de más."
+        ]
+      },
+      {
+        "heading": "Un poco más de Seguridad Social",
+        "paragraphs": [
+          "El MEI, la cotización que refuerza las pensiones, sube del 0,90 % al 1 %. A ti te toca pasar del 0,15 % al 0,17 %. Con 25.000 € brutos son 5 € más al año."
+        ],
+        "table": "cotizacion-2027",
+        "caption": "Tipos de cotización de 2027 en el Régimen General"
+      },
+      {
+        "heading": "Más cotización en los sueldos altos",
+        "paragraphs": [
+          "La base máxima sube de 5.101,20 € a 5.341,20 € al mes, según el texto de la orden de 2027. Quien gana más cotiza por 240 € más cada mes.",
+          "También sube la cotización de solidaridad, que se paga por la parte del sueldo que pasa de ese tope. Para la persona trabajadora queda en el 0,23 %, el 0,25 % y el 0,29 %, según el tramo."
+        ]
+      },
+      {
+        "heading": "Qué puedes comprobar en tu nómina de enero",
         "bullets": [
-          "Vistas del periodo.",
-          "RPM del mismo periodo.",
-          "Ingreso total.",
-          "Diferencia entre escenario y resultado real.",
-          "Cambios de país, temática o formato."
+          "El tipo de IRPF. Si ganas menos de 23.171,89 €, debería bajar respecto a diciembre.",
+          "La línea del MEI: 0,17 % de tu base.",
+          "Tu situación familiar. Si ha nacido un hijo o ha cambiado tu pareja de trabajo, entrega un modelo 145 nuevo.",
+          "Si cobrabas el salario mínimo, que el bruto llegue a 1.286 € en 14 pagas."
         ]
       }
-    ]
+    ],
+    "tool_ids": [
+      "net-salary",
+      "employer-cost"
+    ],
+    "related": [
+      "smi-2027",
+      "tablas-forales"
+    ],
+    "sources": [
+      [
+        "Agencia Tributaria: algoritmo de retenciones de 2027 (PDF)",
+        "https://sede.agenciatributaria.gob.es/static_files/Sede/Programas_ayuda/Retenciones/2027/ALGORITMO_2027.pdf"
+      ],
+      [
+        "Orden de cotización de 2027, texto en audiencia pública",
+        "https://participacion.inclusion.gob.es/participacion/downloadFile?blob=Texto+Orden+cotizacion+2027.pdf&amp=&norma=2026033"
+      ],
+      [
+        "BOE: Orden de cotización de 2026",
+        "https://www.boe.es/eli/es/o/2026/03/30/pjc297/dof/spa/pdf"
+      ],
+      [
+        "BOE: Real Decreto 1013/2026, salario mínimo de 2027",
+        "https://www.boe.es/buscar/act.php?id=BOE-A-2026-24189"
+      ]
+    ],
+    "reviewed": "2026-12-28",
+    "faqs": [
+      [
+        "¿Se nota ya en la nómina de enero?",
+        "Sí. Las normas se aplican desde el 1 de enero de 2027. Si la empresa tarda en actualizar su programa, tiene que corregirlo en los meses siguientes."
+      ],
+      [
+        "¿Tengo que pedir que me bajen la retención?",
+        "No. La empresa la recalcula sola. Solo tienes que avisar con un modelo 145 si ha cambiado tu situación familiar."
+      ],
+      [
+        "Tengo dos trabajos. ¿Me sirve la rebaja?",
+        "Cada empresa la aplica mirando solo lo que te paga ella. En la declaración se suma todo, así que puede salirte a pagar."
+      ],
+      [
+        "¿La rebaja vale para las pensiones?",
+        "No. El algoritmo de la Agencia Tributaria la reserva a personas en activo."
+      ],
+      [
+        "¿Y si me suben el sueldo a mitad de año?",
+        "La empresa vuelve a calcular el tipo con lo que cobrarás en todo el año. Los meses que quedan compensan lo que se retuvo de más o de menos."
+      ]
+    ],
+    "cifras": [
+      [
+        "+911 €",
+        "Netos al año con un sueldo de 18.004 €."
+      ],
+      [
+        "Céntimos",
+        "Cambia tu mes si ganas entre 25.000 € y 60.000 €."
+      ],
+      [
+        "−118 €",
+        "Al año con 64.000 €."
+      ]
+    ],
+    "intro": "Quien gana entre 17.000 € y 23.000 € cobra más. El resto apenas lo nota.",
+    "respuesta": "En Bizkaia, Gipuzkoa y Araba solo te afecta la parte de Seguridad Social."
+  },
+  {
+    "id": "smi-2027",
+    "path": "/es/guias/salario-minimo-2027/",
+    "group": "employment",
+    "featured": true,
+    "short_title": "Salario mínimo 2027",
+    "title": "Salario mínimo 2027: cuánto es al mes, por horas y limpio",
+    "seo_title": "SMI 2027: 1.286 € al mes, por horas y neto",
+    "description": "El salario mínimo de 2027 es de 1.286 € en 14 pagas. Aquí está la cifra para cada jornada, lo que queda limpio y cuándo te lo tienen que aplicar.",
+    "sections": [
+      {
+        "heading": "Cuánto sube respecto a 2026",
+        "paragraphs": [
+          "El sueldo bruto sube 65 € por paga, un 5,3 %. Lo que llega a la cuenta sube más, porque en 2027 desaparece la retención de IRPF que se aplicaba en 2026."
+        ],
+        "table": "smi-comparacion",
+        "caption": "Salario mínimo de 2026 y de 2027 a jornada completa",
+        "after_table": [
+          "En neto son 1.370,33 € más al año. La empresa paga 1.216,97 € más por la misma persona. Las cuentas son para alguien sin hijos, con contrato indefinido y trabajo de oficina."
+        ]
+      },
+      {
+        "heading": "Salario mínimo según las horas",
+        "paragraphs": [
+          "La cifra oficial es para la jornada completa. Con menos horas se cobra la parte que corresponde."
+        ],
+        "table": "smi-jornada",
+        "caption": "Salario mínimo de 2027 por horas a la semana",
+        "after_table": [
+          "Si tu convenio fija menos de 40 horas como jornada completa, la proporción se calcula sobre esas horas. Con una jornada de convenio de 38 horas, trabajar 19 ya es media jornada."
+        ]
+      },
+      {
+        "heading": "Por día, por hora y en el hogar",
+        "bullets": [
+          "**Por día:** 42,87 €.",
+          "**Contratos de hasta 120 días en la misma empresa:** 60,88 € por jornada, con domingos, festivos y pagas extra incluidos.",
+          "**Empleo de hogar por horas:** 10,06 € por hora trabajada, con todo incluido."
+        ]
+      },
+      {
+        "heading": "Cuándo te tienen que subir el sueldo",
+        "paragraphs": [
+          "Se compara lo que cobras en todo el año con 18.004 €, no el salario base. Si con pluses y pagas extra ya llegas a esa cifra, la empresa puede no subirte nada. Mira tu convenio, porque algunos protegen ciertos pluses.",
+          "El salario mínimo se paga en dinero. La comida, el alojamiento o el coche no cuentan para llegar a la cifra."
+        ]
+      },
+      {
+        "heading": "Tres casos resueltos",
+        "bullets": [
+          "**Tienda, 30 horas a la semana, 12 pagas.** Le corresponden 1.125,25 € brutos al mes. Si cobra 1.080 €, la empresa tiene que subirle 45,25 €.",
+          "**Hostelería, jornada completa, 1.150 € de base y 150 € de plus en 14 pagas.** Suma 18.200 € al año. Ya supera el mínimo y la empresa no está obligada a subirle.",
+          "**Empleada de hogar, 8 horas a la semana.** Son 80,48 € por semana, unos 348,75 € al mes de media, con vacaciones y pagas extra ya incluidas."
+        ]
+      },
+      {
+        "heading": "Tres errores frecuentes en enero",
+        "bullets": [
+          "**Mirar solo el salario base.** Compara el total del año.",
+          "**Dividir entre 14 un contrato de 12 pagas.** Con las extra prorrateadas, el mínimo es de 1.500,33 € al mes.",
+          "**Olvidar la jornada.** Media jornada son 9.002 € al año, no 18.004 €."
+        ]
+      },
+      {
+        "heading": "Qué hacer si cobras menos",
+        "paragraphs": [
+          "Pide a la empresa que revise la nómina y guarda la respuesta por escrito. Si no lo corrige, puedes acudir a la Inspección de Trabajo o reclamar la diferencia. El plazo es de un año desde que te la tenían que haber pagado."
+        ]
+      }
+    ],
+    "tool_ids": [
+      "net-salary",
+      "employer-cost"
+    ],
+    "related": [
+      "nomina-2027",
+      "salario-coste-laboral"
+    ],
+    "sources": [
+      [
+        "BOE: Real Decreto 1013/2026, salario mínimo de 2027",
+        "https://www.boe.es/buscar/act.php?id=BOE-A-2026-24189"
+      ],
+      [
+        "La Moncloa: cuánto sube el salario mínimo en 2027",
+        "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/trabajo14/paginas/2023/140223-salario-minimo-interprofesional.aspx"
+      ],
+      [
+        "Agencia Tributaria: algoritmo de retenciones de 2027 (PDF)",
+        "https://sede.agenciatributaria.gob.es/static_files/Sede/Programas_ayuda/Retenciones/2027/ALGORITMO_2027.pdf"
+      ],
+      [
+        "BOE: Estatuto de los Trabajadores",
+        "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430"
+      ]
+    ],
+    "reviewed": "2026-12-28",
+    "faqs": [
+      [
+        "¿El salario mínimo paga IRPF?",
+        "En 2027 no tiene retención si es tu único sueldo. En la declaración se aplica una deducción de hasta 1.033,58 € que deja el impuesto en cero, siempre que no tengas otras rentas importantes."
+      ],
+      [
+        "¿Y en Bizkaia, Gipuzkoa y Araba?",
+        "Tampoco hay retención. La tabla foral empieza a retener a partir de 20.000 € brutos al año."
+      ],
+      [
+        "¿Cuánto es por hora?",
+        "Solo hay cifra oficial por hora para el empleo de hogar. En una jornada completa, 18.004 € entre unas 1.826 horas al año son 9,86 €."
+      ],
+      [
+        "Mi convenio fija menos. ¿Qué se aplica?",
+        "El salario mínimo. El convenio puede mejorarlo, pero no rebajarlo."
+      ],
+      [
+        "¿Me descuentan Seguridad Social?",
+        "Sí, el 6,52 % con contrato indefinido. Con 1.500,33 € brutos en 12 pagas son 97,82 € al mes."
+      ]
+    ],
+    "cifras": [
+      [
+        "1.286 €",
+        "Brutos al mes en 14 pagas. Son 18.004 € al año."
+      ],
+      [
+        "1.402,51 €",
+        "Limpios al mes en 12 pagas. No hay retención de IRPF."
+      ],
+      [
+        "643 €",
+        "Brutos a media jornada, en 14 pagas."
+      ],
+      [
+        "10,06 €",
+        "Por hora en el empleo de hogar por horas, como mínimo."
+      ]
+    ],
+    "intro": "La cifra para cada jornada, lo que queda limpio y cuándo te lo tienen que aplicar."
+  },
+  {
+    "id": "salario-coste-laboral",
+    "path": "/es/guias/salario-bruto-neto-coste-empresa/",
+    "group": "employment",
+    "featured": false,
+    "short_title": "De bruto a neto",
+    "title": "De bruto a neto en 2027: la cuenta completa con 25.000 €",
+    "seo_title": "De bruto a neto en 2027, paso a paso con un ejemplo",
+    "description": "Seguimos un sueldo de 25.000 € desde el contrato hasta la cuenta del banco: Seguridad Social, retención de IRPF, pagas extra y lo que paga la empresa.",
+    "sections": [
+      {
+        "heading": "Las tres cifras de un mismo sueldo",
+        "bullets": [
+          "**Bruto.** Lo que pone el contrato: 25.000 € al año.",
+          "**Neto.** Lo que llega a tu cuenta: 19.850 €.",
+          "**Coste para la empresa.** El bruto más la Seguridad Social que paga ella: 33.057,50 €."
+        ],
+        "paragraphs": [
+          "Cuando te hagan una oferta, pregunta de cuál de las tres están hablando. Entre la mayor y la menor hay 13.207,50 € de diferencia."
+        ]
+      },
+      {
+        "heading": "La cuenta, paso a paso",
+        "paragraphs": [
+          "Persona sin hijos, con contrato indefinido, fuera del País Vasco y Navarra. Son los mismos pasos que sigue el programa de la Agencia Tributaria."
+        ],
+        "table": "bruto-neto-pasos",
+        "caption": "De 25.000 € brutos a neto en 2027",
+        "after_table": [
+          "El paso 5 es la parte que mucha gente desconoce. Los primeros 5.550 € son tu mínimo personal, y por ellos no pagas. Por eso se calcula su cuota y se resta."
+        ]
+      },
+      {
+        "heading": "Qué te descuenta la Seguridad Social",
+        "paragraphs": [
+          "El 6,52 % de la base. La mayor parte, un 4,70 %, son contingencias comunes: bajas y jubilación. El resto es desempleo (1,55 %), formación (0,10 %) y MEI (0,17 %).",
+          "La base es el sueldo del mes con las pagas extra repartidas. Por eso te descuentan lo mismo todos los meses, y las pagas extra llegan sin ese descuento."
+        ]
+      },
+      {
+        "heading": "Cómo se reparte en 14 pagas",
+        "paragraphs": [
+          "El bruto de cada paga es de 1.785,71 €. En un mes normal se restan 135,83 € de Seguridad Social y 251,43 € de IRPF, y cobras 1.398,45 €. En junio y en diciembre recibes además una paga extra de 1.534,29 €, a la que solo se le quita el IRPF.",
+          "En 12 pagas cobrarías 1.654,17 € todos los meses. Al año es lo mismo."
+        ]
+      },
+      {
+        "heading": "Qué cambia si tienes hijos",
+        "paragraphs": [
+          "Con el mismo sueldo, un hijo a medias baja la retención del 14,08 % al 13,17 %. Con dos, al 12,15 %. Son 227,50 € y 482,50 € más al año."
+        ],
+        "table": "neto-familia",
+        "caption": "Tipo de retención de 2027 según los hijos"
+      },
+      {
+        "heading": "Cómo comparar dos ofertas",
+        "paragraphs": [
+          "No compares los brutos sin más. Mira cuánto queda limpio de la diferencia."
+        ],
+        "table": "subida-mil",
+        "caption": "Lo que queda limpio de una subida de 1.000 € brutos en 2027",
+        "after_table": [
+          "Con sueldos de 25.000 € a 30.000 €, de cada 1.000 € más te quedan unos 654 €: 54,50 € al mes. Con esa cifra es más fácil decidir si te compensa cambiar de trabajo, de horario o de ciudad."
+        ]
+      },
+      {
+        "heading": "Cuánto sale de lo que paga la empresa",
+        "paragraphs": [
+          "De cada 100 € que la empresa gasta en ese sueldo, 60 € llegan a tu cuenta."
+        ],
+        "table": "coste-reparto",
+        "caption": "Reparto del coste de un sueldo de 25.000 €"
+      },
+      {
+        "heading": "Lo que esta cuenta no incluye",
+        "bullets": [
+          "Dos pagadores en el mismo año.",
+          "Salario en especie, como un coche o un seguro.",
+          "Variable que no sabes si vas a cobrar.",
+          "Las tablas de los [territorios forales](/es/guias/retenciones-irpf-bizkaia-gipuzkoa-araba/)."
+        ],
+        "after_table": []
+      }
+    ],
+    "tool_ids": [
+      "net-salary",
+      "employer-cost"
+    ],
+    "related": [
+      "nomina-2027",
+      "tablas-forales"
+    ],
+    "sources": [
+      [
+        "Agencia Tributaria: algoritmo de retenciones de 2027 (PDF)",
+        "https://sede.agenciatributaria.gob.es/static_files/Sede/Programas_ayuda/Retenciones/2027/ALGORITMO_2027.pdf"
+      ],
+      [
+        "Agencia Tributaria: retenciones",
+        "https://sede.agenciatributaria.gob.es/Sede/Retenciones.shtml"
+      ],
+      [
+        "Orden de cotización de 2027, texto en audiencia pública",
+        "https://participacion.inclusion.gob.es/participacion/downloadFile?blob=Texto+Orden+cotizacion+2027.pdf&amp=&norma=2026033"
+      ],
+      [
+        "BOE: Ley General de la Seguridad Social",
+        "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+      ]
+    ],
+    "reviewed": "2026-12-28",
+    "faqs": [
+      [
+        "¿Qué bruto necesito para cobrar 1.500 € limpios al mes?",
+        "En 14 pagas y sin hijos, unos 27.220 € brutos al año fuera de los territorios forales. En la calculadora puedes hacer la cuenta al revés, de neto a bruto."
+      ],
+      [
+        "¿El bruto incluye las pagas extra?",
+        "El bruto anual, sí. Si te dan un bruto mensual, pregunta si es en 12 o en 14 pagas: 1.800 € son 21.600 € al año o 25.200 €."
+      ],
+      [
+        "¿Por qué la nómina habla de «base de cotización»?",
+        "Es el sueldo del mes con las pagas extra repartidas. Sobre esa cifra se calculan los descuentos de la Seguridad Social y, más adelante, tu paro o tu baja."
+      ],
+      [
+        "¿Me conviene pedir que me retengan más?",
+        "Puedes pedirlo por escrito. Cobras menos cada mes y es más fácil que la declaración te salga a devolver. No pagas menos impuestos."
+      ]
+    ],
+    "cifras": [
+      [
+        "19.850 €",
+        "Netos de 25.000 € brutos: el 79 %."
+      ],
+      [
+        "5.150 €",
+        "Se quedan por el camino: 1.630 € de Seguridad Social y 3.520 € de IRPF."
+      ],
+      [
+        "33.057,50 €",
+        "Le cuesta ese sueldo a la empresa."
+      ]
+    ],
+    "intro": "Un sueldo de 25.000 €, desde el contrato hasta la cuenta del banco."
+  },
+  {
+    "id": "tablas-forales",
+    "path": "/es/guias/retenciones-irpf-bizkaia-gipuzkoa-araba/",
+    "group": "employment",
+    "featured": false,
+    "short_title": "Tablas forales",
+    "title": "Retenciones en Bizkaia, Gipuzkoa y Araba: cuándo una subida te baja la nómina",
+    "seo_title": "Tabla de retenciones IRPF Bizkaia, Gipuzkoa y Araba: los saltos",
+    "description": "La tabla foral aplica su porcentaje a todo el sueldo. Hemos calculado en cada fila cuánto tiene que subirte el sueldo para que la nómina no baje.",
+    "sections": [
+      {
+        "heading": "Por qué hay saltos",
+        "paragraphs": [
+          "En el resto de España la retención sube poco a poco. En los tres territorios forales se busca una fila y una columna, y el porcentaje que sale se aplica a todo el sueldo, no solo a la parte que pasa del límite.",
+          "Con 20.000 € brutos la retención es del 0 %. Con 20.001 € es del 7 %, y ese 7 % se cobra desde el primer euro: 1.400 € al año."
+        ]
+      },
+      {
+        "heading": "Cuánto tiene que subirte el sueldo",
+        "paragraphs": [
+          "Hemos pasado por la calculadora cada límite de la tabla hasta 48.060 €, para una persona sin hijos. La segunda columna es la parte mala: la zona en la que ganas más bruto y cobras menos neto."
+        ],
+        "table": "foral-saltos",
+        "caption": "Saltos de la tabla foral, sin hijos y con contrato indefinido",
+        "after_table": [
+          "El primer salto es, con diferencia, el peor. Una subida de 20.000 € a 22.000 € deja la nómina mensual 9,44 € por debajo."
+        ]
+      },
+      {
+        "heading": "Cinco subidas reales",
+        "table": "foral-subida",
+        "caption": "Neto de un mes normal en 14 pagas, antes y después",
+        "paragraphs": [
+          "Las dos primeras bajan la nómina. Las otras tres, no."
+        ]
+      },
+      {
+        "heading": "Bizkaia, Gipuzkoa y Araba frente al resto de España",
+        "paragraphs": [
+          "Con el mismo bruto, en los tres territorios se retiene menos en casi todos los sueldos."
+        ],
+        "table": "foral-comun",
+        "caption": "Neto anual de 2027 sin hijos, con la tabla foral de 2026",
+        "after_table": [
+          "Es solo la retención. El impuesto final también es distinto, porque cada diputación tiene su propia norma del IRPF."
+        ]
+      },
+      {
+        "heading": "La tabla que se aplica",
+        "paragraphs": [
+          "Es la de 2026, aprobada en Bizkaia por el Decreto Foral 134/2025. Gipuzkoa y Araba aprobaron la misma. Se sigue usando hasta que cada diputación publique la suya de 2027, algo que el año pasado ocurrió el 30 de diciembre."
+        ],
+        "table": "foral-tabla",
+        "caption": "Porcentaje de retención según el sueldo y los hijos"
+      },
+      {
+        "heading": "Qué puedes hacer si te toca un salto",
+        "bullets": [
+          "**No rechaces la subida por esto.** La retención es un adelanto del impuesto. Lo que se retiene de más vuelve en la declaración de la renta.",
+          "**Pide que la subida pase de la zona mala.** Entre 20.000 € y 22.396 € cada euro extra pesa menos en tu mes a mes.",
+          "**Comunica tus hijos.** Con un hijo, el primer salto es del 5 % en lugar del 7 %. Con dos, del 3 %.",
+          "**Cuenta todo lo que cobras en el año.** Un variable en diciembre puede cambiarte de fila y la empresa corregirá lo que falte."
+        ],
+        "after_table": []
+      },
+      {
+        "heading": "Contratos de menos de un año",
+        "paragraphs": [
+          "Si tu contrato dura menos de un año, la retención mínima es del 2 % aunque la tabla marque 0 %."
+        ]
+      }
+    ],
+    "tool_ids": [
+      "net-salary"
+    ],
+    "related": [
+      "nomina-2027",
+      "salario-coste-laboral"
+    ],
+    "sources": [
+      [
+        "Diputación Foral de Bizkaia: tabla de retenciones de trabajo",
+        "https://www.bizkaia.eus/es/normativa-tributaria/retenciones-de-trabajo"
+      ],
+      [
+        "Boletín Oficial de Bizkaia: Decreto Foral 134/2025 (PDF)",
+        "https://www.bizkaia.eus/lehendakaritza/Bao_bob/2025/12/30/I-1405_cas.pdf"
+      ],
+      [
+        "Orden de cotización de 2027, texto en audiencia pública",
+        "https://participacion.inclusion.gob.es/participacion/downloadFile?blob=Texto+Orden+cotizacion+2027.pdf&amp=&norma=2026033"
+      ],
+      [
+        "Junta Arbitral del Concierto Económico: resolución que aplica el artículo 7, sobre el lugar de trabajo (PDF)",
+        "https://www.euskadi.eus/contenidos/informacion/resoluciones_jace_ano/es_resl_jac/adjuntos/R014-2026-E112-2023.pdf"
+      ]
+    ],
+    "reviewed": "2026-12-28",
+    "faqs": [
+      [
+        "¿Qué cuenta para la tabla: el lugar de trabajo o donde vivo?",
+        "Donde trabajas. Si vives en Castro Urdiales y trabajas en Bilbao, te aplican la tabla de Bizkaia. Si teletrabajas o te mueves entre territorios, cuenta el centro al que estás adscrito. La declaración de la renta va aparte: se presenta donde vives, y ahí se descuenta todo lo que te hayan retenido."
+      ],
+      [
+        "¿Los dos progenitores usan la misma columna?",
+        "Cada persona comunica a su empresa los hijos que le dan derecho a deducción. Si los dos trabajáis, revisad qué ha puesto cada uno."
+      ],
+      [
+        "¿La retención de la nómina es lo que pago al final?",
+        "No. En la declaración se aplica la escala del impuesto, que sube por tramos. La diferencia se devuelve o se paga."
+      ],
+      [
+        "¿Cuándo saldrá la tabla de 2027?",
+        "No hay fecha fija. La de 2026 se publicó el 30 de diciembre de 2025. Cuando salga la nueva, actualizaremos la calculadora y esta página."
+      ],
+      [
+        "¿Navarra usa esta tabla?",
+        "No. Navarra tiene la suya, con otros tramos y porcentajes con decimales."
+      ]
+    ],
+    "cifras": [
+      [
+        "20.000 €",
+        "Brutos al año: hasta aquí no hay retención, con o sin hijos."
+      ],
+      [
+        "22.396 €",
+        "Lo que necesitas para volver a cobrar más limpio si pasas de 20.000 €."
+      ],
+      [
+        "240 a 655 €",
+        "Mide la zona mala en las demás filas, hasta 48.060 €."
+      ]
+    ],
+    "intro": "La tabla foral aplica su porcentaje a todo el sueldo. Por eso hay saltos.",
+    "respuesta": "La retención es un adelanto: en la declaración de la renta se ajusta."
   },
   {
     "id": "finiquito-indemnizacion",
     "path": "/es/guias/finiquito-indemnizacion-espana/",
-    "title": "Finiquito e indemnización en España: qué conceptos son distintos y cómo revisarlos",
-    "description": "Guía práctica para separar salario pendiente, vacaciones, pagas extra e indemnización al revisar una extinción de contrato en España.",
-    "eyebrow": "Empleo · España",
-    "reviewed": "2026-09-02",
+    "group": "employment",
+    "featured": false,
+    "short_title": "Finiquito e indemnización",
+    "title": "Finiquito e indemnización: qué cobras según cómo termina el contrato",
+    "seo_title": "Finiquito e indemnización en 2027: qué cobras en cada caso",
+    "description": "El mismo trabajo, cuatro formas de terminar y cuatro cifras distintas. Un ejemplo resuelto, lo que hay que mirar antes de firmar y los plazos para reclamar.",
+    "sections": [
+      {
+        "heading": "La misma persona, cuatro finales",
+        "paragraphs": [
+          "Contrato del 4 de marzo de 2024 al 14 de mayo de 2027, con 24.500 € brutos en 14 pagas y 5 días de vacaciones ya disfrutados."
+        ],
+        "table": "salidas",
+        "caption": "Lo que se cobra según cómo termina el contrato",
+        "after_table": [
+          "El finiquito no cambia. Lo que marca la diferencia es la causa."
+        ]
+      },
+      {
+        "heading": "Qué te corresponde en cada caso",
+        "table": {
+          "headers": [
+            "Cómo termina",
+            "Indemnización",
+            "Paro"
+          ],
+          "rows": [
+            [
+              "Te vas por decisión propia",
+              "No",
+              "No"
+            ],
+            [
+              "No superas el periodo de prueba",
+              "No",
+              "Depende de cómo terminó tu trabajo anterior"
+            ],
+            [
+              "Fin de contrato temporal",
+              "12 días por año",
+              "Sí"
+            ],
+            [
+              "Despido objetivo",
+              "20 días por año",
+              "Sí"
+            ],
+            [
+              "Despido improcedente",
+              "33 días por año",
+              "Sí"
+            ],
+            [
+              "Despido disciplinario procedente",
+              "No",
+              "Sí"
+            ],
+            [
+              "Jubilación",
+              "No, salvo convenio",
+              "No"
+            ]
+          ]
+        },
+        "caption": "Indemnización y paro según cómo termina el contrato",
+        "paragraphs": [
+          "El finiquito lo cobras en todos los casos. Lo que cambia es la indemnización y el derecho a paro."
+        ],
+        "after_table": [
+          "Para cobrar el paro necesitas además al menos 360 días cotizados en los últimos seis años."
+        ]
+      },
+      {
+        "heading": "Cómo sale el finiquito del ejemplo",
+        "paragraphs": [
+          "Cada línea se puede comprobar con una calculadora normal."
+        ],
+        "table": "finiquito",
+        "caption": "Finiquito e indemnización por despido objetivo",
+        "after_table": [
+          "Las pagas extra son la partida más grande y la que más se discute. En este ejemplo se generan en doce meses. Si tu convenio dice seis, la cifra baja."
+        ]
+      },
+      {
+        "heading": "Lo que más se olvida",
+        "bullets": [
+          "**El variable.** Comisiones y bonus ya ganados entran en el finiquito y también en el salario con el que se calcula la indemnización.",
+          "**El preaviso.** En un despido objetivo la empresa debe avisar 15 días antes o pagarlos.",
+          "**La antigüedad.** Si tuviste contratos anteriores seguidos, puede contar desde el primero.",
+          "**La causa.** Que la carta diga «objetivo» no significa que un juez lo vea igual."
+        ],
+        "after_table": []
+      },
+      {
+        "heading": "Firmar sin perder derechos",
+        "paragraphs": [
+          "Puedes cobrar aunque no estés de acuerdo. Escribe «recibido, no conforme», la fecha y tu firma. Con eso reconoces que has recibido el papel y el dinero, no que la cifra sea correcta.",
+          "Guarda una copia de la carta, del finiquito y de tus últimas nóminas. Son los papeles que te pedirá un abogado o tu sindicato."
+        ]
+      },
+      {
+        "heading": "Los plazos",
+        "bullets": [
+          "**20 días hábiles** para impugnar el despido. Se cuentan desde la fecha en que surte efecto.",
+          "**15 días hábiles** para pedir el paro desde el último día trabajado. Si quedan vacaciones pagadas, el plazo empieza al terminarlas.",
+          "**Un año** para reclamar salarios que no te han pagado."
+        ],
+        "after_table": [
+          "Esta guía explica la regla general. Si hay una baja, un embarazo, una reducción de jornada o un cargo sindical, busca asesoramiento antes de aceptar."
+        ]
+      }
+    ],
     "tool_ids": [
       "severance",
       "dismissal-compensation",
-      "vacation-days",
-      "net-salary"
+      "vacation-days"
+    ],
+    "related": [
+      "coste-trabajador",
+      "salario-coste-laboral"
     ],
     "sources": [
       [
-        "BOE · Estatuto de los Trabajadores",
+        "BOE: Estatuto de los Trabajadores",
         "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430"
       ],
       [
-        "BOE · artículo 38, vacaciones",
-        "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430&p=20241221&tn=1"
+        "Consejo General del Poder Judicial: cálculo de indemnizaciones",
+        "https://www.poderjudicial.es/cgpj/es/Servicios/Utilidades/Calculo-de-indemnizaciones-por-extincion-de-contrato-de-trabajo/"
+      ],
+      [
+        "BOE: Ley del IRPF, artículo 7",
+        "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764"
+      ],
+      [
+        "BOE: Ley General de la Seguridad Social (paro)",
+        "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
       ]
     ],
-    "sections": [
-      {
-        "heading": "Finiquito e indemnización no son sinónimos",
-        "paragraphs": [
-          "El finiquito liquida cantidades pendientes al terminar la relación laboral: salario del periodo, vacaciones no disfrutadas, pagas extraordinarias devengadas y otros conceptos. La indemnización, cuando procede, responde a la causa de extinción y se calcula con reglas diferentes.",
-          "Separar ambos conceptos evita sumar dos veces una cantidad o interpretar que todo finiquito incluye automáticamente una indemnización."
-        ]
-      },
-      {
-        "heading": "Qué revisar dentro del finiquito",
-        "paragraphs": [
-          "Empieza por el salario ya devengado y no pagado. Después revisa vacaciones pendientes con el mismo criterio que utilice el convenio o contrato, y la parte proporcional de pagas extraordinarias si no están prorrateadas. Añade comisiones, bonus u otros conceptos solo cuando realmente estén devengados.",
-          "La calculadora de Clicivo muestra cada partida por separado para que puedas contrastarla con la nómina, el contrato o la propuesta de liquidación."
-        ],
-        "bullets": [
-          "Salario pendiente.",
-          "Vacaciones no disfrutadas.",
-          "Pagas extraordinarias devengadas.",
-          "Otros conceptos pendientes.",
-          "Anticipos o deducciones que correspondan."
-        ]
-      },
-      {
-        "heading": "Vacaciones: la referencia legal no sustituye al convenio",
-        "paragraphs": [
-          "El Estatuto de los Trabajadores establece que las vacaciones anuales retribuidas no pueden ser inferiores a treinta días naturales, pero el convenio o contrato puede concretar el cómputo en días laborables u otras condiciones.",
-          "Por eso una calculadora proporcional necesita que introduzcas la referencia anual aplicable a tu caso. El resultado sirve para revisar cifras, no para sustituir la lectura del convenio."
-        ]
-      },
-      {
-        "heading": "La causa de extinción cambia la indemnización",
-        "paragraphs": [
-          "La indemnización depende de la causa y de la normativa aplicable. Por ejemplo, la finalización de determinados contratos temporales tiene una referencia distinta de un despido objetivo o improcedente. Además, periodos de antigüedad largos pueden requerir reglas transitorias.",
-          "La calculadora separada de indemnización permite elegir el supuesto orientativo y mantener el importe fuera del finiquito hasta que decidas incorporarlo."
-        ]
-      },
-      {
-        "heading": "Cómo usar una estimación de forma responsable",
-        "paragraphs": [
-          "Guarda los datos usados, exporta el desglose y compáralo con la documentación entregada por la empresa. Si hay diferencias relevantes, causas complejas, antigüedad anterior a reformas o conceptos variables, busca asesoramiento laboral.",
-          "La utilidad de la calculadora está en hacer visible el camino entre los datos y el total. Una cifra sin desglose es difícil de auditar; un escenario documentado permite localizar exactamente dónde aparece la diferencia."
-        ]
-      }
-    ]
+    "reviewed": "2026-12-28",
+    "faqs": [
+      [
+        "¿Puedo negarme a firmar el finiquito?",
+        "Sí, y no pierdes ningún derecho. Lo práctico es firmar «recibido, no conforme»: cobras y conservas la opción de reclamar."
+      ],
+      [
+        "¿El finiquito incluye el mes completo?",
+        "Incluye los días trabajados hasta la fecha de salida que todavía no te hayan pagado."
+      ],
+      [
+        "¿Qué pasa si la empresa no me paga?",
+        "Puedes presentar una papeleta de conciliación y, si no hay acuerdo, ir al juzgado. Si la empresa es insolvente, el Fogasa cubre una parte."
+      ],
+      [
+        "¿Se cobra el paro si te vas tú?",
+        "Por regla general, no. Hay excepciones, como una modificación importante de tus condiciones de trabajo."
+      ]
+    ],
+    "cifras": [
+      [
+        "3.334,59 €",
+        "Cobra la persona del ejemplo si se va: es el finiquito."
+      ],
+      [
+        "10.533,56 €",
+        "Si el despido es improcedente: finiquito e indemnización."
+      ],
+      [
+        "20 días",
+        "Hábiles para reclamar un despido."
+      ]
+    ],
+    "intro": "El mismo trabajo, cuatro formas de terminar y cuatro cifras distintas."
   },
   {
     "id": "coste-trabajador",
     "path": "/es/guias/coste-trabajador-empresa/",
-    "title": "Cómo estimar el coste de un trabajador para la empresa en España",
-    "description": "Guía para entender qué hay detrás del coste laboral: salario bruto, cotizaciones empresariales, variable y otros costes del puesto.",
-    "eyebrow": "Empresa y empleo · España",
-    "reviewed": "2026-09-02",
+    "group": "employment",
+    "featured": false,
+    "short_title": "Contratar en 2027",
+    "title": "Contratar a alguien en 2027: el presupuesto completo",
+    "seo_title": "Contratar en 2027: cuánto cuesta por horas, cada mes y al terminar",
+    "description": "Lo que cuesta contratar por 10, 20, 30 o 40 horas con el salario mínimo de 2027, lo que no sale en la nómina y lo que pagarías si el contrato termina.",
+    "sections": [
+      {
+        "heading": "Cuánto cuesta según las horas",
+        "paragraphs": [
+          "Son las cifras mínimas legales de 2027, con contrato indefinido y trabajo de oficina. Tu convenio puede fijar un salario más alto."
+        ],
+        "table": "coste-jornada",
+        "caption": "Coste de contratar con el salario mínimo de 2027",
+        "after_table": [
+          "El coste baja en proporción a las horas. Los gastos fijos, no: la prevención o la gestoría cuestan casi lo mismo por media jornada que por una completa."
+        ]
+      },
+      {
+        "heading": "Lo que no aparece en la nómina",
+        "bullets": [
+          "**Prevención de riesgos.** Necesitas un servicio de prevención, propio o contratado, desde la primera persona.",
+          "**Gestoría.** Altas, nóminas y seguros sociales todos los meses.",
+          "**Equipo y puesto.** Ordenador, ropa de trabajo, licencias o herramientas.",
+          "**Formación y primeras semanas.** Al principio la persona rinde menos y alguien tiene que enseñarle."
+        ],
+        "after_table": []
+      },
+      {
+        "heading": "Indefinido o temporal",
+        "paragraphs": [
+          "El contrato temporal necesita una causa: una sustitución o un aumento de trabajo que se acaba. Además paga más por desempleo, un 6,70 % frente al 5,50 %.",
+          "Con 25.000 € brutos son 300 € más al año. Si dura menos de 30 días, el texto de la orden de 2027 añade 35,41 € al terminar."
+        ]
+      },
+      {
+        "heading": "Cuánto cuesta terminar el contrato",
+        "paragraphs": [
+          "Es la partida que casi nadie presupuesta. La tabla usa un sueldo de 25.000 €."
+        ],
+        "table": "coste-salida",
+        "caption": "Indemnización con 25.000 € brutos al año",
+        "after_table": [
+          "Durante el periodo de prueba no hay indemnización. Tampoco la hay si la persona se va por decisión propia o si el despido disciplinario es procedente. El [finiquito](/es/empleo/liquidacion-laboral/calculadora-finiquito/) se paga siempre."
+        ]
+      },
+      {
+        "heading": "Cinco preguntas antes de ofrecer un sueldo",
+        "bullets": [
+          "¿Qué salario mínimo fija el convenio para ese puesto?",
+          "¿Qué tipo de accidentes tiene tu actividad? Va del 1,50 % al 6,70 % en los casos más comunes.",
+          "¿Has contado las pagas extra dentro del bruto anual?",
+          "¿Puedes pagar tres meses de sueldo si las ventas se retrasan?",
+          "¿Hay alguna bonificación para ese contrato o esa persona?"
+        ],
+        "after_table": [
+          "Para otro sueldo o actividad, usa la [calculadora de coste](/es/empleo/coste-empresa/calculadora-coste-empresa-trabajador/)."
+        ]
+      }
+    ],
     "tool_ids": [
       "employer-cost",
-      "net-salary",
-      "freelance-rate"
+      "dismissal-compensation",
+      "net-salary"
+    ],
+    "related": [
+      "smi-2027",
+      "finiquito-indemnizacion"
     ],
     "sources": [
       [
-        "Seguridad Social · tipos de cotización 2026",
-        "https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/CotizacionRecaudacionTrabajadores/10721/10957/9932/4315/4316?changeLanguage=es"
-      ]
-    ],
-    "sections": [
-      {
-        "heading": "Salario bruto y coste empresa son cifras diferentes",
-        "paragraphs": [
-          "El salario bruto anual es la remuneración antes de las deducciones de la persona trabajadora, pero la empresa soporta además cotizaciones propias y puede asumir otros costes asociados al puesto.",
-          "Una estimación útil separa esas capas en vez de aplicar un multiplicador fijo sin explicar de dónde sale."
-        ]
-      },
-      {
-        "heading": "Las cotizaciones dependen del caso",
-        "paragraphs": [
-          "La Seguridad Social publica tipos para contingencias comunes, desempleo, formación, FOGASA, mecanismo de equidad intergeneracional y otras partidas. Algunas dependen del tipo de contrato, actividad o contingencia profesional.",
-          "Por ese motivo la calculadora de Clicivo utiliza una tasa empresarial editable. Puedes introducir una hipótesis aproximada o sustituirla por una tasa que hayas calculado con información de tu caso."
-        ]
-      },
-      {
-        "heading": "No olvides costes que no aparecen en la nómina",
-        "paragraphs": [
-          "Equipo, formación, seguros, software, variable, dietas, prevención o espacio de trabajo pueden formar parte del presupuesto real. No todos son obligatorios ni deben imputarse igual, pero ignorarlos puede infravalorar el coste del puesto.",
-          "La herramienta permite añadir otros costes anuales y bonus para que el escenario se acerque a tu presupuesto interno."
-        ]
-      },
-      {
-        "heading": "Cómo comparar dos contrataciones",
-        "paragraphs": [
-          "Usa el mismo criterio de costes en ambos escenarios. Si en una alternativa incluyes hardware y formación y en otra no, la comparación dejará de ser útil.",
-          "Exporta cada escenario a CSV, añade notas en tu hoja de cálculo y conserva la tasa utilizada. Así puedes actualizar el modelo cuando cambien tipos de cotización o condiciones del puesto."
-        ]
-      },
-      {
-        "heading": "Qué no puede decidir una calculadora general",
-        "paragraphs": [
-          "Una herramienta genérica no conoce el convenio, grupo de cotización, bonificaciones, reducciones, tarifa de accidentes, bases máximas o particularidades de cada contrato.",
-          "Por eso el resultado debe tratarse como presupuesto orientativo. Para nómina y cotización real utiliza la información de Seguridad Social, el software laboral de la empresa o asesoramiento profesional."
-        ]
-      }
-    ]
-  },
-  {
-    "id": "imagenes-web",
-    "path": "/es/guias/redimensionar-comprimir-imagenes/",
-    "title": "Redimensionar y comprimir imágenes sin perder más calidad de la necesaria",
-    "description": "Guía para elegir dimensiones, formato y calidad al optimizar JPG, PNG y WebP para web, redes y correo.",
-    "eyebrow": "Imágenes y rendimiento",
-    "reviewed": "2026-09-02",
-    "tool_ids": [
-      "image-resize",
-      "image-compress",
-      "image-convert",
-      "image-crop",
-      "remove-exif"
-    ],
-    "sources": [
-      [
-        "MDN · multimedia e imágenes",
-        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Performance/Multimedia"
+        "Orden de cotización de 2027, texto en audiencia pública",
+        "https://participacion.inclusion.gob.es/participacion/downloadFile?blob=Texto+Orden+cotizacion+2027.pdf&amp=&norma=2026033"
       ],
       [
-        "MDN · tipos y formatos de imagen",
-        "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types"
-      ]
-    ],
-    "sections": [
-      {
-        "heading": "Primero cambia dimensiones, después ajusta compresión",
-        "paragraphs": [
-          "Una fotografía de 6000 píxeles de ancho pesa mucho aunque se guarde con una calidad razonable. Si el uso final necesita 1200 píxeles, reducir dimensiones suele ahorrar más que comprimir agresivamente el archivo original.",
-          "El orden práctico es: define el tamaño máximo necesario, redimensiona manteniendo proporciones y después ajusta la calidad del formato de salida."
-        ]
-      },
-      {
-        "heading": "JPG, PNG y WebP no resuelven lo mismo",
-        "paragraphs": [
-          "JPG sigue siendo útil para fotografías sin transparencia. PNG conserva transparencia y puede ser adecuado para gráficos o capturas, pero suele pesar más en fotografías. WebP ofrece compresión con y sin pérdida y es compatible con navegadores modernos.",
-          "No existe un formato universalmente mejor: el contenido, la transparencia, la compatibilidad y el destino final determinan la decisión."
-        ]
-      },
-      {
-        "heading": "La calidad debe medirse mirando el resultado",
-        "paragraphs": [
-          "Un control de calidad del 80 % no significa “80 % de calidad visual” de forma universal. Es un parámetro del codificador. La misma cifra puede producir resultados diferentes según la imagen y el formato.",
-          "Por eso una herramienta útil debe mostrar el tamaño original y final y permitir repetir el proceso con otra calidad si aparecen artefactos."
-        ]
-      },
-      {
-        "heading": "Procesar en lote ahorra tiempo y mantiene consistencia",
-        "paragraphs": [
-          "Cuando tienes decenas de imágenes, repetir la operación una a una aumenta el riesgo de usar ajustes distintos. Las herramientas de Clicivo permiten seleccionar varias imágenes y aplicar una configuración común.",
-          "Después se descargan juntas, lo que resulta útil para catálogos, campañas y carga de imágenes en una web."
-        ]
-      },
-      {
-        "heading": "Privacidad y metadatos",
-        "paragraphs": [
-          "Las fotografías pueden incluir metadatos EXIF, como información técnica y, en algunos casos, ubicación. Si vas a publicar una imagen y no necesitas esos datos, crear una copia limpia reduce información innecesaria.",
-          "Las herramientas de Clicivo que lo indican procesan imágenes en tu navegador: el archivo no se envía al servidor del proyecto."
-        ]
-      }
-    ]
-  },
-  {
-    "id": "pdf-privado",
-    "path": "/es/guias/organizar-dividir-pdf/",
-    "title": "Cómo organizar, dividir y extraer páginas de un PDF sin subir el archivo",
-    "description": "Guía para elegir entre unir, dividir, extraer, ordenar, girar o convertir páginas PDF con procesamiento local en el navegador.",
-    "eyebrow": "PDF y privacidad",
-    "reviewed": "2026-12-13",
-    "tool_ids": [
-      "pdf-merge",
-      "pdf-split",
-      "pdf-organize",
-      "pdf-to-jpg",
-      "images-to-pdf"
-    ],
-    "sources": [
-      [
-        "pdf-lib · biblioteca de manipulación PDF",
-        "https://pdf-lib.js.org/"
+        "BOE: Real Decreto 1013/2026, salario mínimo de 2027",
+        "https://www.boe.es/buscar/act.php?id=BOE-A-2026-24189"
       ],
       [
-        "PDF.js · proyecto de Mozilla",
-        "https://mozilla.github.io/pdf.js/"
+        "BOE: Ley General de la Seguridad Social",
+        "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724"
+      ],
+      [
+        "BOE: Estatuto de los Trabajadores",
+        "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430"
       ]
     ],
-    "sections": [
-      {
-        "heading": "Elige la operación antes de tocar el archivo",
-        "paragraphs": [
-          "“Editar un PDF” puede significar tareas muy distintas. Si necesitas conservar solo unas páginas, utiliza división o extracción. Si el problema es el orden, usa el organizador. Si quieres combinar varios documentos, únelos.",
-          "Separar cada intención evita conversiones innecesarias y ayuda a mantener la calidad del contenido original."
-        ]
-      },
-      {
-        "heading": "Dividir y extraer páginas",
-        "paragraphs": [
-          "En la herramienta Dividir PDF, pulsa «Usar PDF de ejemplo». Con cinco páginas y la selección 2, 4-5, el modo «Un archivo por rango» descarga dos PDF en un ZIP. Contienen el resumen y, en un archivo aparte, las conclusiones y el anexo.",
-          "Mantén los rangos y cambia el modo a «Todas las páginas elegidas en un PDF» para reunir esas tres páginas. Con tu propio archivo, comprueba el recuento de páginas al seleccionarlo. Si el documento lleva números impresos, usa la posición de cada hoja dentro del PDF para hacer la selección."
-        ]
-      },
-      {
-        "heading": "Organizar con vista previa reduce errores",
-        "paragraphs": [
-          "Mover páginas únicamente por número puede ser confuso en documentos largos. Una vista previa ayuda a identificar portada, anexos, firmas o páginas en blanco antes de reordenar.",
-          "Clicivo genera miniaturas en el navegador para poder arrastrar, girar o eliminar páginas y exportar un documento nuevo."
-        ]
-      },
-      {
-        "heading": "Procesamiento local y límites del navegador",
-        "paragraphs": [
-          "Procesar localmente significa que el navegador trabaja con el archivo en tu dispositivo. Esto mejora la privacidad, pero también implica que documentos muy grandes consumen memoria y pueden superar la capacidad del equipo o del navegador.",
-          "Para operaciones masivas, divide el trabajo en lotes y evita mantener muchas pestañas con archivos grandes abiertas al mismo tiempo."
-        ]
-      },
-      {
-        "heading": "Cuándo convertir PDF a imagen",
-        "paragraphs": [
-          "Convertir una página a JPG puede servir para previsualizaciones, redes, documentación visual o sistemas que no aceptan PDF. No es adecuado si necesitas conservar texto seleccionable, enlaces o estructura accesible.",
-          "Elige una escala suficiente para el uso final y evita generar imágenes enormes si solo se visualizarán en pantalla."
-        ]
-      }
-    ]
+    "reviewed": "2026-12-28",
+    "faqs": [
+      [
+        "¿Cuánto cuesta un empleado por hora?",
+        "Con el salario mínimo, 23.806,69 € al año entre unas 1.826 horas son 13,04 € por hora. Si descuentas bajas y formación, la hora trabajada sale más cara."
+      ],
+      [
+        "¿Las vacaciones son un coste aparte?",
+        "No. Están dentro del salario anual. El coste aparece si tienes que contratar a alguien para cubrirlas."
+      ],
+      [
+        "¿Sube el coste con los años?",
+        "Puede subir por la antigüedad del convenio y por las subidas pactadas. La cotización crece en la misma proporción."
+      ],
+      [
+        "¿Contratar a un autónomo sale más barato?",
+        "No si trabaja como un empleado: con tu horario, tus medios y tus órdenes. La Inspección puede tratarlo como un contrato laboral y reclamar las cuotas."
+      ]
+    ],
+    "cifras": [
+      [
+        "1.983,89 €",
+        "Al mes cuesta una jornada completa con el salario mínimo."
+      ],
+      [
+        "991,95 €",
+        "Al mes, a media jornada."
+      ],
+      [
+        "0 a 2.260,27 €",
+        "Cuesta terminar un contrato indefinido al año, según la causa, con un sueldo de 25.000 €."
+      ]
+    ],
+    "intro": "Lo que cuesta contratar por 10, 20, 30 o 40 horas con el salario mínimo."
   },
   {
     "id": "calculadoras-financieras",
     "path": "/es/guias/usar-calculadoras-financieras/",
-    "title": "Cómo usar calculadoras financieras sin confundir una simulación con una previsión",
-    "description": "Guía para interpretar interés compuesto, hipotecas, préstamos y fondos indexados con supuestos transparentes y escenarios comparables.",
-    "eyebrow": "Finanzas personales",
-    "reviewed": "2026-09-02",
+    "group": "money",
+    "featured": false,
+    "short_title": "Amortizar hipoteca",
+    "title": "Amortizar hipoteca: bajar cuota o quitar años, con las cuentas hechas",
+    "seo_title": "Amortizar hipoteca: ¿reducir cuota o plazo? Ejemplo con 150.000 €",
+    "description": "Con 150.000 € pendientes al 3 % y 20 años por delante, comparamos qué pasa si amortizas 5.000 €, 10.000 €, 20.000 € o 30.000 €. Quitar años ahorra más del doble.",
+    "sections": [
+      {
+        "heading": "El ejemplo",
+        "paragraphs": [
+          "Quedan 150.000 € por pagar, al 3 % fijo y a 20 años. La cuota es de 831,90 € y todavía faltan 49.655 € de intereses."
+        ],
+        "table": "amortizacion",
+        "caption": "Qué se ahorra según cuánto amortizas",
+        "after_table": [
+          "Quitar años siempre ahorra más intereses. La razón es sencilla: sigues pagando la misma cuota, así que devuelves el dinero antes y el banco te cobra intereses durante menos tiempo."
+        ]
+      },
+      {
+        "heading": "Cuándo compensa bajar la cuota",
+        "bullets": [
+          "Llegas justo a fin de mes y necesitas aire.",
+          "Tus ingresos cambian mucho y prefieres un gasto fijo más bajo.",
+          "Vas a pedir otro préstamo y te importa cuánto te comprometes cada mes."
+        ],
+        "paragraphs": [
+          "Ahorra menos, pero da margen. No es una mala decisión si ese margen te evita un crédito caro más adelante."
+        ],
+        "after_table": [
+          "Hay una opción intermedia: baja la cuota y ahorra la diferencia cada mes para volver a amortizar al año siguiente."
+        ]
+      },
+      {
+        "heading": "Qué mirar antes de amortizar",
+        "bullets": [
+          "**La comisión.** La ley limita cuánto puede cobrar el banco por adelantar dinero. Está en tu escritura.",
+          "**Tu colchón.** El dinero que metes en la hipoteca no se recupera sin vender o pedir otro préstamo.",
+          "**Tus otras deudas.** Si tienes una tarjeta o un préstamo al 8 % o más, liquidarlos primero ahorra más.",
+          "**La deducción por vivienda.** Si compraste antes de 2013 y sigues deduciendo, amortizar puede bajarte la renta."
+        ],
+        "after_table": []
+      },
+      {
+        "heading": "Cuánto pesa el tipo de interés",
+        "paragraphs": [
+          "Para una hipoteca nueva, medio punto cambia la cuota más de lo que parece. Son 200.000 € a 25 años."
+        ],
+        "table": "hipoteca-tipos",
+        "caption": "Cuota de una hipoteca de 200.000 € a 25 años según el tipo"
+      },
+      {
+        "heading": "Haz la prueba con tus números",
+        "paragraphs": [
+          "Pide al banco el capital pendiente a fecha de hoy y el tipo que pagas. Con esos dos datos y los años que faltan, la [calculadora de amortización](/es/finanzas/hipotecas/amortizacion-anticipada-hipoteca/) compara las dos opciones. No somos asesores financieros: la cuenta ayuda a decidir, pero la decisión depende de tu situación."
+        ]
+      }
+    ],
     "tool_ids": [
-      "compound-interest",
+      "mortgage-prepayment",
       "mortgage",
-      "personal-loan",
-      "monthly-savings",
-      "index-funds",
-      "mortgage-prepayment"
+      "personal-loan"
+    ],
+    "related": [
+      "rentabilidad-negocio"
     ],
     "sources": [
       [
-        "Banco de España · Portal del Cliente Bancario",
-        "https://clientebancario.bde.es/pcb/es/"
-      ],
-      [
-        "CNMV · Portal del inversor",
-        "https://www.cnmv.es/Portal/Inversor/Indice.aspx"
+        "BOE: Ley 5/2019 de crédito inmobiliario",
+        "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814"
       ]
     ],
+    "reviewed": "2026-12-28",
+    "faqs": [
+      [
+        "¿Es mejor amortizar o invertir?",
+        "Si amortizas, la ganancia es segura: el interés que dejas de pagar. Una inversión puede dar más o puede perder. Compara el tipo de tu hipoteca con lo que esperas ganar después de impuestos."
+      ],
+      [
+        "¿Conviene amortizar al principio o al final?",
+        "Al principio se ahorra más, porque es cuando pagas más intereses. En los últimos años casi toda la cuota ya es capital."
+      ],
+      [
+        "¿Y con una hipoteca variable?",
+        "La cuenta es la misma, pero el ahorro cambia cuando se revisa el tipo. Haz la prueba con un tipo más alto y otro más bajo."
+      ],
+      [
+        "¿Puedo cambiar de idea y pasar de plazo a cuota?",
+        "En cada amortización eliges una de las dos. Pídelo por escrito y comprueba la nueva tabla de pagos que te dé el banco."
+      ]
+    ],
+    "cifras": [
+      [
+        "7.749 €",
+        "Ahorras en intereses si adelantas 10.000 € y quitas años."
+      ],
+      [
+        "3.310 €",
+        "Ahorras si con ese dinero bajas la cuota."
+      ],
+      [
+        "55 €",
+        "Más libres cada mes si bajas la cuota."
+      ]
+    ],
+    "intro": "Con 150.000 € pendientes al 3 % y 20 años por delante, quitar años ahorra más del doble.",
+    "respuesta": "Antes de amortizar, mira la comisión y guarda un colchón para imprevistos."
+  },
+  {
+    "id": "rentabilidad-negocio",
+    "path": "/es/guias/margen-punto-equilibrio-roas-cac/",
+    "group": "money",
+    "featured": false,
+    "short_title": "Margen y recargo",
+    "title": "Margen y recargo no son lo mismo: cómo poner un precio",
+    "seo_title": "Margen y recargo: diferencia, fórmula y tabla para poner precios",
+    "description": "Sumar un 30 % al coste no te deja un 30 % de margen: te deja un 23 %. Aquí está la diferencia, la fórmula correcta y una tabla para copiar.",
     "sections": [
       {
-        "heading": "Una calculadora financiera no conoce el futuro",
+        "heading": "El error de sumar el porcentaje",
         "paragraphs": [
-          "Interés compuesto, hipotecas y préstamos utilizan supuestos. Si introduces una rentabilidad anual constante, el resultado muestra qué ocurriría bajo esa hipótesis, no cuánto vas a ganar.",
-          "La utilidad está en comparar escenarios coherentes: por ejemplo, 4 %, 6 % y 8 % de rentabilidad, o distintos plazos y tipos de interés."
+          "Compras algo por 10 € y quieres ganar un 30 %. Si sumas el 30 % al coste, vendes a 13 €. Ganas 3 € de cada 13 €, que es un 23,1 % de margen, no un 30 %.",
+          "Para que quede un 30 % de verdad hay que dividir: 10 ÷ 0,70 = 14,29 €. De ahí, 4,29 € son para ti."
         ]
       },
       {
-        "heading": "Diferencia variables controlables y variables externas",
+        "heading": "Tabla para poner precios",
         "paragraphs": [
-          "Aportación mensual, plazo o amortización extraordinaria son decisiones que puedes modificar. Rentabilidad futura, inflación o tipos de interés variables no dependen de ti.",
-          "Separarlas ayuda a evitar que una simulación parezca una promesa. Cambia una variable cada vez para entender qué factor explica la diferencia."
+          "Con un coste de 10 €. Para otro coste, multiplica: si te cuesta 25 €, el precio es 2,5 veces el de la tabla."
+        ],
+        "table": "margen",
+        "caption": "Precio y recargo según el margen que quieres"
+      },
+      {
+        "heading": "Qué hay que meter en el coste",
+        "bullets": [
+          "El producto o los materiales.",
+          "El envío y el embalaje, si los pagas tú.",
+          "La comisión de la tienda online y de la pasarela de pago.",
+          "Las devoluciones. Si te devuelven 1 de cada 20, suma un 5 % de lo que te cuesta cada devolución.",
+          "Tu tiempo, si vendes servicios."
+        ],
+        "paragraphs": [
+          "Si dejas algo fuera, el margen que calculas no es el que tienes."
+        ],
+        "after_table": [
+          "El IVA no es ingreso tuyo. Haz la cuenta sin IVA y añádelo al final."
         ]
       },
       {
-        "heading": "Comisiones e inflación cambian resultados a largo plazo",
+        "heading": "Lo que cuesta un descuento",
         "paragraphs": [
-          "Una diferencia anual pequeña en costes puede acumularse durante décadas. Del mismo modo, el valor nominal de una cartera no equivale necesariamente a su poder adquisitivo futuro.",
-          "Por eso las calculadoras de inversión de Clicivo incluyen comisiones e inflación cuando el modelo lo permite."
+          "Con un 30 % de margen, un descuento del 10 % se lleva un tercio de tu beneficio. Vendías a 14,29 € y ganabas 4,29 €. Ahora vendes a 12,86 € y ganas 2,86 €.",
+          "Para ganar lo mismo tendrías que vender un 50 % más. Antes de lanzar una rebaja, comprueba si puedes conseguir esas ventas."
         ]
       },
       {
-        "heading": "En préstamos importa el coste total, no solo la cuota",
+        "heading": "Y la publicidad",
         "paragraphs": [
-          "Alargar el plazo suele reducir la cuota mensual, pero puede aumentar los intereses totales. Comparar únicamente la cuota puede ocultar esa contrapartida.",
-          "Revisa capital, intereses, gastos iniciales y plazo. En productos reales también debes considerar TAE, comisiones y condiciones contractuales."
-        ]
-      },
-      {
-        "heading": "Guarda el escenario y anota el supuesto",
-        "paragraphs": [
-          "Dos meses después es difícil recordar qué rentabilidad o tipo utilizaste. Guardar el escenario localmente y exportarlo facilita volver a la hipótesis original.",
-          "Clicivo no sustituye asesoramiento financiero. Utiliza las simulaciones para entender relaciones entre variables y contrasta productos concretos con documentación oficial."
+          "Si gastas en anuncios, el límite lo pone el margen. Con un 30 % de margen necesitas vender 3,33 € por cada euro de publicidad solo para no perder. Es lo que se llama ROAS de equilibrio: 1 ÷ margen.",
+          "Por debajo de esa cifra, cuanto más vendes, más pierdes."
         ]
       }
-    ]
+    ],
+    "tool_ids": [
+      "profit-margin",
+      "marketing-roas-cac",
+      "customer-profitability"
+    ],
+    "related": [
+      "calculadoras-financieras"
+    ],
+    "sources": [
+      [
+        "BOE: Ley del IVA",
+        "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740"
+      ]
+    ],
+    "reviewed": "2026-12-28",
+    "faqs": [
+      [
+        "¿Qué margen es bueno?",
+        "Depende del sector y de cuánto vendes. Un margen bajo puede funcionar con muchas ventas; uno alto, con pocas. Lo que no funciona es no saber cuál tienes."
+      ],
+      [
+        "¿El precio de la tabla lleva IVA?",
+        "No. Calcula sin IVA y súmalo al final. Con el 21 %, un precio de 14,29 € se vende a 17,29 €."
+      ],
+      [
+        "¿Cómo meto los gastos fijos?",
+        "Divide el alquiler, la cuota de autónomos y los programas entre las unidades que esperas vender. Suma esa parte al coste de cada una."
+      ]
+    ],
+    "cifras": [
+      [
+        "Recargo",
+        "Se calcula sobre lo que te cuesta."
+      ],
+      [
+        "Margen",
+        "Se calcula sobre lo que cobras."
+      ],
+      [
+        "42,9 %",
+        "Lo que hay que sumar al coste para ganar un 30 % de margen."
+      ]
+    ],
+    "intro": "Sumar un 30 % al coste no te deja un 30 % de margen. Te deja un 23 %."
   },
   {
     "id": "metricas-tiktok",
     "path": "/es/guias/metricas-tiktok-engagement-rpm-ingresos/",
     "title": "Métricas de TikTok: cómo relacionar engagement, RPM e ingresos sin mezclar conceptos",
     "description": "Guía práctica para interpretar engagement, visualizaciones cualificadas, RPM e ingresos de TikTok usando periodos comparables y escenarios explícitos.",
-    "eyebrow": "Analítica de TikTok",
     "reviewed": "2026-09-13",
     "tool_ids": [
       "tiktok-engagement",
@@ -592,14 +1931,15 @@
           "Evita extrapolar un vídeo viral a todo el canal, mezclar periodos, usar tarifas publicadas por terceros como si fueran universales o presentar una proyección como ingreso garantizado."
         ]
       }
-    ]
+    ],
+    "indexable": false,
+    "featured": false
   },
   {
     "id": "texto-instagram",
     "path": "/es/guias/texto-instagram-negritas-espacios-limites/",
     "title": "Texto para Instagram: negritas, espacios y límites sin perder legibilidad",
     "description": "Guía para preparar biografías y captions de Instagram usando variantes Unicode, separaciones y conteo de caracteres con criterios de compatibilidad y accesibilidad.",
-    "eyebrow": "Contenido para Instagram",
     "reviewed": "2026-09-13",
     "tool_ids": [
       "instagram-fonts",
@@ -651,129 +1991,134 @@
           "Redacta primero en texto normal, recorta con el contador, separa los bloques y aplica estilos Unicode solo al final. Así reduces errores y mantienes una versión base legible."
         ]
       }
-    ]
+    ],
+    "indexable": false,
+    "featured": false
   },
   {
-    "id": "salario-coste-laboral",
-    "path": "/es/guias/salario-bruto-neto-coste-empresa/",
-    "title": "Salario bruto, neto y coste empresa: tres cifras que no significan lo mismo",
-    "description": "Guía práctica para entender la relación entre salario bruto, neto, cotizaciones y coste empresarial y evitar comparaciones engañosas entre cifras laborales.",
-    "eyebrow": "Empleo y empresa · España",
-    "reviewed": "2026-09-13",
+    "id": "imagenes-web",
+    "path": "/es/guias/redimensionar-comprimir-imagenes/",
+    "title": "Redimensionar y comprimir imágenes sin perder más calidad de la necesaria",
+    "description": "Guía para elegir dimensiones, formato y calidad al optimizar JPG, PNG y WebP para web, redes y correo.",
+    "reviewed": "2026-09-02",
     "tool_ids": [
-      "net-salary",
-      "employer-cost",
-      "severance",
-      "vacation-days"
+      "image-resize",
+      "image-compress",
+      "image-convert",
+      "image-crop",
+      "remove-exif"
     ],
     "sources": [
       [
-        "Seguridad Social",
-        "https://www.seg-social.es/"
+        "MDN · multimedia e imágenes",
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Performance/Multimedia"
       ],
       [
-        "Agencia Tributaria",
-        "https://sede.agenciatributaria.gob.es/"
-      ],
-      [
-        "BOE · Estatuto de los Trabajadores",
-        "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430"
+        "MDN · tipos y formatos de imagen",
+        "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types"
       ]
     ],
     "sections": [
       {
-        "heading": "Bruto, neto y coste empresa son capas distintas",
+        "heading": "Primero cambia dimensiones, después ajusta compresión",
         "paragraphs": [
-          "El salario bruto es la remuneración antes de determinadas deducciones de la persona trabajadora. El neto aproxima lo que finalmente recibe después de retenciones y cotizaciones. El coste empresa añade cargas y otros costes que soporta la organización.",
-          "Comparar una oferta salarial con un presupuesto empresarial exige identificar primero qué cifra estás utilizando."
+          "Una fotografía de 6000 píxeles de ancho pesa mucho aunque se guarde con una calidad razonable. Si el uso final necesita 1200 píxeles, reducir dimensiones suele ahorrar más que comprimir agresivamente el archivo original.",
+          "El orden práctico es: define el tamaño máximo necesario, redimensiona manteniendo proporciones y después ajusta la calidad del formato de salida."
         ]
       },
       {
-        "heading": "El neto no se obtiene con un porcentaje universal",
+        "heading": "JPG, PNG y WebP no resuelven lo mismo",
         "paragraphs": [
-          "IRPF, cotizaciones y otras deducciones dependen del caso. Aplicar una regla fija a cualquier salario puede servir como aproximación rápida, pero no sustituye una nómina ni un cálculo fiscal personalizado.",
-          "Por eso los porcentajes de la calculadora son editables y deben contrastarse cuando la decisión sea relevante."
+          "JPG sigue siendo útil para fotografías sin transparencia. PNG conserva transparencia y puede ser adecuado para gráficos o capturas, pero suele pesar más en fotografías. WebP ofrece compresión con y sin pérdida y es compatible con navegadores modernos.",
+          "No existe un formato universalmente mejor: el contenido, la transparencia, la compatibilidad y el destino final determinan la decisión."
         ]
       },
       {
-        "heading": "El coste empresa no termina en la nómina",
+        "heading": "La calidad debe medirse mirando el resultado",
         "paragraphs": [
-          "Además de cotizaciones empresariales pueden existir bonus, seguros, formación, software, prevención o equipamiento. No todos son obligatorios ni se imputan igual, pero conviene separarlos del salario para presupuestar."
+          "Un control de calidad del 80 % no significa “80 % de calidad visual” de forma universal. Es un parámetro del codificador. La misma cifra puede producir resultados diferentes según la imagen y el formato.",
+          "Por eso una herramienta útil debe mostrar el tamaño original y final y permitir repetir el proceso con otra calidad si aparecen artefactos."
         ]
       },
       {
-        "heading": "Cómo conectar estas cifras con finiquito y vacaciones",
+        "heading": "Procesar en lote ahorra tiempo y mantiene consistencia",
         "paragraphs": [
-          "Al terminar una relación laboral aparecen conceptos distintos: salario pendiente, vacaciones devengadas, pagas extra y, cuando proceda, indemnización. La base salarial relevante puede no coincidir exactamente con una cifra mensual simplificada.",
-          "Utiliza cada herramienta como comprobación separada y revisa después la documentación aplicable."
+          "Cuando tienes decenas de imágenes, repetir la operación una a una aumenta el riesgo de usar ajustes distintos. Las herramientas de Clicivo permiten seleccionar varias imágenes y aplicar una configuración común.",
+          "Después se descargan juntas, lo que resulta útil para catálogos, campañas y carga de imágenes en una web."
         ]
       },
       {
-        "heading": "Qué guardar para comparar escenarios",
+        "heading": "Privacidad y metadatos",
         "paragraphs": [
-          "Conserva fecha, salario bruto anual, número de pagas, porcentajes utilizados y cualquier coste adicional. Sin esos supuestos, dos resultados parecidos pueden estar calculados con criterios diferentes."
+          "Las fotografías pueden incluir metadatos EXIF, como información técnica y, en algunos casos, ubicación. Si vas a publicar una imagen y no necesitas esos datos, crear una copia limpia reduce información innecesaria.",
+          "Las herramientas de Clicivo que lo indican procesan imágenes en tu navegador: el archivo no se envía al servidor del proyecto."
         ]
       }
-    ]
+    ],
+    "indexable": false,
+    "featured": false
   },
   {
-    "id": "rentabilidad-negocio",
-    "path": "/es/guias/margen-punto-equilibrio-roas-cac/",
-    "title": "Margen, punto de equilibrio, ROAS y CAC: cómo conectar las métricas de un negocio",
-    "description": "Guía para relacionar margen de beneficio, punto de equilibrio, ROAS, CAC y rentabilidad por cliente sin analizar cada indicador de forma aislada.",
-    "eyebrow": "Métricas de negocio",
-    "reviewed": "2026-09-13",
+    "id": "pdf-privado",
+    "path": "/es/guias/organizar-dividir-pdf/",
+    "title": "Cómo organizar, dividir y extraer páginas de un PDF sin subir el archivo",
+    "description": "Guía para elegir entre unir, dividir, extraer, ordenar, girar o convertir páginas PDF con procesamiento local en el navegador.",
+    "reviewed": "2026-12-13",
     "tool_ids": [
-      "profit-margin",
-      "break-even",
-      "marketing-roas-cac",
-      "customer-profitability",
-      "freelance-rate"
+      "pdf-merge",
+      "pdf-split",
+      "pdf-organize",
+      "pdf-to-jpg",
+      "images-to-pdf"
     ],
     "sources": [
       [
-        "Google Ads Help · ROAS",
-        "https://support.google.com/google-ads/answer/6268637?hl=es"
+        "pdf-lib · biblioteca de manipulación PDF",
+        "https://pdf-lib.js.org/"
       ],
       [
-        "Banco de España · educación financiera",
-        "https://clientebancario.bde.es/pcb/es/"
+        "PDF.js · proyecto de Mozilla",
+        "https://mozilla.github.io/pdf.js/"
       ]
     ],
     "sections": [
       {
-        "heading": "Facturar más no garantiza ganar más",
+        "heading": "Elige la operación antes de tocar el archivo",
         "paragraphs": [
-          "El margen muestra qué parte de los ingresos queda después de los costes incluidos en el cálculo. Si no defines bien esos costes, la cifra puede parecer mejor de lo que es.",
-          "Antes de comparar meses, documenta qué partidas forman parte del margen y mantén el criterio."
+          "“Editar un PDF” puede significar tareas muy distintas. Si necesitas conservar solo unas páginas, utiliza división o extracción. Si el problema es el orden, usa el organizador. Si quieres combinar varios documentos, únelos.",
+          "Separar cada intención evita conversiones innecesarias y ayuda a mantener la calidad del contenido original."
         ]
       },
       {
-        "heading": "El punto de equilibrio convierte costes en un objetivo de ventas",
+        "heading": "Dividir y extraer páginas",
         "paragraphs": [
-          "Separar costes fijos y margen de contribución permite estimar cuántas unidades o cuántos ingresos hacen falta para cubrir la estructura.",
-          "Es una referencia operativa: no garantiza demanda ni contempla todos los cambios de precio, costes o capacidad."
+          "En la herramienta Dividir PDF, pulsa «Usar PDF de ejemplo». Con cinco páginas y la selección 2, 4-5, el modo «Un archivo por rango» descarga dos PDF en un ZIP. Contienen el resumen y, en un archivo aparte, las conclusiones y el anexo.",
+          "Mantén los rangos y cambia el modo a «Todas las páginas elegidas en un PDF» para reunir esas tres páginas. Con tu propio archivo, comprueba el recuento de páginas al seleccionarlo. Si el documento lleva números impresos, usa la posición de cada hoja dentro del PDF para hacer la selección."
         ]
       },
       {
-        "heading": "ROAS y CAC deben leerse junto al margen",
+        "heading": "Organizar con vista previa reduce errores",
         "paragraphs": [
-          "Un ROAS alto puede seguir siendo insuficiente si el margen bruto es bajo, hay devoluciones o existen costes importantes fuera de la campaña. Del mismo modo, un CAC aceptable depende del valor que genera cada cliente.",
-          "La publicidad se interpreta mejor cuando conectas adquisición con rentabilidad, no solo con facturación atribuida."
+          "Mover páginas únicamente por número puede ser confuso en documentos largos. Una vista previa ayuda a identificar portada, anexos, firmas o páginas en blanco antes de reordenar.",
+          "Clicivo genera miniaturas en el navegador para poder arrastrar, girar o eliminar páginas y exportar un documento nuevo."
         ]
       },
       {
-        "heading": "Rentabilidad por cliente y tarifa mínima",
+        "heading": "Procesamiento local y límites del navegador",
         "paragraphs": [
-          "Para servicios profesionales, conocer coste, horas facturables y margen objetivo ayuda a calcular una tarifa sostenible. Para negocios recurrentes, conviene comparar CAC con la contribución económica del cliente durante un periodo definido."
+          "Procesar localmente significa que el navegador trabaja con el archivo en tu dispositivo. Esto mejora la privacidad, pero también implica que documentos muy grandes consumen memoria y pueden superar la capacidad del equipo o del navegador.",
+          "Para operaciones masivas, divide el trabajo en lotes y evita mantener muchas pestañas con archivos grandes abiertas al mismo tiempo."
         ]
       },
       {
-        "heading": "Un cuadro de mando mínimo",
+        "heading": "Cuándo convertir PDF a imagen",
         "paragraphs": [
-          "Una revisión mensual sencilla puede incluir ingresos, margen, costes fijos, punto de equilibrio, inversión publicitaria, clientes nuevos y beneficio por cliente. Cambia una variable cada vez cuando simules escenarios para entender la causa de cada diferencia."
+          "Convertir una página a JPG puede servir para previsualizaciones, redes, documentación visual o sistemas que no aceptan PDF. No es adecuado si necesitas conservar texto seleccionable, enlaces o estructura accesible.",
+          "Elige una escala suficiente para el uso final y evita generar imágenes enormes si solo se visualizarán en pantalla."
         ]
       }
-    ]
+    ],
+    "indexable": false,
+    "featured": false
   }
 ]
