@@ -5,6 +5,7 @@ global.document = {querySelector:()=>null,querySelectorAll:()=>[],addEventListen
 global.localStorage = {getItem:()=>null,setItem:()=>{},removeItem:()=>{}};
 global.location = {search:'',pathname:'/',hostname:'localhost'};
 Object.defineProperty(global, 'navigator', {value:{clipboard:{writeText:async()=>{}}}, configurable:true});
+require('../public/assets/nomina.js');
 require('../public/assets/site.js');
 const t = global.ClicivoDebug;
 if (!t) throw new Error('Debug helpers were not exposed.');
@@ -15,17 +16,29 @@ if (!mortgage.includes('Cuota mensual estimada')) throw new Error('Mortgage smok
 const vacation = t.calculate('vacation-days',{start:'2026-01-01',end:'2026-07-22',annual:30,taken:5});
 if (!vacation.includes('Vacaciones pendientes estimadas')) throw new Error('Vacation smoke test failed.');
 
-const tiktokIncome = t.calculate('tiktok-income',{totalViews:650000,views:500000,rpmLow:0.3,rpm:0.5,rpmHigh:0.8,months:1,targetIncome:500});
-if (!tiktokIncome.includes('Ingresos del periodo') || !tiktokIncome.includes('Vistas cualificadas para la meta')) throw new Error('TikTok income smoke test failed.');
+const has = (html, ...texts) => texts.forEach(text => assert.ok(html.replaceAll('\u00a0', ' ').includes(text), `Falta «${text}» en: ${html.replace(/<[^>]+>/g, ' ').slice(0, 400)}`));
 
-const youtubeIncome = t.calculate('youtube-income',{views:250000,rpmLow:2,rpm:3.5,rpmHigh:5,months:1,targetIncome:1000});
-if (!youtubeIncome.includes('Ingresos del periodo') || !youtubeIncome.includes('285.715')) throw new Error('YouTube income target must round up to a whole view.');
-const youtubeHours = t.calculate('youtube-watch-hours',{views:10000,duration:8,retention:50,currentHours:1500,target:'4000'});
-if (!youtubeHours.includes('2166,67 h') || !youtubeHours.includes('27.500')) throw new Error('YouTube hours should combine accumulated hours and projected views.');
-const youtubeHoursNoRetention = t.calculate('youtube-watch-hours',{views:10000,duration:8,retention:0,currentHours:1500,target:'4000'});
-if (!youtubeHoursNoRetention.includes('<span>Vistas adicionales estimadas</span><b>—</b>')) throw new Error('YouTube hours should not estimate a views target when no time is watched.');
-const youtubeRpm = t.calculate('youtube-rpm-revenue',{revenue:425,views:100000,targetViews:250000,targetIncome:1000});
-if (!youtubeRpm.includes('RPM calculado') || !youtubeRpm.includes('RPM necesario')) throw new Error('YouTube RPM smoke test failed.');
+const growth = t.calculate('instagram-growth',{initial:8000,final:8640,days:30,target:10000});
+has(growth, 'Seguidores ganados en 30 días', '+640', 'Es un 8 % más: 21,3 nuevos al día', 'llegarás a 10.000', '45,3 al día', 'data-chart=');
+has(t.calculate('instagram-growth',{initial:1000,final:900,days:10,target:2000}), 'Seguidores perdidos', '−100', 'Así no llegarás a 2.000');
+has(t.calculate('instagram-growth',{initial:1000,final:1000,days:10,target:0}), 'Estás igual que hace 10 días');
+assert.throws(() => t.calculate('instagram-growth',{initial:0,final:10,days:10,target:0}), /más de cero/);
+
+has(t.calculate('instagram-engagement-followers',{followers:10000,likes:120,comments:8,saves:10,shares:12,reach:3000}), '1,5 %', '1,28 %', '2,8 veces la media', 'Engagement por alcance', '5 %');
+assert.ok(!t.calculate('instagram-engagement-followers',{followers:10000,likes:120,comments:8,saves:10,shares:12,reach:0}).includes('por alcance'));
+has(t.calculate('tiktok-engagement',{basis:'views',base:100000,likes:3200,comments:150,shares:350,saves:300}), '4 %', 'De cada 100 visitas');
+
+has(t.calculate('tiktok-income',{country:'mexico',views:500000,rpmLow:.4,rpmHigh:1,currency:'USD',targetIncome:100}), 'TikTok te pagaría', '200 a 500 US$', '100.000 a 250.000');
+has(t.calculate('tiktok-income',{country:'mexico',views:500000,rpmLow:.37,rpmHigh:.94,currency:'EUR',targetIncome:100}), '185 a 470 €', 'un RPM de 0,37 a 0,94 €', '106.000 a 270.000');
+has(t.calculate('tiktok-income',{country:'espana',views:1000,rpmLow:.4,rpmHigh:1,targetIncome:100}), 'si el programa llegara a tu país', 'no cobrarías nada');
+has(t.calculate('youtube-income',{views:100000,rpmLow:1.5,rpmHigh:3.9,currency:'USD',targetIncome:1000}), '150 a 390 US$', '260.000 a 670.000', '15.000 a 39.000 US$', '1 millón');
+has(t.calculate('youtube-income',{views:100000,rpmLow:1.4,rpmHigh:3.6,targetIncome:1000}), '140 a 360 €', '280.000 a 710.000', '1.400 a 3.600 €');
+has(t.calculate('youtube-income',{views:100000,rpmLow:2,rpmHigh:2,currency:'EUR',targetIncome:1000}), '200 €', '500.000');
+assert.throws(() => t.calculate('youtube-income',{views:1,rpmLow:4,rpmHigh:2,targetIncome:1}), /RPM bajo/);
+has(t.calculate('youtube-watch-hours',{views:10000,duration:8,retention:50,currentHours:1500,target:'8000'}), '2.166,67 h', '87.500', 'Te faltan 5.833,33 horas');
+has(t.calculate('youtube-watch-hours',{views:10000,duration:8,retention:0,currentHours:1500,target:'4000'}), '<span>Visitas que faltan</span><b>—</b>', '31 de enero de 2027');
+has(t.calculate('youtube-rpm-revenue',{revenue:425,views:100000,currency:'USD',targetViews:250000,targetIncome:1000}), '4,25 US$', '1.062,50 US$', '235.295');
+has(t.calculate('youtube-views-goal',{targetIncome:1000,currency:'USD',rpm:2,days:30}), '500.000', '16.667');
 const comparison = t.compareYoutubePeriods({baseViews:'20000',baseRevenue:'80,00',currentViews:'30000',currentRevenue:'90.00'});
 assert.deepEqual([comparison.base.rpm, comparison.current.rpm], [4, 3]);
 assert.deepEqual([comparison.changeCents, comparison.viewEffect, comparison.rpmEffect, comparison.percent], [1000n, 4000n, -3000n, 12.5]);
@@ -37,19 +50,33 @@ assert.equal(noBaseIncome.percent, null);
 assert.equal(noBaseIncome.rpmEffect, 3000n);
 assert.throws(() => t.compareYoutubePeriods({baseViews:'0',baseRevenue:'1',currentViews:'30',currentRevenue:'2'}), /mayor que cero/);
 assert.throws(() => t.compareYoutubePeriods({baseViews:'20',baseRevenue:'1',currentViews:'30',currentRevenue:'2,123'}), /dos decimales/);
-const severance = t.calculate('severance',{monthly:2200,salaryDays:15,vacationDays:8,extraPay:500,other:0,includeCompensation:true,compensation:3000,deductions:0});
-if (!severance.includes('Total bruto orientativo') || !severance.includes('Indemnización añadida')) throw new Error('Finiquito smoke test failed.');
+const severance = t.calculate('severance',{start:'2024-03-04',end:'2027-05-14',salary:24500,payments:'14',takenVacation:5,cause:'objective',annualVacation:30,accrual:'anual',notice:0,other:0});
+if (!severance.includes('3.334,59') || !severance.includes('4.363,01')) throw new Error('Finiquito smoke test failed.');
+const dismissal = t.calculate('dismissal-compensation',{start:'2008-03-15',end:'2026-12-27',salary:30000,type:'unfair'});
+if (!dismissal.includes('54.945,21') || !dismissal.includes('Dos tramos')) throw new Error('Indemnización smoke test failed.');
+const employerCost = t.calculate('employer-cost',{gross:25000,contract:'indefinido',activity:'1.5',customActivity:1.5,bonus:0,other:0});
+if (!employerCost.includes('33.057,50')) throw new Error('Coste de empresa smoke test failed.');
 
 const formatted = t.formatInstagramText('Uno\n\nDos');
 if (!formatted.includes('\u2800')) throw new Error('Instagram spacing smoke test failed.');
-const youtubeShorts = t.calculate('youtube-shorts-income',{views:1000000,rpmLow:0.04,rpm:0.08,rpmHigh:0.12,months:1,targetIncome:250});
-if (!youtubeShorts.includes('Ingresos del periodo') || !youtubeShorts.includes('Vistas interesadas para la meta')) throw new Error('YouTube Shorts smoke test failed.');
-const youtubeCpm = t.calculate('youtube-cpm',{cost:7,adImpressions:2000,monetizedPlaybacks:1500,targetImpressions:100000});
-if (!youtubeCpm.includes('CPM por impresiones') || !youtubeCpm.includes('3,5')) throw new Error('YouTube CPM smoke test failed.');
-const tiktokRpm = t.calculate('tiktok-rpm',{rewards:250,qualifiedViews:500000,targetViews:1000000});
-if (!tiktokRpm.includes('RPM calculado') || !tiktokRpm.includes('1.000.000')) throw new Error('TikTok RPM smoke test failed.');
-const netToGross = t.calculate('net-salary',{direction:'net-to-gross',gross:24000,payments:'12',irpf:15,ss:6.5,other:0});
-if (!netToGross.includes('Bruto anual estimado')) throw new Error('Neto a bruto smoke test failed.');
+has(t.calculate('youtube-shorts-income',{views:1000000,rpmLow:.02,rpmHigh:.1,currency:'USD',targetIncome:100}), '20 a 100 US$', '1 a 5 millones', '10 millones en 90 días');
+has(t.calculate('youtube-shorts-income',{views:1000000,rpmLow:.019,rpmHigh:.094,currency:'EUR',targetIncome:100}), '19 a 94 €', 'un RPM de 0,019 a 0,094 €', '1,1 a 5,3 millones');
+const rueda = { rpm:{ EUR:[.37,.94], USD:[.4,1] }, pagan:['México'] }, pais = { EUR:[1.4,3.6], USD:[1.5,3.9] };
+assert.deepEqual([t.wheelValue({}, 100000, pais, 'España', 'EUR').text, t.wheelValue({}, 100000, pais, 'España', 'USD').text], ['140 a 360', '150 a 390']);
+assert.deepEqual([t.wheelValue(rueda, 100000, pais, 'México', 'EUR').text, t.wheelValue(rueda, 100000, pais, 'España', 'EUR').text], ['37 a 94', '0']);
+has(t.calculate('youtube-cpm',{cost:30,adImpressions:6000,monetizedPlaybacks:4500,currency:'USD',targetImpressions:100000}), '5 US$', '6,67 US$', '16,50 US$', '500 US$');
+has(t.calculate('tiktok-rpm',{rewards:250,qualifiedViews:500000,currency:'USD',targetViews:1000000}), '0,50 US$', '500 US$', '200.000');
+const bold = t.renderFonts('Mañana 20');
+has(bold, '\u{1D5E0}\u{1D5EE}\u{1D5FB}\u0303\u{1D5EE}\u{1D5FB}\u{1D5EE} \u{1D7EE}\u{1D7EC}', 'Tachada');
+assert.equal((bold.match(/font-result/g) || []).length, 11);
+const counter = t.renderCounter({text:'Pan de masa madre cada mañana. #pan #horno', preset:'150'});
+has(counter, '42', 'Te quedan 108 de 150', '<span class="">2</span>');
+has(t.renderCounter({text:'#a #b #c #d #e #f', preset:'2200'}), 'el máximo es 5');
+has(t.renderCounter({text:'x'.repeat(160), preset:'150'}), 'Te pasas por 10');
+const salary = {direction:'gross-to-net',gross:25000,territory:'comun',payments:'14',contract:'indefinido',children:0,family:'3',childrenShare:'mitad',childrenUnder3:0,age:'menos',manualRate:15,other:0};
+if (!t.calculate('net-salary',salary).includes('1.398,45')) throw new Error('Sueldo neto smoke test failed.');
+if (!t.calculate('net-salary',{...salary,gross:20394,territory:'bizkaia'}).includes('Zona de salto')) throw new Error('Foral jump smoke test failed.');
+if (!t.calculate('net-salary',{...salary,direction:'net-to-gross',gross:24000}).includes('Bruto anual que necesitas')) throw new Error('Neto a bruto smoke test failed.');
 const roas = t.calculate('marketing-roas-cac',{spend:1000,revenue:4500,customers:30,grossMargin:60,otherCosts:150});
 if (!roas.includes('ROAS de la campaña') || !roas.includes('CAC publicitario')) throw new Error('ROAS/CAC smoke test failed.');
 const customer = t.calculate('customer-profitability',{revenue:12000,customers:80,directCosts:5000,acquisition:1600,otherCosts:600});
@@ -62,7 +89,7 @@ const dates = t.calculate('date-difference',{start:'2026-09-01',end:'2026-09-30'
 if (!dates.includes('Días entre fechas') || !dates.includes('29')) throw new Error('Date difference smoke test failed.');
 
 const units = t.calculate('unit-converter',{dimension:'length',from:'km',to:'m',value:2.5});
-if (!units.includes('2,5') || !units.includes('2500')) throw new Error('Unit converter smoke test failed.');
+if (!units.includes('2,5') || !units.includes('2.500')) throw new Error('Unit converter smoke test failed.');
 
 const history = t.parseGrowthHistory('Fecha;Seguidores\n13/12/2026;2885\n2026-12-01;2840\n8/12/2026;2905');
 assert.deepEqual(history.map(entry => entry.date), ['2026-12-01', '2026-12-08', '2026-12-13']);
@@ -75,4 +102,6 @@ assert.equal(t.growthHistoryPeriods(exported).total.percent, null);
 assert.throws(() => t.parseGrowthHistory('2026-12-01\t200\n1/12/2026\t210'), /Ya hay un dato/);
 assert.throws(() => t.parseGrowthHistory('31/11/2026;200\n01/12/2026;220'), /fecha válida/);
 assert.throws(() => t.parseGrowthHistory('2026-12-01;200\n2026-12-02;-10'), /número entero/);
+require('./nomina.js');
+require('node:child_process').execFileSync(process.execPath, [require('node:path').join(__dirname, '../scripts/generar_resultados.js'), '--comprobar'], { stdio:'inherit' });
 console.log('JavaScript smoke tests passed.');

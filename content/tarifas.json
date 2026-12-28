@@ -1,0 +1,26 @@
+{
+  "cambio": {
+    "dolares_por_euro": 1.0695,
+    "fecha": "2026-12-24",
+    "fuente": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+  },
+  "youtube": {
+    "Estados Unidos": [4.4, 9],
+    "España": [1.5, 3.9],
+    "Puerto Rico": [1.9, 1.9],
+    "Chile": [0.55, 1.6],
+    "Uruguay": [0.95, 1.4],
+    "México": [0.27, 1.1],
+    "Costa Rica": [0.75, 1.2],
+    "Colombia": [0.24, 1],
+    "República Dominicana": [0.2, 0.9],
+    "Perú": [0.29, 0.8],
+    "Ecuador": [0.5, 0.8],
+    "Argentina": [0.17, 0.7],
+    "Panamá": [0.64, 0.64],
+    "Guatemala": [0.46, 0.46],
+    "Venezuela": [0.3, 0.3]
+  },
+  "shorts": [0.02, 0.05, 0.1],
+  "tiktok": [0.4, 0.7, 1]
+}

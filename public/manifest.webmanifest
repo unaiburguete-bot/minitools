@@ -1,11 +1,12 @@
 {
   "name": "Clicivo",
   "short_name": "Clicivo",
-  "description": "Herramientas online gratuitas para creadores, empleo, finanzas, negocio, PDF, imágenes y productividad. Calcula, convierte, compara, guarda escenarios y consulta guías prácticas sin registro.",
+  "description": "Mira cómo crece tu Instagram y cuánto pagan YouTube y TikTok por tus visitas. Calculadoras gratis, sin registro y con la cuenta a la vista.",
+  "lang": "es",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f6f8fc",
-  "theme_color": "#2657d8",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "/assets/apple-touch-icon.png",
